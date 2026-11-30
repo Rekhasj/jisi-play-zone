@@ -29,6 +29,7 @@ export const SIZES = {
   signBlade: { w: 600, h: 1600, label: "Shop sign · blade, double-sided · 3 × 8 ft" },
   nameBoard: { w: 1600, h: 800, label: "Name board · 8 × 4 ft" },
   wallBoard: { w: 2000, h: 800, label: "Wall banner · 10 × 4 ft" },
+  card: { w: 1050, h: 600, label: "Visiting card · 3.5 × 2 in" },
   ledBox: { w: 900, h: 1200, label: "Standing LED board · 3 × 4 ft" },
   a5: { w: 1080, h: 1527, label: "Pamphlet · A5 (148 × 210 mm)" },
   a4: { w: 1080, h: 1527, label: "Flyer · A4 (210 × 297 mm)" },
@@ -859,6 +860,104 @@ const LED_BOARD: BannerDef[] = [
   },
 ];
 
+// Round teal badge with a white line icon — one style for every contact row on the visiting card.
+const BADGE_ICONS = {
+  pin: <path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z M12 12.2a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8Z" />,
+  globe: <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M3 12h18 M12 3c2.6 2.5 3.8 5.5 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.5-3.8-9S9.4 5.5 12 3Z" />,
+  insta: <path d="M8 3.5h8a4.5 4.5 0 0 1 4.5 4.5v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5Z M12 15.6a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2Z M17 7h.01" />,
+} as const;
+
+function IconBadge({ icon, size }: { icon: keyof typeof BADGE_ICONS; size: number }) {
+  return (
+    <span className="grid shrink-0 place-items-center rounded-full bg-grape" style={{ width: size, height: size }}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ width: size * 0.56, height: size * 0.56 }} aria-hidden>
+        {BADGE_ICONS[icon]}
+      </svg>
+    </span>
+  );
+}
+
+// Visiting card, 3.5 × 2 in (front: logo on the website's teal; back: contact, address, location QR).
+const VISITING_CARD: BannerDef[] = [
+  {
+    id: "card-front",
+    title: "Visiting card · front",
+    size: "card",
+    render: () => (
+      <Frame size="card" still className="bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
+        <div className="absolute inset-0 bg-confetti opacity-50" />
+        <Bunting top={0} count={21} />
+        <Star className="absolute left-[60px] top-[110px] w-10" />
+        <Star className="absolute right-[70px] top-[130px] w-8" color="var(--color-cherry)" />
+        <div className="absolute inset-x-0 top-[100px] flex flex-col items-center">
+          <KidsLogo kidsW={200} jisi={142} />
+          <div className="mt-4">
+            <LightTagline size={50} />
+          </div>
+        </div>
+        {/* playground along the bottom (frozen for print) */}
+        <div className="absolute inset-x-0 bottom-[14px] h-[205px]">
+          <HeroScene className="absolute inset-0 h-full w-full" />
+        </div>
+        <div className="absolute inset-x-0 bottom-0 h-[14px] bg-[repeating-linear-gradient(90deg,#ffffff_0_34px,var(--color-grape)_34px_68px)] opacity-80" />
+      </Frame>
+    ),
+  },
+  {
+    id: "card-back",
+    title: "Visiting card · back",
+    size: "card",
+    render: () => (
+      <Frame size="card" still className="bg-gradient-to-b from-[var(--color-sky-soft)] via-[var(--color-lilac)] to-[var(--color-sun-soft)]">
+        <div className="absolute inset-0 bg-confetti opacity-40" />
+        <Bunting top={0} count={21} />
+        <Star className="absolute right-[110px] top-[500px] w-8" />
+        <Star className="absolute right-[330px] top-[86px] w-7" color="var(--color-cherry)" />
+
+        {/* left: name, phone, address, website */}
+        <div className="absolute left-[56px] top-[96px] w-[660px]">
+          <Brand scale={0.8} />
+          <div className="mt-7 flex items-center gap-4">
+            <span className="grid h-[58px] w-[58px] shrink-0 place-items-center rounded-full bg-[#25d366]">
+              <WhatsAppIcon className="h-[60%] w-[60%]" />
+            </span>
+            <span className="font-display text-[50px] leading-none text-ink">{BUSINESS.phoneDisplay}</span>
+          </div>
+          <div className="mt-5 flex items-start gap-4">
+            <IconBadge icon="pin" size={58} />
+            <div className="text-[27px] font-semibold leading-snug text-ink/85">
+              <div className="font-bold text-ink">{ADDRESS[0]}</div>
+              <div>{ADDRESS[1]}</div>
+              <div>{ADDRESS[2]}</div>
+            </div>
+          </div>
+          <div className="mt-4 flex items-center gap-4">
+            <IconBadge icon="globe" size={58} />
+            <span className="text-[27px] font-bold text-grape">{PRINT_LINKS.web}</span>
+          </div>
+          {/* Instagram handle is a placeholder until the real account is ready (PRINT_LINKS.insta) */}
+          <div className="mt-3 flex items-center gap-4">
+            <IconBadge icon="insta" size={58} />
+            <span className="text-[27px] font-bold text-grape">{PRINT_LINKS.insta}</span>
+          </div>
+        </div>
+
+        {/* right: location QR */}
+        <div className="absolute right-[56px] top-[156px] flex w-[260px] flex-col items-center">
+          <div className="rounded-3xl border-4 border-grape bg-white p-3 shadow-xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/qr-location.svg" alt="QR code for our location" style={{ width: 220, height: 220 }} />
+          </div>
+          <div className="mt-3 text-center font-display text-[30px] leading-tight text-ink">
+            Scan for <span className="text-cherry">location</span>
+          </div>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 h-[16px] bg-[repeating-linear-gradient(90deg,var(--color-grape)_0_34px,#ffffff_34px_68px)]" />
+      </Frame>
+    ),
+  },
+];
+
 const SIGN_V2: BannerDef[] = [
   {
     id: "sign-wide",
@@ -1063,6 +1162,7 @@ const STORY_SPECKS: Speck[] = [
 /* ---------- print pamphlets: parents (A5, 2 sides) and school trips (A4) ---------- */
 
 // Printed links. Placeholders for now: change here when the domain and Instagram handle are final.
+// insta: placeholder handle — change here when the real Instagram account is ready (pamphlets + visiting card use it).
 const PRINT_LINKS = { web: "jisiplayzone.netlify.app", insta: "@jisiplayzone" };
 
 function PamphletFooter({ h = 196 }: { h?: number }) {
@@ -1283,6 +1383,7 @@ const PAMPHLETS: BannerDef[] = [
 export const BANNERS: BannerDef[] = [
   ...PAMPHLETS,
   ...PRINT_BANNERS,
+  ...VISITING_CARD,
   ...LED_BOARD,
   ...WALL_BOARD,
   ...NAME_BOARD,
