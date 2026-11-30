@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "JiSi Play Zone, Kuppam",
     description: "Indoor soft play & birthday parties for kids. Book on WhatsApp.",
-    images: ["/images/play/toys.webp"],
+    images: [{ url: "/share.png", width: 1080, height: 1080 }],
     type: "website",
   },
 };

@@ -16,7 +16,6 @@ const [WEEKDAY, WEEKEND] = PRICING.tickets;
 const RIDES = PRICING.rides;
 const MEMBER_ART = { rocket: Rocket, trophy: Trophy, sun: SunFace } as const;
 const BUNTING = ["bg-sun", "bg-cherry", "bg-sky", "bg-grass", "bg-tangerine"];
-const ATTRACTIONS = ["Ball pool", "Giant slides", "Trampoline", "Sandpit", "Soft climbing", "Car & bike rides"];
 
 // CSS pixel size of each format. Print banners are saved at 3-4x this for sharp printing.
 export const SIZES = {
@@ -25,9 +24,7 @@ export const SIZES = {
   flex: { w: 1800, h: 900, label: "Print flex banner · 6 × 3 ft" },
   poster: { w: 1200, h: 1800, label: "Print poster · 2 × 3 ft" },
   signFront: { w: 2520, h: 420, label: "Shop sign · front parapet · 42 × 7 ft" },
-  signBalcony: { w: 1800, h: 600, label: "Shop sign · corner balcony · 12 × 4 ft" },
   signBlade: { w: 600, h: 1600, label: "Shop sign · blade, double-sided · 3 × 8 ft" },
-  signCloud: { w: 1800, h: 640, label: "Shop sign · cloud cut-out, LED letters · 12 × 4.3 ft" },
   a5: { w: 1080, h: 1527, label: "Pamphlet · A5 (148 × 210 mm)" },
   a4: { w: 1080, h: 1527, label: "Flyer · A4 (210 × 297 mm)" },
 } as const;
@@ -481,7 +478,7 @@ const PRINT_BANNERS: BannerDef[] = [
   },
 ];
 
-/* ---------- shop signs for the building (first-floor play zone) ---------- */
+/* ---------- shop signs for the building (first-floor play zone): white icon board, round-logo blade ---------- */
 
 // Coral "First floor" pill: the play zone is upstairs, so every sign says so.
 function FirstFloor({ size }: { size: number }) {
@@ -505,140 +502,6 @@ function SignPhone({ size }: { size: number }) {
         {BUSINESS.phoneDisplay.replace("+91 ", "")}
       </span>
     </div>
-  );
-}
-
-// Checkered strip, like the floor in the website's hero.
-function Checker({ h }: { h: number }) {
-  return (
-    <div
-      className="absolute inset-x-0 bottom-0"
-      style={{ height: h, background: `repeating-conic-gradient(#ffffff 0 25%, #ccfbf1 0 50%) 0 0 / ${h}px ${h}px` }}
-    />
-  );
-}
-
-const SIGN_BANNERS: BannerDef[] = [
-  {
-    id: "sign-front",
-    title: "Shop sign · front parapet",
-    size: "signFront",
-    render: () => (
-      <Frame size="signFront" still className={PRINT_BG}>
-        <SunRays />
-        <Bunting top={0} count={44} />
-        <Checker h={30} />
-        <Mascot className="absolute left-[790px] top-[80px] w-[118px] rotate-6" />
-        <Star className="absolute left-[1760px] top-[300px] w-12" />
-        <Star className="absolute left-[700px] top-[300px] w-10" color="#ffffff" />
-        <div className="absolute left-14 top-[66px]">
-          <KidsLogo kidsW={250} jisi={190} />
-        </div>
-        <div className="absolute left-[960px] top-[92px] font-display text-[92px] leading-[0.95] text-white [text-shadow:0_5px_0_rgb(18_53_91/0.3)]">
-          Indoor Soft Play
-          <br />& Birthday Parties
-        </div>
-        <div className="absolute right-14 top-[86px] flex flex-col items-end gap-5">
-          <FirstFloor size={62} />
-          <SignPhone size={56} />
-        </div>
-      </Frame>
-    ),
-  },
-  {
-    id: "sign-balcony",
-    title: "Shop sign · corner balcony",
-    size: "signBalcony",
-    render: () => (
-      <Frame size="signBalcony" still className={PRINT_BG}>
-        <SunRays />
-        <Bunting top={0} count={32} />
-        <Checker h={34} />
-        <Mascot className="absolute right-[560px] top-[96px] w-[110px] rotate-6" />
-        <div className="absolute left-12 top-[96px]">
-          <KidsLogo kidsW={260} jisi={200} />
-        </div>
-        <div className="absolute left-12 top-[430px] font-display text-[62px] leading-none text-white [text-shadow:0_4px_0_rgb(18_53_91/0.3)]">
-          Indoor Soft Play · Birthday Parties
-        </div>
-        <div className="absolute right-12 top-[110px] flex flex-col items-end gap-6">
-          <FirstFloor size={64} />
-          <SignPhone size={58} />
-        </div>
-      </Frame>
-    ),
-  },
-  {
-    id: "sign-blade",
-    title: "Shop sign · blade (double-sided)",
-    size: "signBlade",
-    render: () => (
-      <Frame size="signBlade" still className={PRINT_BG}>
-        <SunRays />
-        <Bunting top={0} count={11} />
-        <Checker h={34} />
-        <div className="absolute inset-x-0 top-[110px] flex flex-col items-center text-center">
-          <div style={{ width: 380 }}>
-            <JiSiKids className="h-auto w-full" />
-          </div>
-          <div className="mt-4 font-display text-sun [text-shadow:0_6px_0_rgb(18_53_91/0.35)]" style={{ fontSize: 230, lineHeight: 0.8 }}>
-            <JiSiWordmark />
-          </div>
-          <div className="mt-6 font-extrabold uppercase text-white" style={{ fontSize: 62, letterSpacing: "0.16em" }}>
-            Play Zone
-          </div>
-          <div className="mt-10 font-display text-[50px] leading-[1.05] text-white">
-            Soft Play
-            <br />
-            Birthdays
-          </div>
-          <div className="mt-12">
-            <FirstFloor size={52} />
-          </div>
-          <div className="mt-8">
-            <SignPhone size={44} />
-          </div>
-          <Mascot className="mt-12 w-[130px]" />
-        </div>
-      </Frame>
-    ),
-  },
-];
-
-/* ---------- shop signs v2: cloud cut-out, white icon board, round-logo blade ---------- */
-
-// Puffy cloud outline. The teal copy is drawn bigger underneath so the white cloud gets a clean border.
-const CLOUD_BUMPS: [number, number, number][] = [
-  [260, 330, 230], [520, 210, 230], [830, 170, 240], [1140, 190, 240], [1420, 270, 220], [1560, 400, 200],
-  [1300, 470, 180], [900, 480, 190], [500, 470, 180], [240, 440, 190],
-];
-function CloudShape({ w, h }: { w: number; h: number }) {
-  const shapes = (grow: number, fill: string) => (
-    <g fill={fill}>
-      {CLOUD_BUMPS.map(([x, y, r], i) => (
-        <circle key={i} cx={x} cy={y} r={r + grow} />
-      ))}
-      <rect x={240 - grow} y={250 - grow} width={1320 + grow * 2} height={330 + grow * 2} rx={60} />
-    </g>
-  );
-  return (
-    <svg viewBox="0 0 1800 640" className="absolute inset-0" style={{ width: w, height: h }} aria-hidden>
-      <g transform="translate(180 90) scale(0.8)">
-        {shapes(22, "#0f766e")}
-        {shapes(0, "#ffffff")}
-      </g>
-    </svg>
-  );
-}
-
-function Rainbow({ size }: { size: number }) {
-  const bands = ["#ff7a59", "#ffd166", "#5eead4", "#7fd3fb"];
-  return (
-    <svg viewBox="0 0 200 110" style={{ width: size }} aria-hidden>
-      {bands.map((c, i) => (
-        <path key={c} d={`M${20 + i * 14} 105 A${80 - i * 14} ${80 - i * 14} 0 0 1 ${180 - i * 14} 105`} fill="none" stroke={c} strokeWidth="14" />
-      ))}
-    </svg>
   );
 }
 
@@ -682,38 +545,6 @@ function IconTile({ bg, art, label }: { bg: string; art: ReactNode; label: React
 }
 
 const SIGN_V2: BannerDef[] = [
-  {
-    id: "sign-cloud",
-    title: "Shop sign · cloud cut-out (corner balcony)",
-    size: "signCloud",
-    render: () => (
-      <Frame size="signCloud" still className="bg-[#ff00ff]">
-        <div className="absolute left-[230px] top-[4px]">
-          <Rainbow size={400} />
-        </div>
-        <CloudShape w={1800} h={640} />
-        <div className="absolute left-[250px] top-[290px] w-[210px]">
-          <JiSiKids className="h-auto w-full" />
-        </div>
-        <Mascot className="absolute right-[300px] top-[150px] w-[100px] rotate-6" />
-        <div className="absolute left-[450px] top-[150px] flex w-[760px] flex-col items-center text-center">
-          <div className="font-display text-grape [text-shadow:0_6px_0_rgb(18_53_91/0.18)]" style={{ fontSize: 210, lineHeight: 0.8 }}>
-            <JiSiWordmark />
-          </div>
-          <div className="mt-2 font-display uppercase text-cherry" style={{ fontSize: 84, lineHeight: 1, letterSpacing: "0.04em" }}>
-            Play Zone
-          </div>
-          <div className="mt-3">
-            <Tagline size={54} />
-          </div>
-        </div>
-        <div className="absolute right-[230px] top-[300px] flex flex-col items-center gap-4">
-          <FirstFloor size={42} />
-          <SignPhone size={36} />
-        </div>
-      </Frame>
-    ),
-  },
   {
     id: "sign-wide",
     title: "Shop sign · white icon board (front parapet)",
@@ -845,16 +676,10 @@ function SurveyQr({ qr }: { qr: number }) {
     <div className="flex items-center rounded-3xl bg-white text-left shadow-xl" style={{ gap: qr * 0.14, padding: qr * 0.1 }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/qr-survey.svg" alt="QR code for our survey" style={{ width: qr, height: qr }} />
-      <div className="font-display leading-[1.05] text-ink" style={{ fontSize: qr * 0.2, paddingRight: qr * 0.08 }}>
+      <div className="font-display leading-[1.05] text-ink" style={{ fontSize: qr * 0.24, paddingRight: qr * 0.12 }}>
         <span className="text-cherry">Tell us what</span>
         <br />
         you&apos;d love!
-        <div className="font-sans font-bold text-ink" style={{ fontSize: qr * 0.12, marginTop: qr * 0.07 }}>
-          Parents, students &amp; everyone
-        </div>
-        <div className="font-sans font-bold text-ink/70" style={{ fontSize: qr * 0.12, marginTop: qr * 0.02 }}>
-          📝 Scan · 2-min survey
-        </div>
       </div>
     </div>
   );
@@ -1142,8 +967,90 @@ const PAMPHLETS: BannerDef[] = [
 export const BANNERS: BannerDef[] = [
   ...PAMPHLETS,
   ...PRINT_BANNERS,
-  ...SIGN_BANNERS,
   ...SIGN_V2,
+  {
+    id: "opening-flex",
+    title: "Opening Soon · print flex banner",
+    size: "flex",
+    render: () => (
+      <Frame size="flex" still className="bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
+        <div className="absolute inset-0 bg-confetti opacity-50" />
+        <Bunting top={0} count={32} />
+        <Cloud className="absolute left-[40px] top-[470px] w-40 opacity-80" color="#ffffff" />
+        <Cloud className="absolute left-[1000px] top-[90px] w-36 opacity-70" color="#ffffff" />
+        <Star className="absolute left-[1060px] top-[520px] w-12" />
+        <Star className="absolute left-[80px] top-[120px] w-10" />
+
+        {/* left: name, tagline, headline, city */}
+        <div className="absolute left-[60px] top-[80px] flex w-[1000px] flex-col items-center text-center text-white">
+          <KidsLogo kidsW={220} jisi={150} hideName />
+          <div className="mt-3">
+            <LightTagline size={56} />
+          </div>
+          <h1 className="mt-3 font-display text-[150px] leading-[0.9] [text-shadow:0_6px_24px_rgb(15_118_110/0.55)]">{OPENING.when}</h1>
+          <div className="mt-5">
+            <CityPill size={50} />
+          </div>
+        </div>
+
+        {/* right: what's coming + survey */}
+        <InfoSticker top="Ages" bottom="1–12" size={170} className="absolute right-[56px] top-[86px]" />
+        <div className="absolute right-[40px] top-[290px] flex w-[680px] flex-col items-center gap-8">
+          <OfferIcons tile={128} label={30} />
+          <SurveyQr qr={160} />
+        </div>
+
+        <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
+        <div className="absolute bottom-[130px] left-[60px]">
+          <Car className="w-40 -scale-x-100" color="var(--color-cherry)" balloons />
+        </div>
+        <div className="absolute bottom-[130px] left-[560px]">
+          <Car className="w-32" color="var(--color-sun)" />
+        </div>
+        <ContactBar text="WhatsApp us for opening updates" />
+      </Frame>
+    ),
+  },
+  {
+    id: "opening-poster",
+    title: "Opening Soon · print poster",
+    size: "poster",
+    render: () => (
+      <Frame size="poster" still className="bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
+        <div className="absolute inset-0 bg-confetti opacity-50" />
+        <Bunting top={0} count={22} />
+        <Cloud className="absolute left-6 top-[470px] w-40 opacity-80" color="#ffffff" />
+        <Cloud className="absolute right-6 top-[640px] w-36 opacity-70" color="#ffffff" />
+        <Star className="absolute left-16 top-[760px] w-12" />
+        <Star className="absolute right-20 top-[860px] w-10" />
+        <InfoSticker top="Ages" bottom="1–12" size={170} className="absolute right-[44px] top-[110px]" />
+
+        <div className="relative flex flex-col items-center pt-[140px] text-center text-white">
+          <KidsLogo kidsW={250} jisi={180} hideName />
+          <div className="mt-5">
+            <LightTagline size={64} />
+          </div>
+          <h1 className="mt-5 font-display text-[150px] leading-[0.9] [text-shadow:0_6px_24px_rgb(15_118_110/0.55)]">{OPENING.when}</h1>
+          <div className="mt-8">
+            <CityPill size={56} />
+          </div>
+          <div className="mt-10">
+            <OfferIcons tile={180} label={40} />
+          </div>
+          <div className="mt-10">
+            <SurveyQr qr={210} />
+          </div>
+        </div>
+
+        {/* playground fills the space above the road (frozen for print) */}
+        <div className="absolute inset-x-0 bottom-[136px] h-[230px]">
+          <HeroScene className="absolute inset-0 h-full w-full" />
+        </div>
+        <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
+        <ContactBar text="WhatsApp us for opening updates" />
+      </Frame>
+    ),
+  },
   {
     id: "opening-post",
     title: "Opening Soon · Instagram post",

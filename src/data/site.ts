@@ -6,7 +6,6 @@ import type { ShopArtKey } from "@/components/ShopArt";
 
 export const BUSINESS = {
   name: "JiSi Play Zone",
-  tagline: "Indoor Soft Play & Birthday Parties",
   city: "Kuppam",
   address: "Kuppam, Chittoor District, Andhra Pradesh 517425",
   phone: "919441880054", // country code + number, digits only
