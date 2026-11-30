@@ -25,11 +25,11 @@ export const whatsAppLink = (message: string) =>
 // 0 = Sunday ... 6 = Saturday. Times in 24h "HH:MM".
 export const OPENING_HOURS: Record<number, { open: string; close: string }> = {
   0: { open: "10:00", close: "21:00" },
-  1: { open: "11:00", close: "20:30" },
-  2: { open: "11:00", close: "20:30" },
-  3: { open: "11:00", close: "20:30" },
-  4: { open: "11:00", close: "20:30" },
-  5: { open: "11:00", close: "20:30" },
+  1: { open: "11:00", close: "20:00" },
+  2: { open: "11:00", close: "20:00" },
+  3: { open: "11:00", close: "20:00" },
+  4: { open: "11:00", close: "20:00" },
+  5: { open: "11:00", close: "20:00" },
   6: { open: "10:00", close: "21:00" },
 };
 
@@ -168,7 +168,7 @@ export const BIRTHDAY_OPTIONS: BirthdayOption[] = [
     price: 1999,
     tag: "🎉 Budget birthday",
     included: [
-      "Party area for 2 hours with decoration",
+      "Party area for 2 hours with basic decoration",
       "Birthday kid plays free in the play zone for 2 hours",
       "Up to 20 guests in total (kids + adults)",
     ],
@@ -182,7 +182,7 @@ export const BIRTHDAY_OPTIONS: BirthdayOption[] = [
       "The full play area booked just for your party",
       "Party area with decoration",
       "All your little guests play together",
-      "25 to 30 guests in total (kids + adults)",
+      "20 to 40 guests in total (kids + adults)",
     ],
     excluded: ["Cake, snacks & return gifts (add-ons below)"],
   },
@@ -197,10 +197,11 @@ export const BIRTHDAY_ADDONS = [
   { icon: "🎁", name: "Return gifts", detail: "For every little guest" },
   { icon: "🎊", name: "Party poppers", detail: "For the cake moment" },
   { icon: "🔢", name: "Birthday number", detail: "Number candle or balloon" },
+  { icon: "🔠", name: "Name letters", detail: "Birthday kid's name in big CAPITAL letters" },
 ];
 
 export const BIRTHDAY_POLICY = [
-  "Basic Package: up to 20 guests · Full Play Area: 25 to 30 guests (kids + adults in total)",
+  "Basic Package: up to 20 guests · Full Play Area: 20 to 40 guests (kids + adults in total)",
   "Pay 50% advance to block the date and time slot for your celebration; balance on the party day",
   "Advance is not refundable, but you can move the date once or pass the booking to family or friends (tell us on WhatsApp)",
   "Cake, snacks and other add-ons are quoted separately — message or call us",

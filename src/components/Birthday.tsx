@@ -97,7 +97,7 @@ export default function Birthday() {
           <div className="mt-3 flex flex-wrap gap-2">
             <a
               href={whatsAppLink(
-                "Hi JiSi Play Zone! Please share the prices for birthday add-ons: cake (per kg & flavours), snacks, return gifts, party poppers and birthday number."
+                "Hi JiSi Play Zone! Please share the prices for birthday add-ons: cake (per kg & flavours), snacks, return gifts, party poppers, birthday number and name letters."
               )}
               target="_blank"
               rel="noopener noreferrer"
