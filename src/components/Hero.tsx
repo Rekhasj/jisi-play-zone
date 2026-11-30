@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BUSINESS, HERO_SLIDES, OPENING_HOURS, PARTY_AREA_OFFER, PRICING, whatsAppLink } from "@/data/site";
 import { HeroScene } from "./Scenes";
+import { PlayShopCelebrate } from "./Wordmark";
 import { Mascot, Road, Star, rupee } from "./ui";
 
 export const fmtTime = (t: string) => {
@@ -86,6 +87,7 @@ export default function Hero() {
             </span>
           )}
           <p className="mt-5 text-sm font-bold uppercase tracking-[0.25em] text-sun drop-shadow">JiSi Play Zone · Kuppam</p>
+          <PlayShopCelebrate className="mt-2 text-2xl sm:text-3xl" />
           <h1
             key={index}
             className="mt-2 animate-pop text-[2.75rem] leading-[1.02] [text-shadow:0_4px_16px_rgb(15_118_110/0.45)] sm:text-7xl"

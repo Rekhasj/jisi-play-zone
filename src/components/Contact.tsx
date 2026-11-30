@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BIRTHDAY_OPTIONS, BUSINESS, FAQS, NAV_LINKS, OPENING_HOURS, TESTIMONIALS, telLink, whatsAppLink } from "@/data/site";
 import { Logo } from "./Header";
+import { PlayShopCelebrate } from "./Wordmark";
 import { fmtTime } from "./Hero";
 import { Bike, Cloud, Mascot, Section, SectionTitle, Star, Wave, WhatsAppIcon } from "./ui";
 
@@ -242,6 +243,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 border-t-2 border-dashed border-white/15 px-5 pb-10 pt-10 md:grid-cols-3">
         <div>
           <Logo light />
+          <PlayShopCelebrate className="mt-3 text-xl" />
           <p className="mt-4 text-white/80">
             A bright, safe and soft indoor play world in Kuppam, made for little explorers and their families.
           </p>
@@ -320,7 +322,7 @@ export function Footer() {
           </ul>
           <iframe
             title="JiSi Play Zone location on Google Maps"
-            src={`https://www.google.com/maps?q=${encodeURIComponent(BUSINESS.address)}&output=embed`}
+            src={`https://www.google.com/maps?q=${BUSINESS.mapPin}&z=17&output=embed`}
             className="mt-5 h-44 w-full rounded-2xl border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

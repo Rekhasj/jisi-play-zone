@@ -16,7 +16,7 @@ npm run build
 | Phone, WhatsApp, email, address, social links, opening hours | `src/data/site.ts` (`BUSINESS`, `OPENING_HOURS`) |
 | Play prices, socks/parent rules | `src/data/site.ts` (`PRICING`, `RULES`) |
 | Attractions (add `image` to show a photo on a card) | `src/data/site.ts` (`ATTRACTIONS`) |
-| Memberships, birthday packages | `src/data/site.ts` (`MEMBERSHIPS`, `BIRTHDAY_PACKAGES`) |
+| Memberships, birthday packages | `src/data/site.ts` (`MEMBERSHIPS`, `BIRTHDAY_OPTIONS`, `BIRTHDAY_ADDONS`) |
 | Hero slides, gallery, testimonials, FAQs | `src/data/site.ts` |
 | Photos | `public/images/...` (use WebP, ~1600px wide) |
 

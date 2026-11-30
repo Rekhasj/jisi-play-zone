@@ -58,3 +58,16 @@ export function KidsWordmark() {
     </span>
   );
 }
+
+// "Play · Shop · Celebrate" — the tagline used on every board, poster and banner. For dark/teal backgrounds.
+export function PlayShopCelebrate({ className = "" }: { className?: string }) {
+  return (
+    <p className={`font-display leading-none [text-shadow:0_2px_0_rgb(18_53_91/0.25)] ${className}`}>
+      <span className="text-white">Play</span>
+      <span className="text-white/60"> · </span>
+      <span className="text-cherry">Shop</span>
+      <span className="text-white/60"> · </span>
+      <span className="text-sun">Celebrate</span>
+    </p>
+  );
+}

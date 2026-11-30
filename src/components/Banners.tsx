@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { BIRTHDAY_ADDONS, BIRTHDAY_OPTIONS, BUSINESS, MEMBERSHIPS, PRICING } from "@/data/site";
 import { PartyCake, Rocket, SlideScene, SunFace, TrampolineScene, Trophy } from "./Illustrations";
 import { BallPitScene, ClimbScene, HeroScene, PartyScene, SandpitScene } from "./Scenes";
+import { BoardBoy, BoardGirl } from "./BoardKids";
 import { JiSiKids } from "./Kids";
 import { JiSiWordmark, KidsWordmark } from "./Wordmark";
 import { Bike, Car, Cloud, Mascot, Star, WhatsAppIcon } from "./ui";
@@ -23,8 +24,12 @@ export const SIZES = {
   story: { w: 1080, h: 1920, label: "WhatsApp status / story · 1080 × 1920" },
   flex: { w: 1800, h: 900, label: "Print flex banner · 6 × 3 ft" },
   poster: { w: 1200, h: 1800, label: "Print poster · 2 × 3 ft" },
+  posterWide: { w: 1500, h: 1000, label: "Print poster · 3 × 2 ft (landscape)" },
   signFront: { w: 2520, h: 420, label: "Shop sign · front parapet · 42 × 7 ft" },
   signBlade: { w: 600, h: 1600, label: "Shop sign · blade, double-sided · 3 × 8 ft" },
+  nameBoard: { w: 1600, h: 800, label: "Name board · 8 × 4 ft" },
+  wallBoard: { w: 2000, h: 800, label: "Wall banner · 10 × 4 ft" },
+  ledBox: { w: 900, h: 1200, label: "Standing LED board · 3 × 4 ft" },
   a5: { w: 1080, h: 1527, label: "Pamphlet · A5 (148 × 210 mm)" },
   a4: { w: 1080, h: 1527, label: "Flyer · A4 (210 × 297 mm)" },
 } as const;
@@ -80,9 +85,13 @@ function Brand({ light = false, scale = 1 }: { light?: boolean; scale?: number }
   );
 }
 
-function ContactBar({ text = "Book on WhatsApp" }: { text?: string }) {
+// Short shop address for banners that show where to find us.
+const ADDRESS = ["First Floor, Sri Krishna Traders Building", "Nethaji Road, beside Bheema Restaurant", "Kuppam – 517 425"];
+
+// `place`: right side shows the city, the short address, or nothing (then the phone sits in the middle).
+function ContactBar({ text = "Book on WhatsApp", place = "city" }: { text?: string; place?: "city" | "address" | "none" }) {
   return (
-    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink px-14 text-white" style={{ height: 120 }}>
+    <div className={`absolute inset-x-0 bottom-0 flex items-center ${place === "none" ? "justify-center" : "justify-between"} bg-ink px-14 text-white`} style={{ height: 120 }}>
       <div className="flex items-center gap-4">
         <span className="grid h-16 w-16 place-items-center rounded-full bg-[#25d366]">
           <WhatsAppIcon className="h-10 w-10" />
@@ -92,10 +101,19 @@ function ContactBar({ text = "Book on WhatsApp" }: { text?: string }) {
           <div className="font-display text-[40px] leading-none">{BUSINESS.phoneDisplay}</div>
         </div>
       </div>
-      <div className="text-right leading-tight">
-        <div className="text-[22px] font-semibold text-white/70">Indoor soft play</div>
-        <div className="font-display text-[36px] leading-none text-sun">📍 {BUSINESS.city}</div>
-      </div>
+      {place === "address" && (
+        <div className="text-right leading-tight">
+          <div className="font-display text-[34px] leading-none text-sun">📍 {ADDRESS[0]}</div>
+          <div className="mt-1.5 text-[24px] font-semibold text-white/85">{ADDRESS[1]}</div>
+          <div className="text-[24px] font-semibold text-white/85">{ADDRESS[2]}</div>
+        </div>
+      )}
+      {place === "city" && (
+        <div className="text-right leading-tight">
+          <div className="text-[22px] font-semibold text-white/70">Play · Shop · Celebrate</div>
+          <div className="font-display text-[36px] leading-none text-sun">📍 {BUSINESS.city}</div>
+        </div>
+      )}
     </div>
   );
 }
@@ -297,29 +315,42 @@ function PriceBurst({ t, color, size, rotate }: { t: typeof WEEKDAY; color: stri
   );
 }
 
+// Birthday price always carries this note.
+const TC = "*Conditions apply";
+
+// "Play · Shop · Celebrate" stacked on three lines, for the space next to the logo.
+function StackTagline({ size }: { size: number }) {
+  return (
+    <div className="font-display [text-shadow:0_3px_0_rgb(18_53_91/0.25)]" style={{ fontSize: size, lineHeight: 0.98 }}>
+      <div className="text-white">Play</div>
+      <div className="text-cherry">Shop</div>
+      <div className="text-sun">Celebrate</div>
+    </div>
+  );
+}
+
 function BirthdayBurst({ size, rotate }: { size: number; rotate: number }) {
   const k = size / 380;
   return (
     <Burst size={size} color={CORAL} rotate={rotate} spikes={24}>
-      <div className="font-display text-white" style={{ fontSize: 38 * k }}>
+      <div className="font-display text-white" style={{ fontSize: 44 * k, lineHeight: 1.05 }}>
         🎂 Birthday
         <br />
         party just
       </div>
-      <div className="my-1 font-display text-sun [text-shadow:0_5px_0_rgb(18_53_91/0.35)]" style={{ fontSize: (BASIC.price >= 1000 ? 98 : 124) * k, lineHeight: 0.95 }}>
+      <div className="my-2 font-display text-sun [text-shadow:0_5px_0_rgb(18_53_91/0.35)]" style={{ fontSize: (BASIC.price >= 1000 ? 112 : 136) * k, lineHeight: 0.95 }}>
         {inr(BASIC.price)}
+        <sup style={{ fontSize: 0.4 * (BASIC.price >= 1000 ? 112 : 136) * k }}>*</sup>
       </div>
-      <div className="font-bold text-white" style={{ fontSize: 23 * k }}>
-        2 hrs + basic decoration
-        <br />
-        up to 20 guests
+      <div className="font-semibold text-white/85" style={{ fontSize: 20 * k }}>
+        {TC}
       </div>
     </Burst>
   );
 }
 
 // Rides / membership lines with a cartoon on the left.
-function Feature({ art, title, sub, size = 1 }: { art: ReactNode; title: ReactNode; sub: string; size?: number }) {
+function Feature({ art, title, sub, size = 1 }: { art: ReactNode; title: ReactNode; sub?: string; size?: number }) {
   return (
     <div className="flex items-center rounded-full bg-white shadow-xl" style={{ gap: 14 * size, padding: `${10 * size}px ${28 * size}px ${10 * size}px ${14 * size}px` }}>
       <div className="grid shrink-0 place-items-center rounded-full bg-lilac" style={{ width: 84 * size, height: 84 * size }}>
@@ -329,9 +360,11 @@ function Feature({ art, title, sub, size = 1 }: { art: ReactNode; title: ReactNo
         <div className="whitespace-nowrap font-display text-ink" style={{ fontSize: 36 * size }}>
           {title}
         </div>
-        <div className="whitespace-nowrap font-semibold text-ink/65" style={{ fontSize: 22 * size }}>
-          {sub}
-        </div>
+        {sub && (
+          <div className="whitespace-nowrap font-semibold text-ink/65" style={{ fontSize: 22 * size }}>
+            {sub}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -355,15 +388,16 @@ const MemberFeature = ({ size }: { size?: number }) => (
 
 function QrMini({ size, light = false }: { size: number; light?: boolean }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center" style={{ gap: size * 0.14 }}>
       <div className="rounded-2xl bg-white p-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/qr-location.svg" alt="QR code for our location" style={{ width: size, height: size }} />
       </div>
-      <div className={`font-display leading-tight ${light ? "text-white" : "text-ink"}`} style={{ fontSize: size * 0.2 }}>
-        📍 Scan for
-        <br />
-        location
+      {/* pin on its own line so both words line up on the left */}
+      <div className={`flex flex-col items-start font-display ${light ? "text-white" : "text-ink"}`} style={{ fontSize: size * 0.22, lineHeight: 1.05 }}>
+        <span style={{ fontSize: size * 0.3, lineHeight: 1, marginLeft: -size * 0.05 }}>📍</span>
+        <span className="mt-1">Scan for</span>
+        <span className="text-sun">location</span>
       </div>
     </div>
   );
@@ -406,10 +440,8 @@ const PRINT_BANNERS: BannerDef[] = [
         <div className="absolute left-12 top-[78px]">
           <div className="flex items-end gap-12">
             <KidsLogo kidsW={210} jisi={140} />
-            <div className="pb-4 font-display text-[72px] leading-[0.95] text-white">
-              Indoor Soft Play
-              <br />
-              for Kids
+            <div className="pb-2">
+              <StackTagline size={64} />
             </div>
           </div>
           <div className="mt-7">
@@ -450,7 +482,9 @@ const PRINT_BANNERS: BannerDef[] = [
 
         <div className="absolute inset-x-0 top-[84px] flex flex-col items-center text-center">
           <KidsLogo kidsW={240} jisi={150} />
-          <div className="mt-4 font-display text-[80px] leading-none text-white">Indoor Soft Play for Kids</div>
+          <div className="mt-4">
+            <LightTagline size={80} />
+          </div>
           <div className="mt-8">
             <Attractions size={170} gap={28} labelSize={28} />
           </div>
@@ -473,6 +507,48 @@ const PRINT_BANNERS: BannerDef[] = [
           <MemberFeature size={0.78} />
         </div>
         <Footer h={190} qr={130} phone={48} />
+      </Frame>
+    ),
+  },
+  {
+    id: "print-poster-wide",
+    title: "Combined · print poster, landscape",
+    size: "posterWide",
+    render: () => (
+      <Frame size="posterWide" still className={PRINT_BG}>
+        <SunRays />
+        <Bunting top={0} count={28} />
+
+        {/* left: brand, attractions, prices + rides/membership */}
+        <div className="absolute left-10 top-[100px]">
+          <div className="flex items-end gap-10">
+            <KidsLogo kidsW={200} jisi={136} />
+            <div className="pb-2">
+              <StackTagline size={58} />
+            </div>
+          </div>
+          <div className="mt-10">
+            <Attractions size={145} gap={22} labelSize={26} />
+          </div>
+          <div className="mt-11 flex items-center gap-5">
+            <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={232} rotate={-6} />
+            <PriceBurst t={WEEKEND} color="#ffffff" size={232} rotate={5} />
+            <div className="ml-2 flex flex-col gap-4">
+              <RidesFeature size={0.8} />
+              <MemberFeature size={0.8} />
+            </div>
+          </div>
+        </div>
+
+        {/* right: birthday */}
+        <div className="absolute right-6 top-[96px] flex w-[470px] flex-col items-center">
+          <BirthdayBurst size={370} rotate={-4} />
+          <div className="-mt-2 w-[430px]">
+            <PartyScene className="h-auto w-full" accent={CORAL} transparent />
+          </div>
+        </div>
+
+        <Footer h={124} qr={96} phone={42} />
       </Frame>
     ),
   },
@@ -543,6 +619,245 @@ function IconTile({ bg, art, label }: { bg: string; art: ReactNode; label: React
     </div>
   );
 }
+
+// Three flat toy blocks for the name board.
+function ToyCubes({ w }: { w: number }) {
+  return (
+    <svg viewBox="0 0 100 92" style={{ width: w }} aria-hidden>
+      <rect x="2" y="48" width="44" height="42" rx="6" fill="#ec4899" />
+      <rect x="52" y="48" width="44" height="42" rx="6" fill="#facc15" />
+      <rect x="27" y="2" width="44" height="42" rx="6" fill="#1ab6c9" />
+    </svg>
+  );
+}
+
+function PhoneIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <path
+        fill="currentColor"
+        d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"
+      />
+    </svg>
+  );
+}
+
+// Thick "raised letter" look for the 3D board: stacked shadows make the extrusion, then a soft drop shadow.
+const raised = (depth: number, side: string, blur = "rgb(18 53 91 / 0.3)") =>
+  [...Array.from({ length: depth }, (_, i) => `0 ${i + 1}px 0 ${side}`), `0 ${depth + 8}px ${depth + 10}px ${blur}`].join(", ");
+
+// Glossy raised letters: the extruded copy underneath, a shiny gradient copy on top.
+function GlossyText({ children, size, color, light, dark, depth }: { children: ReactNode; size: number; color: string; light: string; dark: string; depth: number }) {
+  return (
+    <div className="relative whitespace-nowrap font-display" style={{ fontSize: size, lineHeight: 0.9 }}>
+      <div style={{ color, textShadow: raised(depth, dark) }}>{children}</div>
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{ background: `linear-gradient(180deg, #ffffffcc 0%, ${light} 22%, ${color} 55%, ${color} 100%)`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+const CYAN = "#1ab6c9";
+const PINK = "#ec1c7f";
+
+const NAME_BOARD: BannerDef[] = [
+  {
+    id: "name-board",
+    title: "Name board · 3D · 8 × 4 ft",
+    size: "nameBoard",
+    render: () => {
+      // short fan of dashes either side of the name: three cyan, one pink
+      const rays: [number, string][] = [
+        [-38, CYAN],
+        [-12, CYAN],
+        [14, CYAN],
+        [38, PINK],
+      ];
+      return (
+        <Frame size="nameBoard" still className="bg-gradient-to-b from-white via-white to-[#f1fafb]">
+          {[
+            ["left-[50px] top-[440px] w-14", CYAN],
+            ["left-[330px] top-[600px] w-12", CYAN],
+            ["left-[420px] top-[40px] w-9", PINK],
+            ["right-[60px] top-[60px] w-14", CYAN],
+            ["right-[50px] top-[400px] w-12", PINK],
+            ["right-[400px] top-[610px] w-9", PINK],
+          ].map(([c, color]) => (
+            <div key={c} className={`absolute ${c}`}>
+              <Star className="w-full" color={color} />
+            </div>
+          ))}
+
+          {/* sister on the left, brother on the right — flat print */}
+          <div className="absolute left-[30px] top-[70px]">
+            <BoardGirl className="w-[350px] -rotate-3" />
+          </div>
+          <div className="absolute bottom-[160px] left-[40px]">
+            <ToyCubes w={150} />
+          </div>
+          <div className="absolute right-[30px] top-[80px]">
+            <BoardBoy className="w-[340px] rotate-3" />
+          </div>
+          <div className="absolute bottom-[160px] right-[30px]">
+            <Car className="w-[190px] -scale-x-100" color={CYAN} />
+          </div>
+
+          {/* raised letters */}
+          <div className="absolute inset-x-0 top-[70px] flex flex-col items-center">
+            <div className="relative">
+              {rays.map(([a, c]) => (
+                <span
+                  key={a}
+                  className="absolute left-[-120px] top-[46%] h-[22px] w-[80px] rounded-full"
+                  style={{ background: c, boxShadow: "0 5px 0 rgb(18 53 91 / 0.25)", transform: `translateY(-50%) rotate(${-a}deg)`, transformOrigin: "150% 50%" }}
+                />
+              ))}
+              {rays.map(([a, c]) => (
+                <span
+                  key={`r${a}`}
+                  className="absolute right-[-120px] top-[46%] h-[22px] w-[80px] rounded-full"
+                  style={{ background: c, boxShadow: "0 5px 0 rgb(18 53 91 / 0.25)", transform: `translateY(-50%) rotate(${a}deg)`, transformOrigin: "-50% 50%" }}
+                />
+              ))}
+              <GlossyText size={340} color={CYAN} light="#7fe0ec" dark="#0e8193" depth={16}>
+                JiSi
+              </GlossyText>
+            </div>
+            <div className="-mt-2">
+              <GlossyText size={164} color={PINK} light="#ff7ab8" dark="#a3105a" depth={11}>
+                PLAY ZONE
+              </GlossyText>
+            </div>
+          </div>
+
+          {/* wavy cyan strip */}
+          <svg viewBox="0 0 1600 190" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[190px] w-full" aria-hidden>
+            <path d="M0 50 C 200 10, 420 70, 640 44 S 1100 20, 1300 46 S 1520 60, 1600 30 V190 H0 Z" fill="#0e8193" />
+            <path d="M0 62 C 200 22, 420 82, 640 56 S 1100 32, 1300 58 S 1520 72, 1600 42 V190 H0 Z" fill={CYAN} />
+          </svg>
+          <div className="absolute inset-x-0 bottom-[22px] flex items-center justify-center gap-10 text-white">
+            <div className="flex items-center gap-6 font-display text-[66px] leading-none [text-shadow:0_4px_0_rgb(14_100_115/0.7)]">
+              <span>Play</span>
+              <Star className="w-11" />
+              <span>Shop</span>
+              <Star className="w-11" />
+              <span>Celebrate</span>
+            </div>
+            <span className="h-[70px] w-[4px] rounded-full bg-white/80" />
+            <div className="flex items-center gap-4">
+              <span className="grid h-[76px] w-[76px] place-items-center rounded-full bg-white text-[#0e8193]">
+                <PhoneIcon className="h-[60%] w-[60%]" />
+              </span>
+              <span className="font-display text-[66px] leading-none [text-shadow:0_4px_0_rgb(14_100_115/0.7)]">{BUSINESS.phoneDisplay.replace("+91 ", "")}</span>
+            </div>
+          </div>
+        </Frame>
+      );
+    },
+  },
+];
+
+// 10 × 4 ft wall banner in the website's look: teal sky, kids + JiSi + balloon mascot, attractions and the playground.
+const WALL_BOARD: BannerDef[] = [
+  {
+    id: "wall-board",
+    title: "Wall banner · 10 × 4 ft",
+    size: "wallBoard",
+    render: () => (
+      <Frame size="wallBoard" still className="bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
+        <div className="absolute inset-0 bg-confetti opacity-50" />
+        <Bunting top={0} count={40} />
+        <Star className="absolute left-[60px] top-[96px] w-12" />
+        <Star className="absolute left-[1000px] top-[300px] w-10" />
+        <Star className="absolute left-[1050px] top-[120px] w-10" color="var(--color-cherry)" />
+
+        {/* left: logo, tagline, attractions */}
+        <div className="absolute left-[70px] top-[128px] flex w-[1000px] flex-col items-center text-center">
+          <div className="flex items-end gap-4">
+            <JiSiKids className="h-auto w-[210px]" />
+            <div className="pb-2 leading-none">
+              <div className="font-display text-sun [text-shadow:0_7px_0_rgb(18_53_91/0.35)]" style={{ fontSize: 190, lineHeight: 0.8 }}>
+                <JiSiWordmark />
+              </div>
+              <div className="mt-3 font-extrabold uppercase text-white" style={{ fontSize: 58, letterSpacing: "0.2em" }}>
+                Play Zone
+              </div>
+            </div>
+            <Mascot className="mb-2 w-[110px]" />
+          </div>
+          <div className="mt-5">
+            <LightTagline size={60} />
+          </div>
+          <div className="mt-6">
+            <Attractions size={120} gap={30} labelSize={28} />
+          </div>
+        </div>
+
+        {/* right: what's inside */}
+        <div className="absolute right-[60px] top-[104px] flex w-[800px] flex-col gap-5">
+          <Feature size={1.12} art={<Car className="w-[90%]" color="var(--color-cherry)" />} title={<>Car, bike &amp; scooty rides</>} />
+          <Feature size={1.12} art={<span className="text-[56px] leading-none">🧸</span>} title={<>Toys, stationery &amp; gifts</>} />
+          <Feature size={1.12} art={<PartyCake className="w-[70%]" />} title={<>Birthday parties</>} />
+        </div>
+
+        {/* playground on the road */}
+        <div className="absolute bottom-[136px] right-0 h-[150px] w-[900px] opacity-95">
+          <HeroScene className="absolute inset-0 h-full w-full" />
+        </div>
+        <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
+        <div className="absolute bottom-[130px] left-[1040px]">
+          <Car className="w-36 -scale-x-100" color="var(--color-sun)" balloons />
+        </div>
+        <ContactBar text="Call or WhatsApp" place="address" />
+      </Frame>
+    ),
+  },
+];
+
+// 3 × 4 ft standing LED box sign: white face with the logo, teal strip with First Floor and the phone number.
+const LED_BOARD: BannerDef[] = [
+  {
+    id: "led-board",
+    title: "Standing LED board · 3 × 4 ft",
+    size: "ledBox",
+    render: () => (
+      <Frame size="ledBox" still className="bg-white">
+        <div className="absolute inset-0 flex flex-col">
+          {/* white face: kids, name, tagline */}
+          <div className="flex flex-1 flex-col items-center justify-center pt-2">
+            <JiSiKids className="h-auto w-[270px]" />
+            <div className="mt-4 font-display text-grape" style={{ fontSize: 290, lineHeight: 0.8, paddingTop: 70 }}>
+              <JiSiWordmark />
+            </div>
+            <div className="mt-6 font-display uppercase text-cherry" style={{ fontSize: 112, lineHeight: 0.9, letterSpacing: "0.06em" }}>
+              Play Zone
+            </div>
+            <div className="mt-6">
+              <Tagline size={50} />
+            </div>
+            <div className="mt-7 rounded-full bg-cherry px-9 py-3 font-display text-[46px] leading-none text-white">Open 10 AM – 8 PM</div>
+          </div>
+          {/* coral line + teal strip: where to go and who to call */}
+          <div className="h-[14px] bg-cherry" />
+          <div className="flex h-[290px] flex-col items-center justify-center bg-grape text-white">
+            <div className="font-display text-[88px] leading-none text-sun">First Floor ↑</div>
+            <div className="mt-7 flex items-center gap-5">
+              <span className="grid h-[84px] w-[84px] place-items-center rounded-full bg-white text-grape">
+                <PhoneIcon className="h-[58%] w-[58%]" />
+              </span>
+              <span className="font-display text-[76px] leading-none">{BUSINESS.phoneDisplay.replace("+91 ", "")}</span>
+            </div>
+          </div>
+        </div>
+      </Frame>
+    ),
+  },
+];
 
 const SIGN_V2: BannerDef[] = [
   {
@@ -640,7 +955,7 @@ function OfferIcons({ tile, label }: { tile: number; label: number }) {
   const items: [string, ReactNode, ReactNode][] = [
     ["bg-white", <SlideScene key="s" className="w-[150%] max-w-none" />, <>Soft<br />Play</>],
     ["bg-cherry", <Car key="c" className="w-[78%]" color="#ffffff" />, <>Ride-on<br />Cars</>],
-    ["bg-sun", <span key="t" style={{ fontSize: tile * 0.5, lineHeight: 1 }}>🧸</span>, <>Toys &amp;<br />Books</>],
+    ["bg-sun", <span key="t" style={{ fontSize: tile * 0.5, lineHeight: 1 }}>🧸</span>, <>Toys, Stationery<br />&amp; Gifts</>],
     ["bg-white", <PartyCake key="p" className="w-[70%]" />, <>Birthday<br />Parties</>],
   ];
   return (
@@ -850,9 +1165,10 @@ const PAMPHLETS: BannerDef[] = [
           <div className="mt-6 flex rotate-[-2deg] items-center gap-4 rounded-full bg-cherry px-10 py-4 shadow-xl">
             <span className="text-[50px] leading-none">🎂</span>
             <span className="font-display text-[46px] leading-none text-white">
-              Birthday parties at just <span className="text-sun">{inr(BASIC.price)}</span>
+              Birthday parties at just <span className="text-sun">{inr(BASIC.price)}*</span>
             </span>
           </div>
+          <div className="mt-2 text-[20px] font-semibold text-ink/60">{TC}</div>
         </div>
         <PamphletFooter />
       </Frame>
@@ -967,6 +1283,9 @@ const PAMPHLETS: BannerDef[] = [
 export const BANNERS: BannerDef[] = [
   ...PAMPHLETS,
   ...PRINT_BANNERS,
+  ...LED_BOARD,
+  ...WALL_BOARD,
+  ...NAME_BOARD,
   ...SIGN_V2,
   {
     id: "opening-flex",
@@ -994,7 +1313,6 @@ export const BANNERS: BannerDef[] = [
         </div>
 
         {/* right: what's coming + survey */}
-        <InfoSticker top="Ages" bottom="1–12" size={170} className="absolute right-[56px] top-[86px]" />
         <div className="absolute right-[40px] top-[290px] flex w-[680px] flex-col items-center gap-8">
           <OfferIcons tile={128} label={30} />
           <SurveyQr qr={160} />
@@ -1007,7 +1325,7 @@ export const BANNERS: BannerDef[] = [
         <div className="absolute bottom-[130px] left-[560px]">
           <Car className="w-32" color="var(--color-sun)" />
         </div>
-        <ContactBar text="WhatsApp us for opening updates" />
+        <ContactBar text="WhatsApp us for opening updates" place="none" />
       </Frame>
     ),
   },
@@ -1023,7 +1341,6 @@ export const BANNERS: BannerDef[] = [
         <Cloud className="absolute right-6 top-[640px] w-36 opacity-70" color="#ffffff" />
         <Star className="absolute left-16 top-[760px] w-12" />
         <Star className="absolute right-20 top-[860px] w-10" />
-        <InfoSticker top="Ages" bottom="1–12" size={170} className="absolute right-[44px] top-[110px]" />
 
         <div className="relative flex flex-col items-center pt-[140px] text-center text-white">
           <KidsLogo kidsW={250} jisi={180} hideName />
@@ -1047,7 +1364,49 @@ export const BANNERS: BannerDef[] = [
           <HeroScene className="absolute inset-0 h-full w-full" />
         </div>
         <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
-        <ContactBar text="WhatsApp us for opening updates" />
+        <ContactBar text="WhatsApp us for opening updates" place="none" />
+      </Frame>
+    ),
+  },
+  {
+    id: "opening-poster-wide",
+    title: "Opening Soon · print poster, landscape",
+    size: "posterWide",
+    render: () => (
+      <Frame size="posterWide" still className="bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
+        <div className="absolute inset-0 bg-confetti opacity-50" />
+        <Bunting top={0} count={28} />
+        <Cloud className="absolute left-[1240px] top-[540px] w-28 opacity-80" color="#ffffff" />
+        <Star className="absolute left-[60px] top-[110px] w-10" />
+        <Star className="absolute left-[900px] top-[560px] w-9" />
+
+        {/* left: name, tagline, headline, city */}
+        <div className="absolute left-[40px] top-[120px] flex w-[860px] flex-col items-center text-center text-white">
+          <KidsLogo kidsW={190} jisi={130} hideName />
+          <div className="mt-3">
+            <LightTagline size={50} />
+          </div>
+          <h1 className="mt-4 whitespace-nowrap font-display text-[116px] leading-[0.9] [text-shadow:0_6px_24px_rgb(15_118_110/0.55)]">{OPENING.when}</h1>
+          <div className="mt-6">
+            <CityPill size={46} />
+          </div>
+        </div>
+
+        {/* right: what's coming + survey */}
+        <div className="absolute right-[30px] top-[120px] flex w-[580px] flex-col items-center gap-9">
+          <OfferIcons tile={118} label={27} />
+          <SurveyQr qr={150} />
+        </div>
+
+        {/* playground on the road (frozen for print) */}
+        <div className="absolute bottom-[136px] left-[300px] right-0 h-[220px]">
+          <HeroScene className="absolute inset-0 h-full w-full" />
+        </div>
+        <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
+        <div className="absolute bottom-[130px] left-[60px]">
+          <Car className="w-36 -scale-x-100" color="var(--color-cherry)" balloons />
+        </div>
+        <ContactBar text="WhatsApp us for opening updates" place="none" />
       </Frame>
     ),
   },
@@ -1064,7 +1423,6 @@ export const BANNERS: BannerDef[] = [
         <Star className="absolute left-16 top-[560px] w-12" />
         <Star className="absolute right-20 top-[620px] w-9" />
         <Specks items={POST_SPECKS} />
-        <InfoSticker top="Ages" bottom="1–12" size={140} className="absolute right-12 top-[110px]" />
         <div className="relative flex flex-col items-center pt-[124px] text-center text-white">
           <KidsLogo kidsW={180} jisi={156} hideName />
           <div className="mt-4">
@@ -1089,7 +1447,7 @@ export const BANNERS: BannerDef[] = [
         <div className="absolute inset-x-0 bottom-[128px] flex justify-center">
           <SurveyQr qr={124} />
         </div>
-        <ContactBar text="WhatsApp us for opening updates" />
+        <ContactBar text="WhatsApp us for opening updates" place="none" />
       </Frame>
     ),
   },
@@ -1106,7 +1464,6 @@ export const BANNERS: BannerDef[] = [
         <Star className="absolute left-20 top-[900px] w-14" />
         <Star className="absolute right-16 top-[1080px] w-10" />
         <Specks items={STORY_SPECKS} />
-        <InfoSticker top="Ages" bottom="1–12" size={170} className="absolute right-14 top-[150px]" />
         <div className="relative z-10 flex flex-col items-center pt-[160px] text-center text-white">
           <KidsLogo kidsW={230} jisi={176} hideName />
           <div className="mt-6">
@@ -1133,7 +1490,7 @@ export const BANNERS: BannerDef[] = [
         <div className="absolute inset-x-0 bottom-[120px] h-[300px]">
           <HeroScene className="absolute inset-0 h-full w-full" />
         </div>
-        <ContactBar text="WhatsApp us for opening updates" />
+        <ContactBar text="WhatsApp us for opening updates" place="none" />
       </Frame>
     ),
   },
@@ -1197,21 +1554,25 @@ export const BANNERS: BannerDef[] = [
       <Frame size="post" className="bg-pink-soft">
         <div className="absolute inset-0 bg-confetti opacity-40" />
         <Bunting top={0} count={20} />
-        <div className="relative flex px-12 pt-24">
+        <div className="relative flex px-12 pt-20">
           <div className="w-[560px]">
             <Brand scale={0.85} />
             <div className="mt-6 inline-block rotate-[-3deg] rounded-full bg-grape px-6 py-2 font-display text-[34px] text-white">
               🎉 Birthday parties
             </div>
             <h1 className="mt-4 font-display text-[78px] leading-[0.95] text-ink">Celebrate your birthday at just</h1>
-            <div className="font-display text-[190px] leading-[0.85] text-cherry-dark">{inr(BASIC.price)}</div>
+            <div className="font-display text-[176px] leading-[0.85] text-cherry-dark">
+              {inr(BASIC.price)}
+              <sup className="text-[74px]">*</sup>
+            </div>
+            <div className="mt-1 text-[22px] font-semibold text-ink/60">{TC}</div>
           </div>
           <PartyScene className="-mr-6 mt-10 w-[480px] flex-1" accent="var(--color-grape)" />
         </div>
-        <div className="relative mx-12 mt-6 rounded-[44px] bg-white px-10 py-7 shadow-xl">
+        <div className="relative mx-12 mt-4 rounded-[44px] bg-white px-10 py-6 shadow-xl">
           <BirthdayList />
         </div>
-        <p className="relative mt-5 text-center text-[26px] font-bold text-ink/80">
+        <p className="relative mt-4 text-center text-[26px] font-bold text-ink/80">
           🏰 Full play area booking also available · Add-ons: cake, snacks, return gifts & more
         </p>
         <ContactBar text="Book your date & time slot" />
@@ -1236,7 +1597,11 @@ export const BANNERS: BannerDef[] = [
             <br />
             birthday at just
           </h1>
-          <div className="font-display text-[260px] leading-[0.85] text-cherry-dark">{inr(BASIC.price)}</div>
+          <div className="font-display text-[260px] leading-[0.85] text-cherry-dark">
+            {inr(BASIC.price)}
+            <sup className="text-[110px]">*</sup>
+          </div>
+          <div className="mt-2 text-[30px] font-semibold text-ink/60">{TC}</div>
         </div>
         <PartyScene className="relative mx-auto mt-0 w-[600px]" accent="var(--color-grape)" />
         <div className="relative mx-14 mt-2 rounded-[48px] bg-white px-12 py-9 shadow-xl">
@@ -1284,8 +1649,11 @@ export const BANNERS: BannerDef[] = [
             <PartyScene className="w-52 shrink-0" accent="var(--color-grape)" />
             <div className="leading-tight">
               <div className="text-[28px] font-bold uppercase text-ink/70">🎂 Birthday parties at just</div>
-              <div className="font-display text-[100px] leading-none text-cherry-dark">{inr(BASIC.price)}</div>
-              <div className="text-[24px] font-semibold text-ink/75">Party area 2 hrs + basic decoration · up to 20 guests</div>
+              <div className="font-display text-[100px] leading-none text-cherry-dark">
+                {inr(BASIC.price)}
+                <sup className="text-[44px]">*</sup>
+              </div>
+              <div className="text-[22px] font-semibold text-ink/60">{TC}</div>
             </div>
           </div>
         </div>

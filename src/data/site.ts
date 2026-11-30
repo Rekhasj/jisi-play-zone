@@ -11,7 +11,8 @@ export const BUSINESS = {
   phone: "919441880054", // country code + number, digits only
   phoneDisplay: "+91 94418 80054",
   email: "rekhasj21@gmail.com",
-  mapsLink: "https://maps.google.com/?q=Kuppam+Andhra+Pradesh",
+  mapPin: "12.742692,78.345009", // exact spot of the play zone (lat,lng); also in /public/qr-location.svg
+  mapsLink: "https://maps.google.com/?q=12.742692,78.345009",
   instagram: "https://instagram.com/",
   facebook: "https://facebook.com/",
   youtube: "https://youtube.com/",
