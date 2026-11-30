@@ -9,8 +9,10 @@ export const metadata: Metadata = {
 // Preview scale for the gallery (banners are drawn at 1080 px wide).
 const SCALE = 0.4;
 
-export default async function BannersPage({ searchParams }: { searchParams: Promise<{ b?: string }> }) {
-  const { b } = await searchParams;
+export default async function BannersPage({ searchParams }: { searchParams: Promise<{ b?: string; t?: string }> }) {
+  const { b, t } = await searchParams;
+  // ?t=<seconds> freezes every animation at that moment, so a video can be saved frame by frame.
+  const freezeAt = t !== undefined && Number.isFinite(Number(t)) ? Math.round(Number(t) * 1000) : null;
   const single = BANNERS.find((x) => x.id === b);
 
   // ?b=<id> shows one banner at full size, for saving as an image.
@@ -20,6 +22,13 @@ export default async function BannersPage({ searchParams }: { searchParams: Prom
         {/* hide the Next.js dev badge so it doesn't show up in saved images */}
         <style>{"nextjs-portal{display:none!important}"}</style>
         {single.render()}
+        {freezeAt !== null && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(){function f(){document.getAnimations().forEach(function(a){a.pause();a.currentTime=${freezeAt};});}f();document.addEventListener("DOMContentLoaded",f);window.addEventListener("load",f);setInterval(f,100);})();`,
+            }}
+          />
+        )}
       </div>
     );
 

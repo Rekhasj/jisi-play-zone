@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Kuppam's indoor soft play zone for kids aged 1–12: ball pool, slides, trampoline, sandpit, car & bike rides and birthday party packages. Book on WhatsApp.",
   // bump ?v= whenever the icon changes so browsers drop the cached one
-  icons: { icon: "/jisi.svg?v=2" },
+  icons: { icon: "/jisi.svg?v=4" },
   openGraph: {
     title: "JiSi Play Zone, Kuppam",
     description: "Indoor soft play & birthday parties for kids. Book on WhatsApp.",

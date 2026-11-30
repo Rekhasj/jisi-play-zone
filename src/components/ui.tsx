@@ -187,7 +187,8 @@ export function Road({ className = "" }: { className?: string }) {
         <Bike className="w-14 -scale-x-100" />
       </div>
       <div className="absolute bottom-1 left-0 animate-drive">
-        <Car className="w-24 animate-bob" />
+        {/* the Car art faces left, so mirror it to drive bonnet first, and turn the wheels the matching way */}
+        <Car className="w-24 -scale-x-100 animate-bob wheels-reverse" />
       </div>
     </div>
   );

@@ -127,7 +127,7 @@ export default function Birthday() {
       {/* balloon car driving past under the party */}
       <div className="h-20" />
       <div className="pointer-events-none absolute bottom-3 left-0 animate-drive [animation-duration:16s]">
-        <Car balloons className="w-28" color="var(--color-grape)" />
+        <Car balloons className="w-28 -scale-x-100 wheels-reverse" color="var(--color-grape)" />
       </div>
       <Star className="absolute bottom-24 right-6 w-9 animate-wiggle" />
     </Section>
