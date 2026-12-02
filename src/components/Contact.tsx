@@ -123,7 +123,7 @@ export function BookingForm() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const lines = [
-      "Hi JiSi Play Zone! 👋",
+      "Hi JiSi Play Zone!",
       `Name: ${form.name}`,
       `Enquiry: ${form.purpose}`,
       form.date && `Date: ${new Date(form.date).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}`,
@@ -131,7 +131,12 @@ export function BookingForm() {
       form.childAge && `Child's age: ${form.childAge}`,
       form.note && `Note: ${form.note}`,
     ].filter(Boolean);
-    window.open(whatsAppLink(lines.join("\n")), "_blank", "noopener,noreferrer");
+    const link = whatsAppLink(lines.join("\n"));
+    // Phones: open WhatsApp from this tab, so coming back shows our website (a new tab came back blank).
+    // Computers: keep the website open and use a new tab for WhatsApp Web.
+    const isPhone = window.matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isPhone) window.location.href = link;
+    else window.open(link, "_blank", "noopener,noreferrer");
   };
 
   const input = "w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-base font-medium text-ink outline-none transition focus:border-grape focus:bg-lilac/40";
@@ -165,11 +170,24 @@ export function BookingForm() {
           </div>
           <input required placeholder="Parent's name *" value={form.name} onChange={set("name")} className={input} autoComplete="name" />
           <div className="grid grid-cols-2 gap-3">
-            <label className="text-sm font-bold">
+            <label className="block min-w-0 text-sm font-bold">
               📅 Date
-              <input type="date" min={today} value={form.date} onChange={set("date")} className={`${input} mt-1 px-2`} />
+              {/* iPhone Safari: date box ignores width unless min-w-0 + no native look, and shows no placeholder */}
+              <span className="relative mt-1 block">
+                <input
+                  type="date"
+                  min={today}
+                  value={form.date}
+                  onChange={set("date")}
+                  aria-label="Date"
+                  className={`${input} date-input block h-[52px] min-w-0 appearance-none px-3 py-0 ${form.date ? "" : "text-transparent"}`}
+                />
+                {!form.date && (
+                  <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center font-medium text-slate-400">Pick a date</span>
+                )}
+              </span>
             </label>
-            <div className="text-sm font-bold">
+            <div className="min-w-0 text-sm font-bold">
               👧 Kids
               <div className="mt-1 flex items-center justify-between rounded-2xl border-2 border-slate-200 px-1.5 py-1.5">
                 <button

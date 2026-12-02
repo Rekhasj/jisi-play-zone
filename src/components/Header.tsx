@@ -16,7 +16,7 @@ const NAV_STYLE: Record<string, { icon: string; bg: string }> = {
   "#shop": { icon: "🛍️", bg: "bg-tangerine" },
   "#gallery": { icon: "📸", bg: "bg-grass" },
   "#testimonials": { icon: "⭐", bg: "bg-sun" },
-  "#contact": { icon: "📞", bg: "bg-sky" },
+  "#book": { icon: "📞", bg: "bg-sky" },
 };
 
 export function Logo({ light }: { light?: boolean }) {
@@ -46,6 +46,21 @@ const RIBBON = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  // Phones: open every WhatsApp link from this tab, so coming back from WhatsApp shows the website
+  // (a new tab came back as a blank screen on iPhone). Computers keep the new tab for WhatsApp Web.
+  useEffect(() => {
+    const isPhone = window.matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (!isPhone) return;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a[href^='https://wa.me/']") as HTMLAnchorElement | null;
+      if (!a) return;
+      e.preventDefault();
+      window.location.href = a.href;
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);

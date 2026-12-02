@@ -8,6 +8,7 @@ export function TeddyBear({ className = "" }: { className?: string }) {
   const light = "#f3d1a8";
   return (
     <svg viewBox="0 0 120 120" className={className} aria-hidden>
+      <g className="anim-rock">
       {/* ears */}
       <circle cx="36" cy="28" r="12" fill={fur} {...S} />
       <circle cx="84" cy="28" r="12" fill={fur} {...S} />
@@ -32,6 +33,7 @@ export function TeddyBear({ className = "" }: { className?: string }) {
       {/* bow tie */}
       <path d="M48 68 L60 73 L48 78 Z M72 68 L60 73 L72 78 Z" fill="var(--color-cherry)" {...S} />
       <circle cx="60" cy="73" r="3.5" fill="var(--color-sun)" stroke={INK} strokeWidth="2" />
+      </g>
     </svg>
   );
 }
@@ -50,10 +52,12 @@ export function StoryBooks({ className = "" }: { className?: string }) {
       <path d="M60 32 V64" stroke={INK} strokeWidth="2.5" />
       <path d="M28 34 Q40 31 52 37 M28 42 Q40 39 52 45 M28 50 Q38 48 46 51" stroke="var(--color-sky)" strokeWidth="3" strokeLinecap="round" fill="none" />
       {/* little star picture on the right page */}
-      <path d="M80 34 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 -3.8 -7 3.8 1.5 -7.5 -5.5 -5 7.5 -1 Z" fill="var(--color-cherry)" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <g className="anim-twinkle" style={{ animationDelay: "-0.6s" }}>
+        <path d="M80 34 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 -3.8 -7 3.8 1.5 -7.5 -5.5 -5 7.5 -1 Z" fill="var(--color-cherry)" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      </g>
       {/* sparkles */}
-      <path d="M12 16 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" fill="var(--color-sun)" />
-      <path d="M106 12 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 Z" fill="var(--color-sun)" />
+      <path className="anim-twinkle" d="M12 16 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" fill="var(--color-sun)" />
+      <path className="anim-twinkle" style={{ animationDelay: "-0.9s" }} d="M106 12 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 Z" fill="var(--color-sun)" />
     </svg>
   );
 }
@@ -62,8 +66,10 @@ export function GiftBox({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 120" className={className} aria-hidden>
       {/* bow */}
-      <path d="M60 36 Q40 10 30 26 Q26 38 60 36 Z" fill="var(--color-cherry)" {...S} />
-      <path d="M60 36 Q80 10 90 26 Q94 38 60 36 Z" fill="var(--color-cherry)" {...S} />
+      <g className="anim-rock" style={{ animationDuration: "2.4s" }}>
+        <path d="M60 36 Q40 10 30 26 Q26 38 60 36 Z" fill="var(--color-cherry)" {...S} />
+        <path d="M60 36 Q80 10 90 26 Q94 38 60 36 Z" fill="var(--color-cherry)" {...S} />
+      </g>
       {/* box */}
       <rect x="22" y="52" width="76" height="56" rx="6" fill="var(--color-sky)" {...S} />
       <rect x="16" y="36" width="88" height="20" rx="5" fill="var(--color-brand-200)" {...S} />
@@ -90,9 +96,11 @@ export function ReturnGifts({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 120 120" className={className} aria-hidden>
       {bag(8, "var(--color-cherry)", -8)}
       {bag(72, "var(--color-grape)", 8)}
-      {bag(40, "var(--color-sun)", 0)}
-      {/* tissue peeking out of the middle bag */}
-      <path d="M48 58 L54 46 L60 56 L66 44 L72 58 Z" fill="#fff" {...S} />
+      <g className="animate-bob">
+        {bag(40, "var(--color-sun)", 0)}
+        {/* tissue peeking out of the middle bag */}
+        <path d="M48 58 L54 46 L60 56 L66 44 L72 58 Z" fill="#fff" {...S} />
+      </g>
     </svg>
   );
 }
@@ -101,19 +109,23 @@ export function PartyKit({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 120" className={className} aria-hidden>
       {/* balloons */}
-      <path d="M30 62 Q34 86 44 108 M52 52 Q50 80 50 108" fill="none" stroke={INK} strokeWidth="1.6" />
-      <ellipse cx="28" cy="40" rx="15" ry="19" fill="var(--color-cherry)" {...S} />
-      <ellipse cx="52" cy="30" rx="15" ry="19" fill="var(--color-sky)" {...S} />
-      <ellipse cx="23" cy="33" rx="4" ry="6" fill="#fff" opacity=".6" />
-      <ellipse cx="47" cy="23" rx="4" ry="6" fill="#fff" opacity=".6" />
+      <g className="animate-bob">
+        <path d="M30 62 Q34 86 44 108 M52 52 Q50 80 50 108" fill="none" stroke={INK} strokeWidth="1.6" />
+        <ellipse cx="28" cy="40" rx="15" ry="19" fill="var(--color-cherry)" {...S} />
+        <ellipse cx="52" cy="30" rx="15" ry="19" fill="var(--color-sky)" {...S} />
+        <ellipse cx="23" cy="33" rx="4" ry="6" fill="#fff" opacity=".6" />
+        <ellipse cx="47" cy="23" rx="4" ry="6" fill="#fff" opacity=".6" />
+      </g>
       {/* party hat */}
       <path d="M84 30 L108 98 H60 Z" fill="var(--color-sun)" {...S} />
       <path d="M75 56 L95 60 M68 76 L102 82" stroke="var(--color-cherry)" strokeWidth="5" strokeLinecap="round" />
       <circle cx="84" cy="27" r="7" fill="var(--color-cherry)" {...S} />
       <path d="M58 98 H110" stroke={INK} strokeWidth="3" strokeLinecap="round" />
       {/* confetti */}
-      {[[100, 18, "var(--color-sky)"], [112, 42, "var(--color-cherry)"], [70, 14, "#34c78a"], [12, 96, "var(--color-sun)"]].map(([x, y, c]) => (
-        <rect key={`${x}-${y}`} x={x as number} y={y as number} width="6" height="6" rx="1.5" fill={c as string} transform={`rotate(25 ${x} ${y})`} />
+      {[[100, 18, "var(--color-sky)"], [112, 42, "var(--color-cherry)"], [70, 14, "#34c78a"], [12, 96, "var(--color-sun)"]].map(([x, y, c], i) => (
+        <g key={`${x}-${y}`} className="anim-twinkle" style={{ animationDelay: `${-i * 0.45}s` }}>
+          <rect x={x as number} y={y as number} width="6" height="6" rx="1.5" fill={c as string} transform={`rotate(25 ${x} ${y})`} />
+        </g>
       ))}
     </svg>
   );

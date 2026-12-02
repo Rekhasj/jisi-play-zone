@@ -167,6 +167,31 @@ h1, h2, h3, h4, .font-display {
   *, *::before, *::after { animation: none !important; }
 }
 
+/* gentle motions for the shop cartoons: rock, twinkle (turned off by the reduced-motion rule above) */
+.anim-rock {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: rock 3.2s ease-in-out infinite;
+}
+.anim-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+@keyframes rock {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(0.75); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* booking form date box: same look on iPhone and Android */
+.date-input { -webkit-appearance: none; }
+.date-input::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; }
+.date-input::-webkit-calendar-picker-indicator { opacity: 0.6; }
+
 /* spinning wheels on the cartoon car and bike */
 .wheel {
   transform-box: fill-box;

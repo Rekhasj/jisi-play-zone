@@ -43,7 +43,7 @@ export const NAV_LINKS = [
   { href: "#shop", label: "Shop" },
   { href: "#gallery", label: "Gallery" },
   { href: "#testimonials", label: "Testimonials" },
-  { href: "#contact", label: "Contact Us" },
+  { href: "#book", label: "Contact Us" },
 ];
 
 export const HERO_SLIDES = [
@@ -64,7 +64,7 @@ export const HERO_SLIDES = [
 // "Why choose us" cards shown after the top banner. `art` picks a cartoon: sun, rocket, chair or cake.
 export const WHY_US = [
   { art: "sun", bg: "bg-sun-soft", title: "Safe & Soft Play", text: "Fully padded play areas, caring staff and CCTV, so you can relax." },
-  { art: "rocket", bg: "bg-lilac", title: "Non-Stop Fun", text: "Slides, ball pool, trampoline, sandpit plus car, bike & scooty rides!" },
+  { art: "rocket", bg: "bg-lilac", title: "Non-Stop Fun", text: "Slides, ball pool, trampoline, foam pit, sandpit plus car, bike & scooty rides!" },
   { art: "chair", bg: "bg-sky-soft", title: "Parents Relax Too", text: "Comfy seating right next to the play area to watch your little ones." },
   { art: "cake", bg: "bg-pink-soft", title: "Parties Made Easy", text: "Play zone, party area and decoration in one booking." },
 ] as const;
@@ -83,7 +83,10 @@ export const ATTRACTIONS: {
   { emoji: "🤸", name: "Trampoline", text: "Bounce high in a fully netted trampoline.", scene: "trampoline" },
   { emoji: "🧗", name: "Soft Climbing", text: "Padded climbing wall and rope nets.", scene: "climb" },
   { emoji: "🏖️", name: "Sandpit", text: "Dig, build sandcastles and play with buckets & spades.", scene: "sandpit" },
-  { emoji: "🌀", name: "Tunnel Slide", text: "Twist and whoosh through the big tube slide.", scene: "tunnel" },
+  { emoji: "🌀", name: "Spiral Slide", text: "Twist and whoosh down the big spiral slide.", scene: "tunnel" },
+  { emoji: "🟨", name: "Foam Pit", text: "Jump into a pit full of soft foam cubes.", scene: "foampit" },
+  { emoji: "🌉", name: "Bridges & Tunnel", text: "Cross the V-bridge and suspension bridge, then crawl through the tunnel.", scene: "bridge" },
+  { emoji: "🥊", name: "Swings & Punching Bags", text: "Swing high and punch away on the play platforms.", scene: "swing" },
 ];
 
 // Play time prices (per child, per session).

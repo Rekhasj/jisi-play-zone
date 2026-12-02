@@ -1427,7 +1427,7 @@ const PAMPHLETS: BannerDef[] = [
               <ul className="mt-3 space-y-1.5 text-[24px] font-semibold text-ink">
                 <li>✅ 1 hour of supervised play</li>
                 <li>✅ Ball pool, slides, trampoline</li>
-                <li>✅ Sandpit, soft climbing, tunnel slide</li>
+                <li>✅ Sandpit, soft climbing, spiral slide</li>
                 <li>✅ Car &amp; bike rides</li>
                 <li>✅ Seating for teachers by the play area</li>
               </ul>

@@ -26,7 +26,7 @@ export default function Shop() {
                 className="sticker group flex flex-col overflow-hidden rounded-3xl bg-white transition duration-300 hover:-translate-y-2"
               >
                 <div className={`grid aspect-[4/3] place-items-center ${item.bg}`}>
-                  <Art className="h-[78%] w-auto transition duration-500 group-hover:-rotate-3 group-hover:scale-110" />
+                  <Art className="h-[55%] w-auto transition duration-500 group-hover:-rotate-3 group-hover:scale-110" />
                 </div>
                 <div className="flex flex-1 flex-col px-4 pb-4 pt-3">
                   <h3 className="text-xl leading-none text-ink">{item.name}</h3>

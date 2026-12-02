@@ -289,6 +289,110 @@ export function TunnelSlideScene({ className = "" }: { className?: string }) {
   );
 }
 
+/** Kid jumping into a pit of soft foam cubes. */
+export function FoamPitScene({ className = "" }: { className?: string }) {
+  const cubes: [number, number, number, string][] = [
+    [38, 100, -12, "var(--color-sun)"], [58, 108, 8, "var(--color-cherry)"], [80, 100, 20, "var(--color-brand-bright)"],
+    [102, 110, -6, "#ffffff"], [124, 100, 14, "var(--color-sun)"], [146, 108, -18, "var(--color-sky)"],
+    [168, 100, 6, "var(--color-cherry)"], [48, 88, 24, "var(--color-sky)"], [112, 90, -20, "var(--color-cherry)"],
+    [156, 88, 10, "#ffffff"], [92, 86, 4, "var(--color-sun)"],
+  ];
+  return (
+    <svg viewBox="0 0 220 140" className={className} aria-hidden>
+      <path d="M12 72 Q8 20 74 14 Q146 4 194 26 Q220 50 206 96 Q190 134 112 134 Q24 134 12 72 Z" fill="#fff1ec" />
+      <rect x="22" y="80" width="176" height="48" rx="12" fill="var(--color-grape)" />
+      <rect x="30" y="84" width="160" height="40" rx="9" fill="var(--color-brand-100)" />
+      {cubes.map(([x, y, r, c], i) => (
+        <rect key={i} x={x - 9} y={y - 9} width="18" height="18" rx="4" fill={c} stroke="#0f766e" strokeOpacity=".25" transform={`rotate(${r} ${x} ${y})`} />
+      ))}
+      {/* kid mid-jump, arms up */}
+      <g className="animate-bob">
+        <circle cx="110" cy="34" r="11" fill={SKIN} />
+        <path d="M99 32 Q110 18 121 32 Z" fill={INK} />
+        <circle cx="106" cy="35" r="1.5" fill={INK} />
+        <circle cx="114" cy="35" r="1.5" fill={INK} />
+        <path d="M106 40 Q110 43 114 40" stroke={INK} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+        <path d="M101 48 Q110 44 119 48 L119 66 L101 66 Z" fill="var(--color-cherry)" />
+        <path d="M101 50 L92 36 M119 50 L128 36" stroke={SKIN} strokeWidth="4" strokeLinecap="round" />
+        <path d="M105 66 L102 76 M115 66 L118 76" stroke={SKIN} strokeWidth="4" strokeLinecap="round" />
+      </g>
+      <path d="M84 30 l-8 -4 M86 42 l-9 0 M136 30 l8 -4 M134 42 l9 0" stroke="var(--color-sun)" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Kid crossing a rope suspension bridge between two towers, tunnel below. */
+export function BridgeScene({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 140" className={className} aria-hidden>
+      <path d="M14 74 Q8 22 72 14 Q150 4 196 30 Q220 54 204 98 Q186 136 110 134 Q22 134 14 74 Z" fill="#e7faf2" />
+      {/* towers */}
+      <rect x="18" y="34" width="34" height="94" rx="6" fill="var(--color-grape)" />
+      <rect x="168" y="34" width="34" height="94" rx="6" fill="var(--color-grape)" />
+      <rect x="14" y="30" width="42" height="8" rx="4" fill="var(--color-sun)" />
+      <rect x="164" y="30" width="42" height="8" rx="4" fill="var(--color-sun)" />
+      {/* bridge: planks hanging on ropes */}
+      <path d="M52 62 Q110 86 168 62" stroke="var(--color-cherry)" strokeWidth="3" fill="none" />
+      <path d="M52 40 Q110 64 168 40" stroke="var(--color-cherry)" strokeWidth="3" fill="none" />
+      {[64, 76, 88, 100, 112, 124, 136, 148, 158].map((x) => {
+        const y = 62 + 24 * (1 - ((x - 110) / 58) ** 2) * 0.82;
+        return (
+          <g key={x}>
+            <path d={`M${x} ${y - 22} L${x} ${y}`} stroke="var(--color-cherry)" strokeWidth="1.5" opacity=".7" />
+            <rect x={x - 5} y={y - 2} width="10" height="5" rx="1.5" fill="var(--color-sun-dark)" />
+          </g>
+        );
+      })}
+      {/* kid walking on the bridge */}
+      <g className="animate-bob">
+        <circle cx="104" cy="50" r="9" fill={SKIN} />
+        <path d="M95 48 Q104 37 113 48 Z" fill="#a16207" />
+        <circle cx="101" cy="51" r="1.3" fill={INK} />
+        <circle cx="107" cy="51" r="1.3" fill={INK} />
+        <path d="M97 61 Q104 57 111 61 L111 74 L97 74 Z" fill="var(--color-sky)" />
+        <path d="M97 63 L90 54 M111 63 L118 54" stroke={SKIN} strokeWidth="3.5" strokeLinecap="round" />
+      </g>
+      {/* tunnel below */}
+      <rect x="52" y="104" width="116" height="24" rx="12" fill="#34c78a" />
+      <path d="M52 116 H168" stroke="#1f9e6a" strokeWidth="24" strokeDasharray="6 12" opacity=".5" />
+      <ellipse cx="166" cy="116" rx="6" ry="11" fill={INK} />
+    </svg>
+  );
+}
+
+/** Kid on a swing next to a hanging punching bag. */
+export function SwingScene({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 140" className={className} aria-hidden>
+      <path d="M12 72 Q8 20 74 14 Q146 4 194 26 Q220 50 206 96 Q190 134 112 134 Q24 134 12 72 Z" fill="#fff6dc" />
+      {/* frame */}
+      <rect x="20" y="20" width="180" height="9" rx="4.5" fill="var(--color-grape)" />
+      <rect x="22" y="24" width="9" height="106" rx="4" fill="var(--color-grape)" />
+      <rect x="189" y="24" width="9" height="106" rx="4" fill="var(--color-grape)" />
+      {/* swing with kid */}
+      <g className="animate-wiggle" style={{ transformOrigin: "80px 28px" }}>
+        <path d="M66 28 L60 92 M94 28 L100 92" stroke={INK} strokeWidth="2" />
+        <rect x="54" y="90" width="52" height="7" rx="3.5" fill="var(--color-cherry)" />
+        <circle cx="80" cy="60" r="10" fill={SKIN} />
+        <path d="M70 58 Q80 46 90 58 Z" fill={INK} />
+        <circle cx="77" cy="61" r="1.4" fill={INK} />
+        <circle cx="83" cy="61" r="1.4" fill={INK} />
+        <path d="M77 66 Q80 68 83 66" stroke={INK} strokeWidth="1.4" fill="none" strokeLinecap="round" />
+        <path d="M71 72 Q80 68 89 72 L89 90 L71 90 Z" fill="var(--color-sun)" />
+        <path d="M71 76 L64 70 M89 76 L96 70" stroke={SKIN} strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M74 96 L68 112 M86 96 L92 112" stroke={SKIN} strokeWidth="3.5" strokeLinecap="round" />
+      </g>
+      {/* punching bag */}
+      <path d="M152 29 V46" stroke={INK} strokeWidth="2.5" />
+      <rect x="138" y="44" width="28" height="58" rx="13" fill="var(--color-cherry)" />
+      <rect x="138" y="58" width="28" height="6" fill="var(--color-cherry-dark)" opacity=".6" />
+      <rect x="138" y="82" width="28" height="6" fill="var(--color-cherry-dark)" opacity=".6" />
+      <path d="M126 66 l-8 -2 M126 76 l-9 2" stroke="var(--color-sun-dark)" strokeWidth="2.5" strokeLinecap="round" />
+      <rect x="30" y="124" width="160" height="8" rx="4" fill="var(--color-brand-100)" />
+    </svg>
+  );
+}
+
 /** Balloon arch decoration over a party backdrop. */
 export function BalloonArchScene({ className = "", accent = "var(--color-sky)" }: { className?: string; accent?: string }) {
   const arch: [number, number, string][] = [];
@@ -332,5 +436,8 @@ export const SCENES = {
   balloons: BalloonArchScene,
   sandpit: SandpitScene,
   tunnel: TunnelSlideScene,
+  foampit: FoamPitScene,
+  bridge: BridgeScene,
+  swing: SwingScene,
 } as const;
 export type SceneKey = keyof typeof SCENES;
