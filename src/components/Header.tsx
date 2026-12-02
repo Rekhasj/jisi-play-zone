@@ -47,13 +47,13 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Phones: open every WhatsApp link from this tab, so coming back from WhatsApp shows the website
+  // Phones: open WhatsApp, Google Maps and review links from this tab, so coming back shows the website
   // (a new tab came back as a blank screen on iPhone). Computers keep the new tab for WhatsApp Web.
   useEffect(() => {
     const isPhone = window.matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (!isPhone) return;
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement | null)?.closest?.("a[href^='https://wa.me/']") as HTMLAnchorElement | null;
+      const a = (e.target as HTMLElement | null)?.closest?.("a[href^='https://wa.me/'], a[href^='https://maps.app.goo.gl/'], a[href^='https://g.page/']") as HTMLAnchorElement | null;
       if (!a) return;
       e.preventDefault();
       window.location.href = a.href;

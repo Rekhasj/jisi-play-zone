@@ -58,6 +58,12 @@ export function Testimonials() {
             />
           ))}
         </div>
+        <div className="mt-8 text-center">
+          <p className="font-semibold text-ink/75">Had fun at JiSi? Tell other parents!</p>
+          <a href={BUSINESS.reviewLink} target="_blank" rel="noopener noreferrer" className="btn mt-3 bg-white text-ink">
+            ⭐ Rate us on Google
+          </a>
+        </div>
       </div>
     </Section>
   );
@@ -330,6 +336,12 @@ export function Footer() {
               <a href={telLink} className="flex gap-3">
                 <span>📞</span>
                 {BUSINESS.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={BUSINESS.reviewLink} target="_blank" rel="noopener noreferrer" className="flex gap-3">
+                <span>⭐</span>
+                Rate us on Google
               </a>
             </li>
             <li>
