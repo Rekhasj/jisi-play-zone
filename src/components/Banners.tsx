@@ -30,6 +30,7 @@ export const SIZES = {
   nameBoard: { w: 1600, h: 800, label: "Name board · 8 × 4 ft" },
   wallBoard: { w: 2000, h: 800, label: "Wall banner · 10 × 4 ft" },
   card: { w: 1050, h: 600, label: "Visiting card · 3.5 × 2 in" },
+  strip: { w: 2520, h: 180, label: "Name board · bottom strip · 7 ft × 6 in" },
   ledBox: { w: 900, h: 1200, label: "Standing LED board · 3 × 4 ft" },
   a5: { w: 1080, h: 1527, label: "Pamphlet · A5 (148 × 210 mm)" },
   a4: { w: 1080, h: 1527, label: "Flyer · A4 (210 × 297 mm)" },
@@ -958,6 +959,85 @@ const VISITING_CARD: BannerDef[] = [
   },
 ];
 
+// Bottom line of the 3D name board as ONE frame (one shape to cut): tagline · hours · phone.
+// Board colours: teal #0D9488, coral #FF7A59, soft yellow #FFD166, navy #12355B, cloud white #F0FDFA.
+const STRIP = { teal: "#0D9488", yellow: "#FFD166", navy: "#12355B", white: "#F0FDFA" };
+
+function ClockIcon({ size, color }: { size: number; color: string }) {
+  return (
+    <svg viewBox="0 0 24 24" style={{ width: size, height: size }} fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M12 6.5V12l3.6 2.2" />
+    </svg>
+  );
+}
+
+// Text inside the strip (same for both shapes).
+function StripContent() {
+  return (
+    <div className="flex items-center justify-center font-display" style={{ gap: 46, color: STRIP.white }}>
+      <div className="flex items-center leading-none" style={{ gap: 26, fontSize: 78 }}>
+        <span>Play</span>
+        <Star className="w-[52px]" color={STRIP.yellow} />
+        <span>Shop</span>
+        <Star className="w-[52px]" color={STRIP.yellow} />
+        <span>Celebrate</span>
+      </div>
+      <span style={{ width: 5, height: 88, borderRadius: 3, background: STRIP.white }} />
+      <div className="flex items-center leading-none" style={{ gap: 18, fontSize: 78 }}>
+        <ClockIcon size={70} color={STRIP.yellow} />
+        <span>10 AM to 8 PM</span>
+      </div>
+      <span style={{ width: 5, height: 88, borderRadius: 3, background: STRIP.white }} />
+      <div className="flex items-center leading-none" style={{ gap: 18, fontSize: 78 }}>
+        <span style={{ color: STRIP.yellow, width: 70, height: 70 }} className="grid place-items-center">
+          <PhoneIcon className="h-full w-full" />
+        </span>
+        <span>{BUSINESS.phoneDisplay.replace("+91 ", "")}</span>
+      </div>
+    </div>
+  );
+}
+
+// PDF page = exactly the frame; keep background colours when printing.
+const STRIP_PAGE = `@page { size: ${SIZES.strip.w}px ${SIZES.strip.h}px; margin: 0 } html, body { margin: 0; background: transparent } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }`;
+
+const BOARD_STRIP: BannerDef[] = [
+  {
+    // A: pill shape with a thin white ring (one piece, round ends)
+    id: "board-strip",
+    title: "Name board · bottom strip · pill (one frame)",
+    size: "strip",
+    render: () => (
+      <Frame size="strip" still className="bg-transparent">
+        <style>{STRIP_PAGE}</style>
+        <div className="absolute inset-0 rounded-full" style={{ background: STRIP.teal }} />
+        <div className="absolute inset-[12px] rounded-full" style={{ border: `5px solid ${STRIP.white}` }} />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <StripContent />
+        </div>
+      </Frame>
+    ),
+  },
+  {
+    // B: wavy top edge that follows the board's wave, flat bottom (one piece)
+    id: "board-strip-wave",
+    title: "Name board · bottom strip · wave top (one frame)",
+    size: "strip",
+    render: () => (
+      <Frame size="strip" still className="bg-transparent">
+        <style>{STRIP_PAGE}</style>
+        <svg viewBox={`0 0 ${SIZES.strip.w} ${SIZES.strip.h}`} className="absolute inset-0 h-full w-full" aria-hidden>
+          <path d="M0 40 C 280 8, 560 58, 840 30 S 1400 4, 1680 30 S 2240 58, 2520 26 V150 Q2520 180 2490 180 H30 Q0 180 0 150 Z" fill={STRIP.teal} />
+        </svg>
+        <div className="absolute inset-x-0 bottom-0 top-[26px] flex items-center justify-center">
+          <StripContent />
+        </div>
+      </Frame>
+    ),
+  },
+];
+
 const SIGN_V2: BannerDef[] = [
   {
     id: "sign-wide",
@@ -1176,7 +1256,7 @@ function PamphletFooter({ h = 196 }: { h?: number }) {
           <span className="font-display text-[50px] leading-none">{BUSINESS.phoneDisplay}</span>
         </div>
         <div className="mt-2 text-[24px] font-semibold text-white/80">
-          📍 First Floor, {BUSINESS.city} · Mon–Fri 11–8 · Sat–Sun 10–9
+          📍 First Floor, {BUSINESS.city} · Open daily 10 AM – 8 PM
         </div>
         <div className="mt-1 flex gap-6 text-[24px] font-bold text-sun">
           <span>🌐 {PRINT_LINKS.web}</span>
@@ -1383,6 +1463,7 @@ const PAMPHLETS: BannerDef[] = [
 export const BANNERS: BannerDef[] = [
   ...PAMPHLETS,
   ...PRINT_BANNERS,
+  ...BOARD_STRIP,
   ...VISITING_CARD,
   ...LED_BOARD,
   ...WALL_BOARD,

@@ -24,13 +24,13 @@ export const whatsAppLink = (message: string) =>
 
 // 0 = Sunday ... 6 = Saturday. Times in 24h "HH:MM".
 export const OPENING_HOURS: Record<number, { open: string; close: string }> = {
-  0: { open: "10:00", close: "21:00" },
-  1: { open: "11:00", close: "20:00" },
-  2: { open: "11:00", close: "20:00" },
-  3: { open: "11:00", close: "20:00" },
-  4: { open: "11:00", close: "20:00" },
-  5: { open: "11:00", close: "20:00" },
-  6: { open: "10:00", close: "21:00" },
+  0: { open: "10:00", close: "20:00" },
+  1: { open: "10:00", close: "20:00" },
+  2: { open: "10:00", close: "20:00" },
+  3: { open: "10:00", close: "20:00" },
+  4: { open: "10:00", close: "20:00" },
+  5: { open: "10:00", close: "20:00" },
+  6: { open: "10:00", close: "20:00" },
 };
 
 export const NAV_LINKS = [

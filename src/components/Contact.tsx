@@ -296,6 +296,7 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <p className="mt-2 px-3 text-xs italic text-white/60">Timings may vary during holidays.</p>
         </div>
 
         <div>
