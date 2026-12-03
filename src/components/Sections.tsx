@@ -97,7 +97,7 @@ export function Attractions() {
             <article
               key={a.name}
               data-reveal="up"
-              className={`sticker group overflow-hidden rounded-3xl bg-white transition duration-300 hover:-translate-y-2 hover:shadow-[0_26px_50px_-20px_rgb(15_118_110/0.55)] max-md:last:odd:col-span-2 md:col-span-2`}
+              className={`sticker group overflow-hidden rounded-3xl bg-white transition duration-300 hover:-translate-y-2 hover:shadow-[0_26px_50px_-20px_rgb(15_118_110/0.55)] max-md:last:odd:col-span-2 md:col-span-2 ${i === ATTRACTIONS.length - 1 && ATTRACTIONS.length % 3 === 1 ? "md:col-start-3" : ""}`}
               style={{ transitionDelay: `${(i % 3) * 120}ms` }}
             >
               <div className={`relative overflow-hidden aspect-[4/3.2] ${CARD_BG[i % CARD_BG.length]}`}>

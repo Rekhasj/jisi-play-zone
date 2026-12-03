@@ -88,6 +88,7 @@ export const ATTRACTIONS: {
   { emoji: "🟨", name: "Foam Pit", text: "Jump into a pit full of soft foam cubes.", scene: "foampit" },
   { emoji: "🌉", name: "Bridges & Tunnel", text: "Cross the V-bridge and suspension bridge, then crawl through the tunnel.", scene: "bridge" },
   { emoji: "🥊", name: "Swings & Punching Bags", text: "Swing high and punch away on the play platforms.", scene: "swing" },
+  { emoji: "🍳", name: "Role Play: Kitchen & Hospital", text: "Cook pretend meals and play doctor in our mini kitchen and hospital.", scene: "roleplay" },
 ];
 
 // Play time prices (per child, per session).

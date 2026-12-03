@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { BIRTHDAY_ADDONS, BIRTHDAY_OPTIONS, BUSINESS, MEMBERSHIPS, PRICING } from "@/data/site";
 import { PartyCake, Rocket, SlideScene, SunFace, TrampolineScene, Trophy } from "./Illustrations";
-import { BallPitScene, ClimbScene, HeroScene, PartyScene, SandpitScene } from "./Scenes";
+import { BallPitScene, ClimbScene, HeroScene, PartyScene, RolePlayScene, SandpitScene } from "./Scenes";
 import { BoardBoy, BoardGirl } from "./BoardKids";
 import { JiSiKids } from "./Kids";
 import { JiSiWordmark, KidsWordmark } from "./Wordmark";
@@ -281,6 +281,7 @@ const ICONS = [
   { label: "Trampoline", Art: TrampolineScene },
   { label: "Sandpit", Art: SandpitScene },
   { label: "Soft climbing", Art: ClimbScene },
+  { label: "Role play", Art: RolePlayScene },
 ];
 
 function Attractions({ size, gap, labelSize }: { size: number; gap: number; labelSize: number }) {
@@ -447,7 +448,7 @@ const PRINT_BANNERS: BannerDef[] = [
             </div>
           </div>
           <div className="mt-7">
-            <Attractions size={150} gap={34} labelSize={28} />
+            <Attractions size={140} gap={24} labelSize={26} />
           </div>
           <div className="mt-6 flex items-center gap-8">
             <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={230} rotate={-6} />
@@ -488,7 +489,7 @@ const PRINT_BANNERS: BannerDef[] = [
             <LightTagline size={80} />
           </div>
           <div className="mt-8">
-            <Attractions size={170} gap={28} labelSize={28} />
+            <Attractions size={150} gap={22} labelSize={26} />
           </div>
         </div>
 
@@ -530,7 +531,7 @@ const PRINT_BANNERS: BannerDef[] = [
             </div>
           </div>
           <div className="mt-10">
-            <Attractions size={145} gap={22} labelSize={26} />
+            <Attractions size={128} gap={18} labelSize={23} />
           </div>
           <div className="mt-11 flex items-center gap-5">
             <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={232} rotate={-6} />
@@ -796,7 +797,7 @@ const WALL_BOARD: BannerDef[] = [
             <LightTagline size={60} />
           </div>
           <div className="mt-6">
-            <Attractions size={120} gap={30} labelSize={28} />
+            <Attractions size={116} gap={22} labelSize={26} />
           </div>
         </div>
 
@@ -890,10 +891,14 @@ const VISITING_CARD: BannerDef[] = [
         <Bunting top={0} count={21} />
         <Star className="absolute left-[60px] top-[110px] w-10" />
         <Star className="absolute right-[70px] top-[130px] w-8" color="var(--color-cherry)" />
-        <div className="absolute inset-x-0 top-[100px] flex flex-col items-center">
-          <KidsLogo kidsW={200} jisi={142} />
-          <div className="mt-4">
-            <LightTagline size={50} />
+        <div className="absolute inset-x-0 top-[88px] flex flex-col items-center">
+          <KidsLogo kidsW={180} jisi={128} />
+          <div className="mt-3">
+            <LightTagline size={44} />
+          </div>
+          {/* one line so anyone knows what kind of place this is */}
+          <div className="mt-3 rounded-full bg-white/90 px-6 py-1.5 font-display text-[28px] leading-none text-grape shadow-md">
+            Indoor Soft Play · Birthday Parties · Toys &amp; Gifts
           </div>
         </div>
         {/* playground along the bottom (frozen for print) */}
@@ -1032,6 +1037,59 @@ const BOARD_STRIP: BannerDef[] = [
         </svg>
         <div className="absolute inset-x-0 bottom-0 top-[26px] flex items-center justify-center">
           <StripContent />
+        </div>
+      </Frame>
+    ),
+  },
+];
+
+// Counter card (A5): "Scan & rate us on Google" with the review QR (/public/qr-review.svg).
+const REVIEW_CARD: BannerDef[] = [
+  {
+    id: "review-card",
+    title: "Counter card · Google review · A5",
+    size: "a5",
+    render: () => (
+      <Frame size="a5" still className="bg-gradient-to-b from-[var(--color-sky-soft)] via-[var(--color-lilac)] to-[var(--color-sun-soft)]">
+        <div className="absolute inset-0 bg-confetti opacity-40" />
+        {/* teal top with logo */}
+        <div className="absolute inset-x-0 top-0 h-[430px] bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky)]">
+          <Bunting top={0} count={20} />
+          <div className="absolute inset-x-0 top-[110px] flex flex-col items-center">
+            <KidsLogo kidsW={190} jisi={130} />
+            <div className="mt-4">
+              <LightTagline size={44} />
+            </div>
+          </div>
+          <svg viewBox="0 0 1080 60" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-[60px] w-full" aria-hidden>
+            <path d="M0 30 C 180 0, 360 60, 540 30 S 900 0, 1080 30 V60 H0 Z" fill="var(--color-sky-soft)" />
+          </svg>
+        </div>
+
+        <div className="absolute inset-x-0 top-[470px] flex flex-col items-center text-center">
+          <div className="font-display text-[68px] leading-none text-ink">Had fun today?</div>
+          <div className="mt-4 text-[64px] leading-none tracking-[0.12em] text-sun [text-shadow:0_3px_0_rgb(18_53_91/0.2)]">★★★★★</div>
+          <div className="mt-6 font-display text-[50px] leading-tight text-grape">
+            Scan &amp; rate us on <span className="text-cherry">Google</span>
+          </div>
+
+          <div className="mt-8 rounded-[44px] border-[8px] border-grape bg-white p-7 shadow-xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/qr-review.svg" alt="QR code to rate JiSi Play Zone on Google" style={{ width: 420, height: 420 }} />
+          </div>
+
+          <div className="mt-8 flex items-center gap-4 text-[30px] font-bold text-ink/80">
+            <span>📷 Open camera</span>
+            <span className="text-grape">→</span>
+            <span>Scan</span>
+            <span className="text-grape">→</span>
+            <span>Tap ⭐</span>
+          </div>
+          <div className="mt-5 text-[30px] font-semibold text-ink/70">It takes less than a minute. Thank you! 💛</div>
+        </div>
+
+        <div className="absolute inset-x-0 bottom-0 flex h-[86px] items-center justify-center bg-grape font-display text-[34px] text-white">
+          Your review helps other parents find us
         </div>
       </Frame>
     ),
@@ -1326,7 +1384,7 @@ const PAMPHLETS: BannerDef[] = [
             <WherePill size={38} />
           </div>
           <div className="mt-5">
-            <Attractions size={136} gap={22} labelSize={26} />
+            <Attractions size={128} gap={18} labelSize={24} />
           </div>
           <div className="mt-6 rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl">
             🎉 Opening offer prices
@@ -1365,7 +1423,7 @@ const PAMPHLETS: BannerDef[] = [
           <SectionHead en="Why parents love JiSi" />
           <div className="mt-5 grid grid-cols-2 gap-4">
             <Benefit icon="🛡️" title="Safe & soft" text="Fully padded play area, CCTV and caring staff." />
-            <Benefit icon="🎉" title="Non-stop fun" text="Slides, ball pool, trampoline, sandpit and rides." />
+            <Benefit icon="🎉" title="Non-stop fun" text="Slides, ball pool, trampoline, sandpit, role play and rides." />
             <Benefit icon="🪑" title="Parents relax" text="Seating next to the play area to watch your little ones." />
             <Benefit icon="🧼" title="Clean & hygienic" text="Socks-only play area, cleaned and sanitised regularly." />
           </div>
@@ -1428,6 +1486,7 @@ const PAMPHLETS: BannerDef[] = [
                 <li>✅ 1 hour of supervised play</li>
                 <li>✅ Ball pool, slides, trampoline</li>
                 <li>✅ Sandpit, soft climbing, spiral slide</li>
+                <li>✅ Role play kitchen &amp; hospital</li>
                 <li>✅ Car &amp; bike rides</li>
                 <li>✅ Seating for teachers by the play area</li>
               </ul>
@@ -1463,6 +1522,7 @@ const PAMPHLETS: BannerDef[] = [
 export const BANNERS: BannerDef[] = [
   ...PAMPHLETS,
   ...PRINT_BANNERS,
+  ...REVIEW_CARD,
   ...BOARD_STRIP,
   ...VISITING_CARD,
   ...LED_BOARD,

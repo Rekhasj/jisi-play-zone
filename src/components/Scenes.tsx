@@ -393,6 +393,52 @@ export function SwingScene({ className = "" }: { className?: string }) {
   );
 }
 
+/** Role play corner: a kid cooking at a toy kitchen, next to a toy hospital with a teddy patient. */
+export function RolePlayScene({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 140" className={className} aria-hidden>
+      <path d="M14 74 Q8 22 72 14 Q150 4 196 30 Q220 54 204 98 Q186 136 110 134 Q22 134 14 74 Z" fill="#fff1ec" />
+      {/* toy kitchen */}
+      <rect x="20" y="62" width="70" height="62" rx="6" fill="var(--color-sky)" />
+      <rect x="16" y="56" width="78" height="10" rx="4" fill="#fff" stroke="var(--color-grape)" strokeWidth="2" />
+      <rect x="28" y="76" width="54" height="38" rx="5" fill="#fff" opacity=".9" />
+      <circle cx="40" cy="95" r="4" fill="var(--color-grape)" />
+      <circle cx="70" cy="95" r="4" fill="var(--color-grape)" />
+      {/* pot with steam */}
+      <path d="M38 56 V46 Q38 42 42 42 H66 Q70 42 70 46 V56 Z" fill="var(--color-cherry)" />
+      <path d="M34 46 H38 M70 46 H74" stroke="var(--color-cherry)" strokeWidth="3" strokeLinecap="round" />
+      <path className="animate-bob" d="M46 36 q-4 -6 0 -12 M54 34 q-4 -6 0 -12 M62 36 q-4 -6 0 -12" stroke="#94a3b8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      {/* kid chef */}
+      <g className="animate-bob">
+        <circle cx="104" cy="58" r="10" fill={SKIN} />
+        <path d="M95 52 Q95 38 104 40 Q113 38 113 52 Z" fill="#fff" stroke="#cbd5e1" strokeWidth="1.5" />
+        <circle cx="101" cy="60" r="1.4" fill={INK} />
+        <circle cx="107" cy="60" r="1.4" fill={INK} />
+        <path d="M101 64 Q104 66 107 64" stroke={INK} strokeWidth="1.4" fill="none" strokeLinecap="round" />
+        <path d="M96 70 Q104 66 112 70 L112 90 L96 90 Z" fill="var(--color-sun)" />
+        <path d="M96 74 L84 62" stroke={SKIN} strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M84 62 L78 56" stroke="#a16207" strokeWidth="3" strokeLinecap="round" />
+      </g>
+      {/* toy hospital */}
+      <rect x="132" y="48" width="70" height="76" rx="6" fill="#fff" stroke="var(--color-grape)" strokeWidth="2" />
+      <path d="M128 52 L167 28 L206 52 Z" fill="var(--color-grape)" />
+      <rect x="160" y="34" width="14" height="14" rx="2" fill="#fff" />
+      <path d="M167 37 V45 M163 41 H171" stroke="var(--color-cherry)" strokeWidth="3" strokeLinecap="round" />
+      {/* bed with teddy patient */}
+      <rect x="140" y="96" width="54" height="8" rx="3" fill="var(--color-sky)" />
+      <path d="M142 104 V114 M192 104 V114" stroke="var(--color-grape)" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="152" cy="88" r="8" fill="#c98a55" />
+      <circle cx="146" cy="81" r="3" fill="#c98a55" />
+      <circle cx="158" cy="81" r="3" fill="#c98a55" />
+      <rect x="146" y="86" width="12" height="3" rx="1.5" fill="#fff" />
+      <rect x="160" y="88" width="30" height="10" rx="4" fill="var(--color-brand-100)" />
+      {/* stethoscope */}
+      <path d="M176 60 q0 14 8 14 q8 0 8 -14" stroke={INK} strokeWidth="2" fill="none" />
+      <circle cx="184" cy="78" r="3.5" fill="var(--color-cherry)" />
+    </svg>
+  );
+}
+
 /** Balloon arch decoration over a party backdrop. */
 export function BalloonArchScene({ className = "", accent = "var(--color-sky)" }: { className?: string; accent?: string }) {
   const arch: [number, number, string][] = [];
@@ -439,5 +485,6 @@ export const SCENES = {
   foampit: FoamPitScene,
   bridge: BridgeScene,
   swing: SwingScene,
+  roleplay: RolePlayScene,
 } as const;
 export type SceneKey = keyof typeof SCENES;
