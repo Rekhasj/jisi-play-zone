@@ -6,6 +6,7 @@ import { PartyCake, Rocket, SlideScene, SunFace, TrampolineScene, Trophy } from 
 import { BallPitScene, ClimbScene, HeroScene, PartyScene, RolePlayScene, SandpitScene } from "./Scenes";
 import { BoardBoy, BoardGirl } from "./BoardKids";
 import { JiSiKids } from "./Kids";
+import { FloorSticker, HeightChartSticker, PhotoFrameSticker, WingsSticker } from "./WallStickers";
 import { JiSiWordmark, KidsWordmark, PlayShopCelebrate } from "./Wordmark";
 import { Bike, Car, Cloud, Mascot, Star, WhatsAppIcon } from "./ui";
 
@@ -34,6 +35,10 @@ export const SIZES = {
   ledBox: { w: 900, h: 1200, label: "Standing LED board · 3 × 4 ft" },
   ledSquare: { w: 900, h: 900, label: "Standing LED board · 3 × 3 ft" },
   logo: { w: 1000, h: 1000, label: "Logo · square" },
+  stickerWings: { w: 1200, h: 1092, label: "Wall sticker · balloon wings · 6 × 5.46 ft" },
+  stickerFloor: { w: 600, h: 600, label: "Floor sticker · 2 ft round" },
+  stickerFrame: { w: 1200, h: 1050, label: "Wall sticker · photo frame · 4 × 3.5 ft" },
+  stickerHeight: { w: 500, h: 1200, label: "Wall sticker · height chart · 2.5 × 6 ft (true scale)" },
   a5: { w: 1080, h: 1527, label: "Pamphlet · A5 (148 × 210 mm)" },
   a4: { w: 1080, h: 1527, label: "Flyer · A4 (210 × 297 mm)" },
 } as const;
@@ -1602,6 +1607,54 @@ const PAMPHLETS: BannerDef[] = [
 /* ---------- the banners ---------- */
 
 export const BANNERS: BannerDef[] = [
+  {
+    // photo spot: kids stand between the wings
+    id: "sticker-wings",
+    title: "Wall sticker · balloon wings",
+    size: "stickerWings",
+    render: () => (
+      <Frame size="stickerWings" still className="bg-transparent">
+        <style>{`html,body{background:transparent!important} @page { size: ${SIZES.stickerWings.w}px ${SIZES.stickerWings.h}px; margin: 0 } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }`}</style>
+        <WingsSticker />
+      </Frame>
+    ),
+  },
+  {
+    // goes on the floor in front of the wings
+    id: "sticker-floor",
+    title: "Floor sticker · Stand here & fly",
+    size: "stickerFloor",
+    render: () => (
+      <Frame size="stickerFloor" still className="bg-transparent">
+        <style>{`html,body{background:transparent!important} @page { size: ${SIZES.stickerFloor.w}px ${SIZES.stickerFloor.h}px; margin: 0 } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }`}</style>
+        <FloorSticker />
+      </Frame>
+    ),
+  },
+  {
+    // photo frame: middle is cut out, kids stand inside it
+    id: "sticker-frame",
+    title: "Wall sticker · My Happy Day photo frame",
+    size: "stickerFrame",
+    render: () => (
+      <Frame size="stickerFrame" still className="bg-transparent">
+        <style>{`html,body{background:transparent!important} @page { size: ${SIZES.stickerFrame.w}px ${SIZES.stickerFrame.h}px; margin: 0 } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }`}</style>
+        <PhotoFrameSticker />
+      </Frame>
+    ),
+  },
+  {
+    // true scale: 1 ft = 200 px; stick the bottom edge on the floor
+    id: "sticker-height",
+    title: "Wall sticker · giraffe height chart",
+    size: "stickerHeight",
+    render: () => (
+      <Frame size="stickerHeight" still className="bg-transparent">
+        <style>{`html,body{background:transparent!important} @page { size: ${SIZES.stickerHeight.w}px ${SIZES.stickerHeight.h}px; margin: 0 } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }`}</style>
+        <HeightChartSticker />
+      </Frame>
+    ),
+  },
   {
     // WhatsApp / Instagram / Google profile picture: the apps crop it to a circle, so everything sits inside the middle circle
     id: "logo-round",
