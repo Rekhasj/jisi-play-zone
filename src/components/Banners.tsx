@@ -6,7 +6,7 @@ import { PartyCake, Rocket, SlideScene, SunFace, TrampolineScene, Trophy } from 
 import { BallPitScene, ClimbScene, HeroScene, PartyScene, RolePlayScene, SandpitScene } from "./Scenes";
 import { BoardBoy, BoardGirl } from "./BoardKids";
 import { JiSiKids } from "./Kids";
-import { JiSiWordmark, KidsWordmark } from "./Wordmark";
+import { JiSiWordmark, KidsWordmark, PlayShopCelebrate } from "./Wordmark";
 import { Bike, Car, Cloud, Mascot, Star, WhatsAppIcon } from "./ui";
 
 // Local copy: the one in ui.tsx is a client-module function and can't be called while rendering on the server.
@@ -33,6 +33,7 @@ export const SIZES = {
   strip: { w: 2520, h: 180, label: "Name board · bottom strip · 7 ft × 6 in" },
   ledBox: { w: 900, h: 1200, label: "Standing LED board · 3 × 4 ft" },
   ledSquare: { w: 900, h: 900, label: "Standing LED board · 3 × 3 ft" },
+  logo: { w: 1000, h: 1000, label: "Logo · square" },
   a5: { w: 1080, h: 1527, label: "Pamphlet · A5 (148 × 210 mm)" },
   a4: { w: 1080, h: 1527, label: "Flyer · A4 (210 × 297 mm)" },
 } as const;
@@ -610,6 +611,39 @@ function RoundLogo({ d }: { d: number }) {
         <JiSiKids className="h-auto w-full" />
       </div>
     </div>
+  );
+}
+
+/* ---------- the common logo: kids + JiSi + PLAY ZONE (DP, T-shirt, stickers, everything) ---------- */
+function LogoMark({ name = "text-grape", zone = "text-cherry", ring = false }: { name?: string; zone?: string; ring?: boolean }) {
+  return (
+    <div className="flex flex-col items-center" style={{ transform: "scale(1.1)" }}>
+      {/* same layout as the website logo and boards: the two kids stand beside JiSi */}
+      <div className="flex items-end gap-3">
+        <JiSiKids className={`mb-2 h-auto w-[285px] ${ring ? "drop-shadow-[0_5px_0_rgb(0_0_0/0.12)]" : ""}`} />
+        <div className={`font-display ${name}`} style={{ fontSize: 250, lineHeight: 0.8, paddingTop: 66 }}>
+          <JiSiWordmark />
+        </div>
+      </div>
+      <div className={`mt-7 font-display uppercase ${zone}`} style={{ fontSize: 104, lineHeight: 0.9, letterSpacing: "0.08em" }}>
+        Play Zone
+      </div>
+    </div>
+  );
+}
+
+function LogoStars({ color }: { color: string }) {
+  const at = [
+    [215, 215, 46], [800, 200, 40], [190, 790, 34], [815, 800, 44],
+  ];
+  return (
+    <>
+      {at.map(([x, y, d], i) => (
+        <span key={i} className="absolute" style={{ left: x - d / 2, top: y - d / 2, width: d, height: d }}>
+          <Star className="h-full w-full" color={color} />
+        </span>
+      ))}
+    </>
   );
 }
 
@@ -1564,6 +1598,81 @@ const PAMPHLETS: BannerDef[] = [
 /* ---------- the banners ---------- */
 
 export const BANNERS: BannerDef[] = [
+  {
+    // WhatsApp / Instagram / Google profile picture: the apps crop it to a circle, so everything sits inside the middle circle
+    id: "logo-round",
+    title: "Logo · round (profile picture)",
+    size: "logo",
+    render: () => (
+      <Frame size="logo" still className="bg-grape">
+        <div className="absolute inset-[46px] rounded-full border-[10px] border-white/25" />
+        <LogoStars color="var(--color-sun)" />
+        <div className="absolute inset-0 flex items-center justify-center pb-4">
+          <LogoMark name="text-white" zone="text-sun" ring />
+        </div>
+      </Frame>
+    ),
+  },
+  {
+    // full colour, transparent background: T-shirts (light colours), stickers, bags, cups
+    id: "logo-color",
+    title: "Logo · full colour (transparent)",
+    size: "logo",
+    render: () => (
+      <Frame size="logo" still className="bg-transparent">
+        {/* page background off, so the saved PNG is see-through */}
+        <style>{"html,body{background:transparent!important}"}</style>
+        <div className="absolute inset-0 flex items-center justify-center pb-4">
+          <LogoMark />
+        </div>
+      </Frame>
+    ),
+  },
+  {
+    // T-shirt back, teal shirt: big logo + Play · Shop · Celebrate (no phone number)
+    id: "logo-back-teal",
+    title: "T-shirt back · teal shirt (transparent)",
+    size: "logo",
+    render: () => (
+      <Frame size="logo" still className="bg-transparent">
+        <style>{"html,body{background:transparent!important}"}</style>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-24">
+          <LogoMark name="text-white" zone="text-sun" />
+          <PlayShopCelebrate className="text-[84px] [text-shadow:none]" />
+        </div>
+      </Frame>
+    ),
+  },
+  {
+    // T-shirt back, white / light shirt
+    id: "logo-back-color",
+    title: "T-shirt back · white shirt (transparent)",
+    size: "logo",
+    render: () => (
+      <Frame size="logo" still className="bg-transparent">
+        <style>{"html,body{background:transparent!important}"}</style>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-24">
+          <LogoMark />
+          <Tagline size={84} />
+        </div>
+      </Frame>
+    ),
+  },
+  {
+    // for dark T-shirts / teal backgrounds: white name, yellow PLAY ZONE (transparent background)
+    id: "logo-white",
+    title: "Logo · for dark colours (transparent)",
+    size: "logo",
+    render: () => (
+      <Frame size="logo" still className="bg-transparent">
+        {/* page background off, so the saved PNG is see-through */}
+        <style>{"html,body{background:transparent!important}"}</style>
+        <div className="absolute inset-0 flex items-center justify-center pb-4">
+          <LogoMark name="text-white" zone="text-sun" />
+        </div>
+      </Frame>
+    ),
+  },
   ...PAMPHLETS,
   ...PRINT_BANNERS,
   ...REVIEW_CARD,
