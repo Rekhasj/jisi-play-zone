@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /.claude/
+
+# design, print and business files: kept in the project folder only, not in git
+/reference/
