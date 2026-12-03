@@ -32,6 +32,7 @@ export const SIZES = {
   card: { w: 1050, h: 600, label: "Visiting card · 3.5 × 2 in" },
   strip: { w: 2520, h: 180, label: "Name board · bottom strip · 7 ft × 6 in" },
   ledBox: { w: 900, h: 1200, label: "Standing LED board · 3 × 4 ft" },
+  ledSquare: { w: 900, h: 900, label: "Standing LED board · 3 × 3 ft" },
   a5: { w: 1080, h: 1527, label: "Pamphlet · A5 (148 × 210 mm)" },
   a4: { w: 1080, h: 1527, label: "Flyer · A4 (210 × 297 mm)" },
 } as const;
@@ -612,9 +613,9 @@ function RoundLogo({ d }: { d: number }) {
   );
 }
 
-function IconTile({ bg, art, label }: { bg: string; art: ReactNode; label: ReactNode }) {
+function IconTile({ bg, art, label, width = 150 }: { bg: string; art: ReactNode; label: ReactNode; width?: number }) {
   return (
-    <div className="flex flex-col items-center" style={{ width: 150 }}>
+    <div className="flex flex-col items-center" style={{ width }}>
       <div className={`grid place-items-center overflow-hidden rounded-full ${bg} shadow-lg`} style={{ width: 112, height: 112, border: "6px solid #fff" }}>
         {art}
       </div>
@@ -833,11 +834,14 @@ const LED_BOARD: BannerDef[] = [
         <div className="absolute inset-0 flex flex-col">
           {/* white face: kids, name, tagline */}
           <div className="flex flex-1 flex-col items-center justify-center pt-2">
-            <JiSiKids className="h-auto w-[270px]" />
-            <div className="mt-4 font-display text-grape" style={{ fontSize: 290, lineHeight: 0.8, paddingTop: 70 }}>
-              <JiSiWordmark />
+            {/* the two kids stand beside JiSi, like the website logo */}
+            <div className="flex items-end gap-4">
+              <JiSiKids className="mb-3 h-auto w-[250px]" />
+              <div className="font-display text-grape" style={{ fontSize: 270, lineHeight: 0.8, paddingTop: 70 }}>
+                <JiSiWordmark />
+              </div>
             </div>
-            <div className="mt-6 font-display uppercase text-cherry" style={{ fontSize: 112, lineHeight: 0.9, letterSpacing: "0.06em" }}>
+            <div className="mt-8 font-display uppercase text-cherry" style={{ fontSize: 112, lineHeight: 0.9, letterSpacing: "0.06em" }}>
               Play Zone
             </div>
             <div className="mt-6">
@@ -854,6 +858,44 @@ const LED_BOARD: BannerDef[] = [
                 <PhoneIcon className="h-[58%] w-[58%]" />
               </span>
               <span className="font-display text-[76px] leading-none">{BUSINESS.phoneDisplay.replace("+91 ", "")}</span>
+            </div>
+          </div>
+        </div>
+      </Frame>
+    ),
+  },
+  {
+    // square version of the standing board: same content, no empty space
+    id: "led-board-3x3",
+    title: "Standing LED board · 3 × 3 ft",
+    size: "ledSquare",
+    render: () => (
+      <Frame size="ledSquare" still className="bg-white">
+        <div className="absolute inset-0 flex flex-col">
+          <div className="flex flex-1 flex-col items-center justify-center pt-3">
+            {/* the two kids stand beside JiSi, like the website logo */}
+            <div className="flex items-end gap-4">
+              <JiSiKids className="mb-2 h-auto w-[215px]" />
+              <div className="font-display text-grape" style={{ fontSize: 230, lineHeight: 0.8, paddingTop: 60 }}>
+                <JiSiWordmark />
+              </div>
+            </div>
+            <div className="mt-6 font-display uppercase text-cherry" style={{ fontSize: 98, lineHeight: 0.9, letterSpacing: "0.06em" }}>
+              Play Zone
+            </div>
+            <div className="mt-4">
+              <Tagline size={44} />
+            </div>
+            <div className="mt-5 rounded-full bg-cherry px-8 py-2.5 font-display text-[40px] leading-none text-white">Open 10 AM – 8 PM</div>
+          </div>
+          <div className="h-[12px] bg-cherry" />
+          <div className="flex h-[205px] flex-col items-center justify-center bg-grape text-white">
+            <div className="font-display text-[72px] leading-none text-sun">First Floor ↑</div>
+            <div className="mt-5 flex items-center gap-4">
+              <span className="grid h-[70px] w-[70px] place-items-center rounded-full bg-white text-grape">
+                <PhoneIcon className="h-[58%] w-[58%]" />
+              </span>
+              <span className="font-display text-[64px] leading-none">{BUSINESS.phoneDisplay.replace("+91 ", "")}</span>
             </div>
           </div>
         </div>
@@ -1108,8 +1150,9 @@ const SIGN_V2: BannerDef[] = [
           <path d="M0 50 C 300 0, 600 100, 900 50 S 1500 0, 1800 50 S 2300 100, 2520 40 V120 H0 Z" fill="#14b8a6" />
           <path d="M0 80 C 350 40, 650 120, 1000 80 S 1650 40, 2000 80 S 2350 110, 2520 70 V120 H0 Z" fill="#0f766e" />
         </svg>
-        <div className="absolute left-12 top-[16px]">
-          <RoundLogo d={300} />
+        {/* the two kids stand beside the name, below the flags (not on top of a round logo) */}
+        <div className="absolute left-[92px] top-[58px]">
+          <JiSiKids className="h-auto w-[300px]" />
         </div>
         <div className="absolute left-[390px] top-[96px]">
           <div className="whitespace-nowrap font-display leading-none" style={{ fontSize: 138 }}>
@@ -1123,15 +1166,16 @@ const SIGN_V2: BannerDef[] = [
             <Tagline size={70} />
           </div>
         </div>
-        <div className="absolute left-[1400px] top-[92px] flex gap-2">
-          <IconTile bg="bg-grape" art={<SlideScene className="w-[150%] max-w-none" />} label={<>Soft<br />Play</>} />
-          <IconTile bg="bg-cherry" art={<Car className="w-[78%]" color="#ffffff" />} label={<>Ride-on<br />Cars</>} />
-          <IconTile bg="bg-sun" art={<span className="text-[60px] leading-none">🧸</span>} label={<>Toys &amp;<br />Books</>} />
-          <IconTile bg="bg-sky" art={<PartyCake className="w-[70%]" />} label={<>Birthday<br />Parties</>} />
+        <div className="absolute left-[1318px] top-[92px] flex gap-1.5">
+          <IconTile width={128} bg="bg-grape" art={<SlideScene className="w-[150%] max-w-none" />} label={<>Soft<br />Play</>} />
+          <IconTile width={128} bg="bg-cherry" art={<Car className="w-[78%]" color="#ffffff" />} label={<>Ride-on<br />Cars</>} />
+          <IconTile width={128} bg="bg-[#fff1ec]" art={<RolePlayScene className="w-[150%] max-w-none" />} label={<>Role<br />Play</>} />
+          <IconTile width={128} bg="bg-sun" art={<span className="text-[60px] leading-none">🧸</span>} label={<>Toys &amp;<br />Books</>} />
+          <IconTile width={128} bg="bg-sky" art={<PartyCake className="w-[70%]" />} label={<>Birthday<br />Parties</>} />
         </div>
-        <div className="absolute right-12 top-[84px] flex flex-col items-end gap-5">
-          <FirstFloor size={58} />
-          <SignPhone size={50} />
+        {/* this board is fixed on the first floor itself, so no "First Floor ↑" here (the ground-floor LED board shows it) */}
+        <div className="absolute right-12 top-[132px]">
+          <SignPhone size={56} />
         </div>
       </Frame>
     ),
