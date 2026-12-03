@@ -1170,7 +1170,7 @@ const SIGN_V2: BannerDef[] = [
           <IconTile width={128} bg="bg-grape" art={<SlideScene className="w-[150%] max-w-none" />} label={<>Soft<br />Play</>} />
           <IconTile width={128} bg="bg-cherry" art={<Car className="w-[78%]" color="#ffffff" />} label={<>Ride-on<br />Cars</>} />
           <IconTile width={128} bg="bg-[#fff1ec]" art={<RolePlayScene className="w-[150%] max-w-none" />} label={<>Role<br />Play</>} />
-          <IconTile width={128} bg="bg-sun" art={<span className="text-[60px] leading-none">🧸</span>} label={<>Toys &amp;<br />Books</>} />
+          <IconTile width={128} bg="bg-sun" art={<span className="text-[60px] leading-none">🧸</span>} label={<>Toys &amp;<br />Gifts</>} />
           <IconTile width={128} bg="bg-sky" art={<PartyCake className="w-[70%]" />} label={<>Birthday<br />Parties</>} />
         </div>
         {/* this board is fixed on the first floor itself, so no "First Floor ↑" here (the ground-floor LED board shows it) */}
@@ -1482,7 +1482,7 @@ const PAMPHLETS: BannerDef[] = [
           <div className="mt-9 flex items-center gap-6 rounded-[36px] bg-grape px-8 py-6 text-white shadow-xl">
             <span className="text-[70px] leading-none">🧸</span>
             <div className="min-w-0">
-              <div className="font-display text-[44px] leading-none">Toys · Story Books · Return Gifts</div>
+              <div className="font-display text-[44px] leading-none">Toys · Stationery · Return Gifts</div>
               <div className="mt-1 text-[24px] font-semibold text-white/85">Shop at our counter while the kids play</div>
             </div>
           </div>
