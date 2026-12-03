@@ -615,12 +615,16 @@ function RoundLogo({ d }: { d: number }) {
 }
 
 /* ---------- the common logo: kids + JiSi + PLAY ZONE (DP, T-shirt, stickers, everything) ---------- */
-function LogoMark({ name = "text-grape", zone = "text-cherry", ring = false }: { name?: string; zone?: string; ring?: boolean }) {
+// page size for saving the logos as PDF (vector, prints sharp at any size)
+const LOGO_PAGE = "@page { size: 1000px 1000px; margin: 0 } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }";
+
+function LogoMark({ name = "text-grape", zone = "text-cherry" }: { name?: string; zone?: string }) {
   return (
     <div className="flex flex-col items-center" style={{ transform: "scale(1.1)" }}>
+      <style>{LOGO_PAGE}</style>
       {/* same layout as the website logo and boards: the two kids stand beside JiSi */}
       <div className="flex items-end gap-3">
-        <JiSiKids className={`mb-2 h-auto w-[285px] ${ring ? "drop-shadow-[0_5px_0_rgb(0_0_0/0.12)]" : ""}`} />
+        <JiSiKids className="mb-2 h-auto w-[285px]" />
         <div className={`font-display ${name}`} style={{ fontSize: 250, lineHeight: 0.8, paddingTop: 66 }}>
           <JiSiWordmark />
         </div>
@@ -1608,7 +1612,7 @@ export const BANNERS: BannerDef[] = [
         <div className="absolute inset-[46px] rounded-full border-[10px] border-white/25" />
         <LogoStars color="var(--color-sun)" />
         <div className="absolute inset-0 flex items-center justify-center pb-4">
-          <LogoMark name="text-white" zone="text-sun" ring />
+          <LogoMark name="text-white" zone="text-sun" />
         </div>
       </Frame>
     ),
