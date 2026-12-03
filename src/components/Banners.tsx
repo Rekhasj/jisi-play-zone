@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { BIRTHDAY_ADDONS, BIRTHDAY_OPTIONS, BUSINESS, MEMBERSHIPS, PRICING } from "@/data/site";
 import { PartyCake, Rocket, SlideScene, SunFace, TrampolineScene, Trophy } from "./Illustrations";
 import { BallPitScene, ClimbScene, HeroScene, PartyScene, RolePlayScene, SandpitScene } from "./Scenes";
-import { BoardBoy, BoardGirl } from "./BoardKids";
 import { JiSiKids } from "./Kids";
 import { FloorSticker, HeightChartSticker, PhotoFrameSticker, WingsSticker } from "./WallStickers";
 import { JiSiWordmark, KidsWordmark, PlayShopCelebrate } from "./Wordmark";
@@ -59,6 +58,39 @@ function Frame({ size, still = false, className = "", children }: { size: Size; 
   );
 }
 
+// The one name logo, used everywhere: the kids on the left, "JiSi" over "PLAY ZONE" on the right,
+// with the kids' feet level with the bottom of PLAY ZONE. Every size follows the JiSi letter size.
+function NameLogo({
+  jisi,
+  name = "text-sun",
+  zone = "text-white",
+  shadow = "",
+  hideName = false,
+  top = 0,
+}: {
+  jisi: number;
+  name?: string;
+  zone?: string;
+  shadow?: string;
+  hideName?: boolean;
+  top?: number; // room above for the balloons on the i's
+}) {
+  return (
+    <div className="flex items-end" style={{ gap: jisi * 0.07, paddingTop: top }}>
+      <JiSiKids hd height={Math.round(jisi * 1.02)} />
+      {/* pull the text down by the room under the capital letters, so the feet and the letters end on one line */}
+      <div className="leading-none" style={{ marginBottom: -jisi * 0.27 * 0.092 }}>
+        <div className={`font-display ${name} ${shadow}`} style={{ fontSize: jisi, lineHeight: 0.8 }}>
+          {hideName ? <KidsWordmark /> : <JiSiWordmark />}
+        </div>
+        <div className={`font-extrabold uppercase ${zone}`} style={{ fontSize: jisi * 0.27, letterSpacing: "0.2em", marginTop: jisi * 0.05 }}>
+          Play Zone
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Bunting({ top = 0, count = 18 }: { top?: number; count?: number }) {
   return (
     <div className="absolute inset-x-0 flex justify-center gap-2" style={{ top }}>
@@ -75,22 +107,7 @@ function Bunting({ top = 0, count = 18 }: { top?: number; count?: number }) {
 
 function Brand({ light = false, scale = 1 }: { light?: boolean; scale?: number }) {
   return (
-    <div className="flex items-center" style={{ gap: 14 * scale }}>
-      <div style={{ width: 118 * scale }}>
-        <JiSiKids className="h-auto w-full" />
-      </div>
-      <div className="leading-none">
-        <div className={`font-display ${light ? "text-sun" : "text-grape"}`} style={{ fontSize: 76 * scale, lineHeight: 0.85, paddingTop: 22 * scale }}>
-          <JiSiWordmark />
-        </div>
-        <div
-          className={`font-bold uppercase ${light ? "text-white" : "text-ink/75"}`}
-          style={{ fontSize: 22 * scale, letterSpacing: "0.2em" }}
-        >
-          Play Zone
-        </div>
-      </div>
-    </div>
+    <NameLogo jisi={76 * scale} top={22 * scale} name={light ? "text-sun" : "text-grape"} zone={light ? "text-white" : "text-ink/75"} />
   );
 }
 
@@ -263,21 +280,9 @@ function SunRays() {
 }
 
 // hideName: shows "Kids Play Zone" instead of the JiSi name (until the name reveal).
-function KidsLogo({ kidsW, jisi, hideName = false }: { kidsW: number; jisi: number; hideName?: boolean }) {
+function KidsLogo({ jisi, hideName = false }: { jisi: number; hideName?: boolean }) {
   return (
-    <div className="flex items-end gap-3">
-      <div style={{ width: kidsW }}>
-        <JiSiKids className="h-auto w-full" />
-      </div>
-      <div className="pb-2 leading-none">
-        <div className="font-display text-sun [text-shadow:0_6px_0_rgb(18_53_91/0.35)]" style={{ fontSize: jisi, lineHeight: 0.8 }}>
-          {hideName ? <KidsWordmark /> : <JiSiWordmark />}
-        </div>
-        <div className="mt-2 font-extrabold uppercase text-white" style={{ fontSize: jisi * 0.27, letterSpacing: "0.2em" }}>
-          Play Zone
-        </div>
-      </div>
-    </div>
+    <NameLogo jisi={jisi} hideName={hideName} shadow="[text-shadow:0_6px_0_rgb(18_53_91/0.35)]" />
   );
 }
 
@@ -449,7 +454,7 @@ const PRINT_BANNERS: BannerDef[] = [
         {/* left: brand, attractions, prices */}
         <div className="absolute left-12 top-[78px]">
           <div className="flex items-end gap-12">
-            <KidsLogo kidsW={210} jisi={140} />
+            <KidsLogo jisi={140} />
             <div className="pb-2">
               <StackTagline size={64} />
             </div>
@@ -491,7 +496,7 @@ const PRINT_BANNERS: BannerDef[] = [
         <Cloud className="absolute right-6 top-[200px] w-28 opacity-80" color="#ffffff" />
 
         <div className="absolute inset-x-0 top-[84px] flex flex-col items-center text-center">
-          <KidsLogo kidsW={240} jisi={150} />
+          <KidsLogo jisi={150} />
           <div className="mt-4">
             <LightTagline size={80} />
           </div>
@@ -532,7 +537,7 @@ const PRINT_BANNERS: BannerDef[] = [
         {/* left: brand, attractions, prices + rides/membership */}
         <div className="absolute left-10 top-[100px]">
           <div className="flex items-end gap-10">
-            <KidsLogo kidsW={200} jisi={136} />
+            <KidsLogo jisi={136} />
             <div className="pb-2">
               <StackTagline size={58} />
             </div>
@@ -612,8 +617,8 @@ function RoundLogo({ d }: { d: number }) {
           <JiSiWordmark />
         </div>
       </div>
-      <div className="absolute left-1/2 top-0 -translate-x-1/2" style={{ width: d * 0.62 }}>
-        <JiSiKids className="h-auto w-full" />
+      <div className="absolute left-1/2 top-0 -translate-x-1/2">
+        <JiSiKids hd height={Math.round(d * 0.53)} />
       </div>
     </div>
   );
@@ -627,16 +632,8 @@ function LogoMark({ name = "text-grape", zone = "text-cherry" }: { name?: string
   return (
     <div className="flex flex-col items-center" style={{ transform: "scale(1.1)" }}>
       <style>{LOGO_PAGE}</style>
-      {/* same layout as the website logo and boards: the two kids stand beside JiSi */}
-      <div className="flex items-end gap-3">
-        <JiSiKids className="mb-2 h-auto w-[285px]" />
-        <div className={`font-display ${name}`} style={{ fontSize: 250, lineHeight: 0.8, paddingTop: 66 }}>
-          <JiSiWordmark />
-        </div>
-      </div>
-      <div className={`mt-7 font-display uppercase ${zone}`} style={{ fontSize: 104, lineHeight: 0.9, letterSpacing: "0.08em" }}>
-        Play Zone
-      </div>
+      {/* same layout as the website logo and every board */}
+      <NameLogo jisi={250} top={66} name={name} zone={zone} />
     </div>
   );
 }
@@ -740,45 +737,41 @@ const NAME_BOARD: BannerDef[] = [
             </div>
           ))}
 
-          {/* sister on the left, brother on the right — flat print */}
-          <div className="absolute left-[30px] top-[70px]">
-            <BoardGirl className="w-[350px] -rotate-3" />
+          <div className="absolute bottom-[170px] left-[40px]">
+            <ToyCubes w={120} />
           </div>
-          <div className="absolute bottom-[160px] left-[40px]">
-            <ToyCubes w={150} />
-          </div>
-          <div className="absolute right-[30px] top-[80px]">
-            <BoardBoy className="w-[340px] rotate-3" />
-          </div>
-          <div className="absolute bottom-[160px] right-[30px]">
-            <Car className="w-[190px] -scale-x-100" color={CYAN} />
+          <div className="absolute bottom-[170px] right-[30px]">
+            <Car className="w-[170px] -scale-x-100" color={CYAN} />
           </div>
 
-          {/* raised letters */}
-          <div className="absolute inset-x-0 top-[70px] flex flex-col items-center">
-            <div className="relative">
-              {rays.map(([a, c]) => (
-                <span
-                  key={a}
-                  className="absolute left-[-120px] top-[46%] h-[22px] w-[80px] rounded-full"
-                  style={{ background: c, boxShadow: "0 5px 0 rgb(18 53 91 / 0.25)", transform: `translateY(-50%) rotate(${-a}deg)`, transformOrigin: "150% 50%" }}
-                />
-              ))}
-              {rays.map(([a, c]) => (
-                <span
-                  key={`r${a}`}
-                  className="absolute right-[-120px] top-[46%] h-[22px] w-[80px] rounded-full"
-                  style={{ background: c, boxShadow: "0 5px 0 rgb(18 53 91 / 0.25)", transform: `translateY(-50%) rotate(${a}deg)`, transformOrigin: "-50% 50%" }}
-                />
-              ))}
-              <GlossyText size={340} color={CYAN} light="#7fe0ec" dark="#0e8193" depth={16}>
-                JiSi
-              </GlossyText>
-            </div>
-            <div className="-mt-2">
-              <GlossyText size={164} color={PINK} light="#ff7ab8" dark="#a3105a" depth={11}>
-                PLAY ZONE
-              </GlossyText>
+          {/* same layout as the logo: the sister and brother beside the raised name, feet level with the bottom of PLAY ZONE */}
+          <div className="absolute inset-x-0 top-[50px] flex items-end justify-center gap-6">
+            <JiSiKids hd className="mb-3" height={360} />
+            <div className="flex flex-col items-center">
+              <div className="relative">
+                {rays.map(([a, c]) => (
+                  <span
+                    key={a}
+                    className="absolute left-[-120px] top-[46%] h-[22px] w-[80px] rounded-full"
+                    style={{ background: c, boxShadow: "0 5px 0 rgb(18 53 91 / 0.25)", transform: `translateY(-50%) rotate(${-a}deg)`, transformOrigin: "150% 50%" }}
+                  />
+                ))}
+                {rays.map(([a, c]) => (
+                  <span
+                    key={`r${a}`}
+                    className="absolute right-[-120px] top-[46%] h-[22px] w-[80px] rounded-full"
+                    style={{ background: c, boxShadow: "0 5px 0 rgb(18 53 91 / 0.25)", transform: `translateY(-50%) rotate(${a}deg)`, transformOrigin: "-50% 50%" }}
+                  />
+                ))}
+                <GlossyText size={340} color={CYAN} light="#7fe0ec" dark="#0e8193" depth={16}>
+                  JiSi
+                </GlossyText>
+              </div>
+              <div className="-mt-2">
+                <GlossyText size={164} color={PINK} light="#ff7ab8" dark="#a3105a" depth={11}>
+                  PLAY ZONE
+                </GlossyText>
+              </div>
             </div>
           </div>
 
@@ -826,15 +819,7 @@ const WALL_BOARD: BannerDef[] = [
         {/* left: logo, tagline, attractions */}
         <div className="absolute left-[70px] top-[128px] flex w-[1000px] flex-col items-center text-center">
           <div className="flex items-end gap-4">
-            <JiSiKids className="h-auto w-[210px]" />
-            <div className="pb-2 leading-none">
-              <div className="font-display text-sun [text-shadow:0_7px_0_rgb(18_53_91/0.35)]" style={{ fontSize: 190, lineHeight: 0.8 }}>
-                <JiSiWordmark />
-              </div>
-              <div className="mt-3 font-extrabold uppercase text-white" style={{ fontSize: 58, letterSpacing: "0.2em" }}>
-                Play Zone
-              </div>
-            </div>
+            <NameLogo jisi={190} shadow="[text-shadow:0_7px_0_rgb(18_53_91/0.35)]" />
             <Mascot className="mb-2 w-[110px]" />
           </div>
           <div className="mt-5">
@@ -877,16 +862,8 @@ const LED_BOARD: BannerDef[] = [
         <div className="absolute inset-0 flex flex-col">
           {/* white face: kids, name, tagline */}
           <div className="flex flex-1 flex-col items-center justify-center pt-2">
-            {/* the two kids stand beside JiSi, like the website logo */}
-            <div className="flex items-end gap-4">
-              <JiSiKids className="mb-3 h-auto w-[250px]" />
-              <div className="font-display text-grape" style={{ fontSize: 270, lineHeight: 0.8, paddingTop: 70 }}>
-                <JiSiWordmark />
-              </div>
-            </div>
-            <div className="mt-8 font-display uppercase text-cherry" style={{ fontSize: 112, lineHeight: 0.9, letterSpacing: "0.06em" }}>
-              Play Zone
-            </div>
+            {/* same layout as the website logo */}
+            <NameLogo jisi={250} top={70} name="text-grape" zone="text-cherry" />
             <div className="mt-6">
               <Tagline size={50} />
             </div>
@@ -916,16 +893,8 @@ const LED_BOARD: BannerDef[] = [
       <Frame size="ledSquare" still className="bg-white">
         <div className="absolute inset-0 flex flex-col">
           <div className="flex flex-1 flex-col items-center justify-center pt-3">
-            {/* the two kids stand beside JiSi, like the website logo */}
-            <div className="flex items-end gap-4">
-              <JiSiKids className="mb-2 h-auto w-[215px]" />
-              <div className="font-display text-grape" style={{ fontSize: 230, lineHeight: 0.8, paddingTop: 60 }}>
-                <JiSiWordmark />
-              </div>
-            </div>
-            <div className="mt-6 font-display uppercase text-cherry" style={{ fontSize: 98, lineHeight: 0.9, letterSpacing: "0.06em" }}>
-              Play Zone
-            </div>
+            {/* same layout as the website logo */}
+            <NameLogo jisi={215} top={60} name="text-grape" zone="text-cherry" />
             <div className="mt-4">
               <Tagline size={44} />
             </div>
@@ -977,7 +946,7 @@ const VISITING_CARD: BannerDef[] = [
         <Star className="absolute left-[60px] top-[110px] w-10" />
         <Star className="absolute right-[70px] top-[130px] w-8" color="var(--color-cherry)" />
         <div className="absolute inset-x-0 top-[88px] flex flex-col items-center">
-          <KidsLogo kidsW={180} jisi={128} />
+          <KidsLogo jisi={128} />
           <div className="mt-3">
             <LightTagline size={44} />
           </div>
@@ -1141,7 +1110,7 @@ const REVIEW_CARD: BannerDef[] = [
         <div className="absolute inset-x-0 top-0 h-[430px] bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky)]">
           <Bunting top={0} count={20} />
           <div className="absolute inset-x-0 top-[110px] flex flex-col items-center">
-            <KidsLogo kidsW={190} jisi={130} />
+            <KidsLogo jisi={130} />
             <div className="mt-4">
               <LightTagline size={44} />
             </div>
@@ -1195,7 +1164,7 @@ const SIGN_V2: BannerDef[] = [
         </svg>
         {/* the two kids stand beside the name, below the flags (not on top of a round logo) */}
         <div className="absolute left-[92px] top-[58px]">
-          <JiSiKids className="h-auto w-[300px]" />
+          <JiSiKids hd height={256} />
         </div>
         <div className="absolute left-[390px] top-[96px]">
           <div className="whitespace-nowrap font-display leading-none" style={{ fontSize: 138 }}>
@@ -1458,7 +1427,7 @@ const PAMPHLETS: BannerDef[] = [
         <InfoSticker top="Ages" bottom="1–12" size={150} className="absolute right-10 top-[96px]" />
         <Star className="absolute left-14 top-[470px] w-12" />
         <div className="absolute inset-x-0 top-[100px] flex flex-col items-center text-center text-white">
-          <KidsLogo kidsW={200} jisi={168} />
+          <KidsLogo jisi={168} />
           <div className="mt-4">
             <LightTagline size={50} />
           </div>
@@ -1545,7 +1514,7 @@ const PAMPHLETS: BannerDef[] = [
           <Bunting top={0} count={20} />
           <InfoSticker top="Ages" bottom="1–12" size={150} className="absolute right-12 top-[100px]" />
           <div className="absolute left-12 top-[104px]">
-            <KidsLogo kidsW={150} jisi={124} />
+            <KidsLogo jisi={124} />
           </div>
           <div className="absolute inset-x-12 top-[262px] text-white">
             <div className="font-display text-[80px] leading-none [text-shadow:0_4px_0_rgb(18_53_91/0.3)]">School &amp; Group Trips</div>
@@ -1754,7 +1723,7 @@ export const BANNERS: BannerDef[] = [
 
         {/* left: name, tagline, headline, city */}
         <div className="absolute left-[60px] top-[80px] flex w-[1000px] flex-col items-center text-center text-white">
-          <KidsLogo kidsW={220} jisi={150} hideName />
+          <KidsLogo jisi={150} hideName />
           <div className="mt-3">
             <LightTagline size={56} />
           </div>
@@ -1795,7 +1764,7 @@ export const BANNERS: BannerDef[] = [
         <Star className="absolute right-20 top-[860px] w-10" />
 
         <div className="relative flex flex-col items-center pt-[140px] text-center text-white">
-          <KidsLogo kidsW={250} jisi={180} hideName />
+          <KidsLogo jisi={180} hideName />
           <div className="mt-5">
             <LightTagline size={64} />
           </div>
@@ -1834,7 +1803,7 @@ export const BANNERS: BannerDef[] = [
 
         {/* left: name, tagline, headline, city */}
         <div className="absolute left-[40px] top-[120px] flex w-[860px] flex-col items-center text-center text-white">
-          <KidsLogo kidsW={190} jisi={130} hideName />
+          <KidsLogo jisi={130} hideName />
           <div className="mt-3">
             <LightTagline size={50} />
           </div>
@@ -1876,7 +1845,7 @@ export const BANNERS: BannerDef[] = [
         <Star className="absolute right-20 top-[620px] w-9" />
         <Specks items={POST_SPECKS} />
         <div className="relative flex flex-col items-center pt-[124px] text-center text-white">
-          <KidsLogo kidsW={180} jisi={156} hideName />
+          <KidsLogo jisi={156} hideName />
           <div className="mt-4">
             <LightTagline size={50} />
           </div>
@@ -1917,7 +1886,7 @@ export const BANNERS: BannerDef[] = [
         <Star className="absolute right-16 top-[1080px] w-10" />
         <Specks items={STORY_SPECKS} />
         <div className="relative z-10 flex flex-col items-center pt-[160px] text-center text-white">
-          <KidsLogo kidsW={230} jisi={176} hideName />
+          <KidsLogo jisi={176} hideName />
           <div className="mt-6">
             <LightTagline size={64} />
           </div>

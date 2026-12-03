@@ -21,10 +21,10 @@ const NAV_STYLE: Record<string, { icon: string; bg: string }> = {
 
 export function Logo({ light }: { light?: boolean }) {
   return (
-    <a href="#home" className="flex items-center gap-1.5" aria-label={`${BUSINESS.name} home`}>
-      {/* the two kids behind the name; balloons dot the i's */}
-      <JiSiKids className="h-12 w-auto" />
-      <span className="leading-none">
+    <a href="#home" className="flex items-end gap-1.5" aria-label={`${BUSINESS.name} home`}>
+      {/* the sister and brother beside the name, feet level with the bottom of PLAY ZONE; balloons dot the i's */}
+      <JiSiKids className="h-10" />
+      <span className="-mb-px leading-none">
         <span className={`block pt-2 font-display text-[1.8rem] leading-[0.9] ${light ? "text-sun" : "text-grape"}`}>
           <JiSiWordmark />
         </span>
