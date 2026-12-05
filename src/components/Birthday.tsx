@@ -29,8 +29,9 @@ export default function Birthday() {
 
       <div className="mx-auto max-w-5xl pt-6">
         <SectionTitle
-          eyebrow="🎉 Birthday Packages"
+          eyebrow="🎉 Party Packages"
           title="Party Time at JiSi!"
+          text="Our party hall is for every celebration: birthdays, baby showers, family get-togethers and more. The kids play while you celebrate!"
           ribbonClass="bg-grape text-white"
         />
 
@@ -65,8 +66,8 @@ export default function Birthday() {
                 <a
                   href={whatsAppLink(
                     o.price
-                      ? `Hi JiSi Play Zone! I'd like to book the ${o.name} birthday (${rupee(o.price)}). Please share available dates.`
-                      : `Hi JiSi Play Zone! I'd like to book the ${o.name} for a birthday party. Please share the price and available dates.`
+                      ? `Hi JiSi Play Zone! I'd like to book the ${o.name} (${rupee(o.price)}) for a party. Please share available dates.`
+                      : `Hi JiSi Play Zone! I'd like to book the ${o.name} for a party. Please share the price and available dates.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -97,7 +98,7 @@ export default function Birthday() {
           <div className="mt-3 flex flex-wrap gap-2">
             <a
               href={whatsAppLink(
-                "Hi JiSi Play Zone! Please share the prices for birthday add-ons: cake (per kg & flavours), snacks, return gifts, party poppers, birthday number and name letters."
+                "Hi JiSi Play Zone! Please share the prices for party add-ons: cake (per kg & flavours), snacks, return gifts, party poppers, birthday number and name letters."
               )}
               target="_blank"
               rel="noopener noreferrer"

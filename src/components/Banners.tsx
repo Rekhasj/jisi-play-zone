@@ -330,7 +330,7 @@ function PriceBurst({ t, color, size, rotate }: { t: typeof WEEKDAY; color: stri
   );
 }
 
-// Birthday price always carries this note.
+// Party price always carries this note.
 const TC = "*Conditions apply";
 
 // "Play · Shop · Celebrate" stacked on three lines, for the space next to the logo.
@@ -348,14 +348,13 @@ function BirthdayBurst({ size, rotate }: { size: number; rotate: number }) {
   const k = size / 380;
   return (
     <Burst size={size} color={CORAL} rotate={rotate} spikes={24}>
-      <div className="font-display text-white" style={{ fontSize: 44 * k, lineHeight: 1.05 }}>
-        🎂 Birthday
-        <br />
-        party just
+      <div className="whitespace-nowrap font-display text-white" style={{ fontSize: 42 * k, lineHeight: 1.02 }}>
+        🎉 Party hall
+        <br />+ decoration
       </div>
-      <div className="my-2 font-display text-sun [text-shadow:0_5px_0_rgb(18_53_91/0.35)]" style={{ fontSize: (BASIC.price >= 1000 ? 112 : 136) * k, lineHeight: 0.95 }}>
+      <div className="my-1.5 font-display text-sun [text-shadow:0_5px_0_rgb(18_53_91/0.35)]" style={{ fontSize: (BASIC.price >= 1000 ? 98 : 120) * k, lineHeight: 0.95 }}>
         {inr(BASIC.price)}
-        <sup style={{ fontSize: 0.4 * (BASIC.price >= 1000 ? 112 : 136) * k }}>*</sup>
+        <sup style={{ fontSize: 0.4 * (BASIC.price >= 1000 ? 98 : 120) * k }}>*</sup>
       </div>
       <div className="font-semibold text-white/85" style={{ fontSize: 20 * k }}>
         {TC}
@@ -818,10 +817,7 @@ const WALL_BOARD: BannerDef[] = [
 
         {/* left: logo, tagline, attractions */}
         <div className="absolute left-[70px] top-[128px] flex w-[1000px] flex-col items-center text-center">
-          <div className="flex items-end gap-4">
-            <NameLogo jisi={190} shadow="[text-shadow:0_7px_0_rgb(18_53_91/0.35)]" />
-            <Mascot className="mb-2 w-[110px]" />
-          </div>
+          <NameLogo jisi={190} shadow="[text-shadow:0_7px_0_rgb(18_53_91/0.35)]" />
           <div className="mt-5">
             <LightTagline size={60} />
           </div>
@@ -1457,10 +1453,15 @@ const PAMPHLETS: BannerDef[] = [
             </div>
           </div>
           <div className="mt-4 text-[26px] font-bold">Open all 7 days · 🧦 Socks compulsory</div>
-          <div className="mt-6 flex rotate-[-2deg] items-center gap-4 rounded-full bg-cherry px-10 py-4 shadow-xl">
-            <span className="text-[50px] leading-none">🎂</span>
-            <span className="font-display text-[46px] leading-none text-white">
-              Birthday parties at just <span className="text-sun">{inr(BASIC.price)}*</span>
+          <div className="mt-5 flex rotate-[-2deg] items-center gap-4 rounded-[40px] bg-cherry px-9 py-3 shadow-xl">
+            <span className="text-[50px] leading-none">🎉</span>
+            <span className="text-left">
+              <span className="block font-display text-[42px] leading-none text-white">
+                Party hall + decoration <span className="text-sun">{inr(BASIC.price)}*</span>
+              </span>
+              <span className="mt-1 block text-[21px] font-bold leading-tight text-white/90">
+                Birthdays · Baby showers · Family get-togethers. Kids play while you celebrate!
+              </span>
             </span>
           </div>
           <div className="mt-2 text-[20px] font-semibold text-ink/60">{TC}</div>

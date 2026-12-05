@@ -100,12 +100,12 @@ export default function Hero() {
               🎟️ Book Play Time
             </a>
             <a
-              href={whatsAppLink("Hi JiSi Play Zone! I'd like to know about birthday party packages.")}
+              href={whatsAppLink("Hi JiSi Play Zone! I'd like to know about your party packages.")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn bg-sun text-ink shadow-[0_10px_22px_-10px_rgb(245_167_0/0.9)]"
             >
-              🎂 Birthday Party
+              🎉 Book a Party
             </a>
           </div>
           <div className="mt-6 flex gap-2" role="tablist" aria-label="Headlines">
@@ -136,7 +136,7 @@ export default function Hero() {
         {[
           { icon: "⏰", bg: "bg-sun-soft", title: todayHours ? `Today ${todayHours}` : "Open all 7 days", sub: "Open all 7 days", href: "#contact" },
           { icon: "🎟️", bg: "bg-lilac", title: `From ${rupee(PRICING.tickets[0].price)}`, sub: `per child · ${PRICING.session}`, href: "#pricing" },
-          { icon: "🎂", bg: "bg-pink-soft", title: "Birthday parties", sub: `from just ${rupee(PARTY_AREA_OFFER.price)}`, href: "#birthday" },
+          { icon: "🎂", bg: "bg-pink-soft", title: "Parties & celebrations", sub: `from just ${rupee(PARTY_AREA_OFFER.price)}`, href: "#birthday" },
           { icon: "📍", bg: "bg-sky-soft", title: BUSINESS.city, sub: "Get directions →", href: BUSINESS.mapsLink, external: true },
         ].map((c, i) => (
           <a

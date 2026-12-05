@@ -40,7 +40,7 @@ export const NAV_LINKS = [
   { href: "#attractions", label: "Attractions" },
   { href: "#membership", label: "Membership" },
   { href: "#pricing", label: "Pricing" },
-  { href: "#birthday", label: "Birthday Packages" },
+  { href: "#birthday", label: "Party Packages" },
   { href: "#shop", label: "Shop" },
   { href: "#gallery", label: "Gallery" },
   { href: "#testimonials", label: "Testimonials" },
@@ -53,8 +53,8 @@ export const HERO_SLIDES = [
     text: "Kuppam's own indoor soft play zone for kids aged 1–12.",
   },
   {
-    title: "Birthday Parties Made Easy",
-    text: "Decoration, play time & party area — all in one place.",
+    title: "Parties Made Easy",
+    text: "Birthdays, baby showers & family get-togethers. Kids play while you celebrate!",
   },
   {
     title: "Safe, Clean, Soft & Fun",
@@ -67,7 +67,7 @@ export const WHY_US = [
   { art: "sun", bg: "bg-sun-soft", title: "Safe & Soft Play", text: "Fully padded play areas, caring staff and CCTV, so you can relax." },
   { art: "rocket", bg: "bg-lilac", title: "Non-Stop Fun", text: "Slides, ball pool, trampoline, foam pit, sandpit plus car, bike & scooty rides!" },
   { art: "chair", bg: "bg-sky-soft", title: "Parents Relax Too", text: "Comfy seating next to the play area, plus a snack corner for treats." },
-  { art: "cake", bg: "bg-pink-soft", title: "Parties Made Easy", text: "Play zone, party area and decoration in one booking." },
+  { art: "cake", bg: "bg-pink-soft", title: "Parties Made Easy", text: "Party hall, decoration and play for the kids in one booking." },
 ] as const;
 
 // Under-3 supervision note shown below the attraction cards.
@@ -159,7 +159,7 @@ export const MEMBERSHIP_NOTES = [
   "Unused hours expire after the validity period",
 ];
 
-// Birthday options: two simple choices, plus add-ons.
+// Party options (birthdays, baby showers, family get-togethers): two simple choices, plus add-ons.
 export type BirthdayOption = {
   name: string;
   price: number | null; // null = price shared on enquiry
@@ -171,10 +171,10 @@ export const BIRTHDAY_OPTIONS: BirthdayOption[] = [
   {
     name: "Basic Package",
     price: 1999,
-    tag: "🎉 Budget birthday",
+    tag: "🎉 Budget party",
     included: [
-      "Party area for 2 hours with basic decoration",
-      "Birthday kid plays free in the play zone for 2 hours",
+      "Party hall for 2 hours with basic decoration",
+      "For birthdays: the birthday kid plays free in the play zone for 2 hours",
       "Up to 20 guests in total (kids + adults)",
     ],
     excluded: ["Play zone for guests (normal ticket price)", "Cake, snacks & return gifts (add-ons below)"],
@@ -185,7 +185,7 @@ export const BIRTHDAY_OPTIONS: BirthdayOption[] = [
     tag: "🏰 Whole play zone",
     included: [
       "The full play area booked just for your party",
-      "Party area with decoration",
+      "Party hall with decoration",
       "All your little guests play together",
       "20 to 40 guests in total (kids + adults)",
     ],
@@ -195,7 +195,7 @@ export const BIRTHDAY_OPTIONS: BirthdayOption[] = [
 // The cheapest option, used for "from just ₹1,999" labels.
 export const PARTY_AREA_OFFER = BIRTHDAY_OPTIONS[0] as BirthdayOption & { price: number };
 
-// Add-ons for any birthday party. Prices are shared on enquiry.
+// Add-ons for any party. Prices are shared on enquiry.
 export const BIRTHDAY_ADDONS = [
   { icon: "🎂", name: "Cake", detail: "Price per kg · choose your flavour" },
   { icon: "🍟", name: "Snacks", detail: "For kids & guests" },
@@ -243,8 +243,9 @@ export const TESTIMONIALS = [
 export const FAQS = [
   { q: "What age group is the play zone for?", a: "Children aged 1 to 12 years. Kids under 3 must wear a diaper and be accompanied by a parent or guardian." },
   { q: "Are socks compulsory?", a: "Yes, socks are compulsory for kids inside the play area, for hygiene and safety. Bring your own or buy them at the counter." },
-  { q: "Can we bring outside food?", a: "Outside food is not allowed. Snacks are available at our snack corner, outside the play area. For birthday parties, you may bring your own cake." },
-  { q: "How do I book a birthday party?", a: "Fill the booking form or WhatsApp us. A 50% advance confirms your date and time." },
+  { q: "Can we bring outside food?", a: "Outside food is not allowed. Snacks are available at our snack corner, outside the play area. For parties, you may bring your own cake." },
+  { q: "Can I book the party hall for a baby shower or a family function?", a: "Yes! The party hall is for every celebration: birthdays, baby showers, family get-togethers and more. The kids can enjoy the play zone while you celebrate." },
+  { q: "How do I book a party?", a: "Fill the booking form or WhatsApp us. A 50% advance confirms your date and time." },
   { q: "Do I need to book play time in advance?", a: "Yes, advance booking is compulsory. Book your date and time slot on WhatsApp or call us before you come." },
 ];
 

@@ -59,7 +59,7 @@ export function ClimbScene({ className = "" }: { className?: string }) {
   );
 }
 
-/** Birthday party: bunting, banner, balloons, cake and gifts. `accent` tints table, banner and balloons. */
+/** Party (any celebration): bunting, banner, balloons, cake and gifts. `accent` tints table, banner and balloons. */
 export function PartyScene({
   className = "",
   accent = "var(--color-grape)",
@@ -85,7 +85,7 @@ export function PartyScene({
       })}
       <rect x="54" y="44" width="112" height="20" rx="10" fill={accent} />
       <text x="110" y="57.8" textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff" fontFamily="system-ui" letterSpacing="0.5">
-        HAPPY BIRTHDAY
+        LET&apos;S CELEBRATE
       </text>
       {balloons.map(([x, y, c], i) => (
         <g key={i} className={i % 2 ? "animate-float" : "animate-bob"}>
@@ -453,10 +453,10 @@ export function BalloonArchScene({ className = "", accent = "var(--color-sky)" }
       <rect x="44" y="46" width="132" height="92" rx="12" fill="var(--color-sky-soft)" />
       <circle cx="110" cy="86" r="26" fill={accent} opacity=".25" />
       <text x="110" y="83" textAnchor="middle" fontSize="13" fontWeight="800" fill="var(--color-grape)" fontFamily="system-ui">
-        HAPPY
+        LET&apos;S
       </text>
       <text x="110" y="99" textAnchor="middle" fontSize="13" fontWeight="800" fill="var(--color-grape)" fontFamily="system-ui">
-        BIRTHDAY
+        CELEBRATE
       </text>
       {arch.map(([x, y, c], i) => (
         <g key={i}>

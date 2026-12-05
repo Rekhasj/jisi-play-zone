@@ -38,7 +38,7 @@ export function Logo({ light }: { light?: boolean }) {
 
 const RIBBON = [
   "🧦 Please remember to bring your socks!",
-  `🎉 Birthday parties from just ${rupee(PARTY_AREA_OFFER.price)}`,
+  `🎉 Party hall + decoration for every celebration from ${rupee(PARTY_AREA_OFFER.price)}`,
   "🕚 Open all 7 days",
   "🚗 Car, bike & scooty rides: ₹50 for 2 rounds",
 ];

@@ -63,7 +63,7 @@ export function About() {
             bounce and make new friends while parents relax nearby.
           </p>
           <p className="mt-3 text-lg text-ink/80">
-            Book a birthday party and you get the play zone, the party area and theme decoration all in one place.
+            Celebrate birthdays, baby showers and family get-togethers here: the party hall and decoration for you, the play zone for the kids, all in one place.
           </p>
           <ul className="mt-5 grid grid-cols-2 gap-2.5">
             {[

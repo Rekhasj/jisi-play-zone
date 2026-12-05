@@ -7,14 +7,14 @@ const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka", weight
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jisiplayzone.netlify.app"),
-  title: "JiSi Play Zone | Indoor Soft Play & Birthday Parties in Kuppam",
+  title: "JiSi Play Zone | Indoor Soft Play & Party Hall in Kuppam",
   description:
-    "Kuppam's indoor soft play zone for kids aged 1–12: ball pool, slides, trampoline, sandpit, car & bike rides and birthday party packages. Book on WhatsApp.",
+    "Kuppam's indoor soft play zone for kids aged 1–12: ball pool, slides, trampoline, sandpit, car & bike rides, and a party hall for birthdays, baby showers & family get-togethers. Book on WhatsApp.",
   // bump ?v= whenever the icon changes so browsers drop the cached one
   icons: { icon: "/jisi.svg?v=4" },
   openGraph: {
     title: "JiSi Play Zone, Kuppam",
-    description: "Indoor soft play & birthday parties for kids. Book on WhatsApp.",
+    description: "Indoor soft play for kids and a party hall for every celebration. Book on WhatsApp.",
     images: [{ url: "/share.png", width: 1080, height: 1080 }],
     type: "website",
   },
