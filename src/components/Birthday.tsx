@@ -29,8 +29,8 @@ export default function Birthday() {
 
       <div className="mx-auto max-w-5xl pt-6">
         <SectionTitle
-          eyebrow="🎉 Party Packages"
-          title="Party Time at JiSi!"
+          eyebrow="🎈 Parties & Celebrations"
+          title="Celebrate Every Moment at JiSi!"
           text="Our party hall is for every celebration: birthdays, baby showers, family get-togethers and more. The kids play while you celebrate!"
           ribbonClass="bg-grape text-white"
         />
@@ -81,9 +81,9 @@ export default function Birthday() {
         </div>
 
         {/* Add-ons for any party; prices on enquiry */}
-        <div data-reveal="up" className="sticker-sm mx-auto mt-6 max-w-3xl rounded-3xl bg-white p-5">
+        <div data-reveal="up" className="sticker-sm mx-auto mt-6 max-w-4xl rounded-3xl bg-white p-5">
           <h4 className="font-display text-xl text-ink">🎁 Add-ons for your party</h4>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-5">
             {BIRTHDAY_ADDONS.map((a) => (
               <div key={a.name} className="rounded-2xl bg-pink-soft p-3 text-sm">
                 <div className="text-2xl">{a.icon}</div>
@@ -93,12 +93,12 @@ export default function Birthday() {
             ))}
           </div>
           <p className="mt-3 text-sm font-semibold text-ink/80">
-            For cake prices, flavours, snacks and other details, message or call us.
+            For prices, cake flavours and other details, message or call us.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <a
               href={whatsAppLink(
-                "Hi JiSi Play Zone! Please share the prices for party add-ons: cake (per kg & flavours), snacks, return gifts, party poppers, birthday number and name letters."
+                `Hi JiSi Play Zone! Please share the prices for party add-ons: ${BIRTHDAY_ADDONS.map((a) => a.name.toLowerCase()).join(", ")}.`
               )}
               target="_blank"
               rel="noopener noreferrer"

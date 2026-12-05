@@ -12,7 +12,7 @@ const NAV_STYLE: Record<string, { icon: string; bg: string }> = {
   "#attractions": { icon: "🛝", bg: "bg-cherry" },
   "#membership": { icon: "💳", bg: "bg-grape" },
   "#pricing": { icon: "🎟️", bg: "bg-tangerine" },
-  "#birthday": { icon: "🎂", bg: "bg-bubble" },
+  "#birthday": { icon: "🎉", bg: "bg-bubble" },
   "#shop": { icon: "🛍️", bg: "bg-tangerine" },
   "#gallery": { icon: "📸", bg: "bg-grass" },
   "#testimonials": { icon: "⭐", bg: "bg-sun" },

@@ -40,7 +40,7 @@ export const NAV_LINKS = [
   { href: "#attractions", label: "Attractions" },
   { href: "#membership", label: "Membership" },
   { href: "#pricing", label: "Pricing" },
-  { href: "#birthday", label: "Party Packages" },
+  { href: "#birthday", label: "Parties" },
   { href: "#shop", label: "Shop" },
   { href: "#gallery", label: "Gallery" },
   { href: "#testimonials", label: "Testimonials" },
@@ -174,7 +174,7 @@ export const BIRTHDAY_OPTIONS: BirthdayOption[] = [
     tag: "🎉 Budget party",
     included: [
       "Party hall for 2 hours with basic decoration",
-      "For birthdays: the birthday kid plays free in the play zone for 2 hours",
+      "1 free play pass (2 hours) for the birthday child or any one kid (1–12 yrs)",
       "Up to 20 guests in total (kids + adults)",
     ],
     excluded: ["Play zone for guests (normal ticket price)", "Cake, snacks & return gifts (add-ons below)"],
@@ -197,12 +197,16 @@ export const PARTY_AREA_OFFER = BIRTHDAY_OPTIONS[0] as BirthdayOption & { price:
 
 // Add-ons for any party. Prices are shared on enquiry.
 export const BIRTHDAY_ADDONS = [
+  { icon: "🎈", name: "Theme decoration", detail: "Balloon arch, theme backdrop or baby shower decor" },
   { icon: "🎂", name: "Cake", detail: "Price per kg · choose your flavour" },
   { icon: "🍟", name: "Snacks", detail: "For kids & guests" },
+  { icon: "🧃", name: "Juice & drinks", detail: "For kids & guests" },
   { icon: "🎁", name: "Return gifts", detail: "For every little guest" },
   { icon: "🎊", name: "Party poppers", detail: "For the cake moment" },
   { icon: "🔢", name: "Birthday number", detail: "Number candle or balloon" },
-  { icon: "🔠", name: "Name letters", detail: "Birthday kid's name in big CAPITAL letters" },
+  { icon: "🔠", name: "Name letters", detail: "Any name or word in big CAPITAL letters" },
+  { icon: "🎟️", name: "Play passes", detail: "For little guests in the play zone" },
+  { icon: "⏰", name: "Extra hour", detail: "More time in the party hall" },
 ];
 
 export const BIRTHDAY_POLICY = [
