@@ -10,7 +10,7 @@ export const BUSINESS = {
   address: "Kuppam, Chittoor District, Andhra Pradesh 517425",
   phone: "917075662830", // calls and WhatsApp: country code + number, digits only
   phoneDisplay: "+91 70756 62830",
-  email: "rekhasj21@gmail.com",
+  email: "jisiplayzone@gmail.com",
   mapPin: "12.742548,78.344961", // exact spot of the play zone (lat,lng), for the map on the website
   mapsLink: "https://maps.app.goo.gl/bL9P8qUKbcWVVngG9", // our Google Business Profile on Maps; also in /public/qr-location.svg
   reviewLink: "https://g.page/r/CQOecpqcDqHQEBM/review", // "write a Google review" page
