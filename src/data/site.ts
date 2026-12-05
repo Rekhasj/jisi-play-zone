@@ -8,8 +8,8 @@ export const BUSINESS = {
   name: "JiSi Play Zone",
   city: "Kuppam",
   address: "Kuppam, Chittoor District, Andhra Pradesh 517425",
-  phone: "919441880054", // country code + number, digits only
-  phoneDisplay: "+91 94418 80054",
+  phone: "917075662830", // calls and WhatsApp: country code + number, digits only
+  phoneDisplay: "+91 70756 62830",
   email: "rekhasj21@gmail.com",
   mapPin: "12.742548,78.344961", // exact spot of the play zone (lat,lng); also in /public/qr-location.svg
   mapsLink: "https://maps.app.goo.gl/bL9P8qUKbcWVVngG9", // our Google Business Profile on Maps
@@ -66,7 +66,7 @@ export const HERO_SLIDES = [
 export const WHY_US = [
   { art: "sun", bg: "bg-sun-soft", title: "Safe & Soft Play", text: "Fully padded play areas, caring staff and CCTV, so you can relax." },
   { art: "rocket", bg: "bg-lilac", title: "Non-Stop Fun", text: "Slides, ball pool, trampoline, foam pit, sandpit plus car, bike & scooty rides!" },
-  { art: "chair", bg: "bg-sky-soft", title: "Parents Relax Too", text: "Comfy seating right next to the play area to watch your little ones." },
+  { art: "chair", bg: "bg-sky-soft", title: "Parents Relax Too", text: "Comfy seating next to the play area, plus a snack corner for treats." },
   { art: "cake", bg: "bg-pink-soft", title: "Parties Made Easy", text: "Play zone, party area and decoration in one booking." },
 ] as const;
 
@@ -243,7 +243,7 @@ export const TESTIMONIALS = [
 export const FAQS = [
   { q: "What age group is the play zone for?", a: "Children aged 1 to 12 years. Kids under 3 must wear a diaper and be accompanied by a parent or guardian." },
   { q: "Are socks compulsory?", a: "Yes, socks are compulsory for kids inside the play area, for hygiene and safety. Bring your own or buy them at the counter." },
-  { q: "Can we bring outside food?", a: "Outside food is not allowed in the play area. For birthday parties, you may bring your own cake." },
+  { q: "Can we bring outside food?", a: "Outside food is not allowed. Snacks are available at our snack corner, outside the play area. For birthday parties, you may bring your own cake." },
   { q: "How do I book a birthday party?", a: "Fill the booking form or WhatsApp us. A 50% advance confirms your date and time." },
   { q: "Do I need to book play time in advance?", a: "Yes, advance booking is compulsory. Book your date and time slot on WhatsApp or call us before you come." },
 ];

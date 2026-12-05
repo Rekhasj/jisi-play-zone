@@ -831,10 +831,11 @@ const WALL_BOARD: BannerDef[] = [
         </div>
 
         {/* right: what's inside */}
-        <div className="absolute right-[60px] top-[104px] flex w-[800px] flex-col gap-5">
-          <Feature size={1.12} art={<Car className="w-[90%]" color="var(--color-cherry)" />} title={<>Car, bike &amp; scooty rides</>} />
-          <Feature size={1.12} art={<span className="text-[56px] leading-none">🧸</span>} title={<>Toys, stationery &amp; gifts</>} />
-          <Feature size={1.12} art={<PartyCake className="w-[70%]" />} title={<>Birthday parties</>} />
+        <div className="absolute right-[60px] top-[78px] flex w-[800px] flex-col gap-2.5">
+          <Feature size={0.94} art={<Car className="w-[90%]" color="var(--color-cherry)" />} title={<>Car, bike &amp; scooty rides</>} />
+          <Feature size={0.94} art={<span className="text-[50px] leading-none">🧸</span>} title={<>Toys, stationery &amp; gifts</>} />
+          <Feature size={0.94} art={<PartyCake className="w-[70%]" />} title={<>Birthday parties</>} />
+          <Feature size={0.94} art={<span className="text-[50px] leading-none">🍿</span>} title={<>Snack corner</>} />
         </div>
 
         {/* playground on the road */}
@@ -1279,12 +1280,12 @@ function WherePill({ size }: { size: number }) {
 }
 
 // Survey for everyone (Google Form). QR in /public/qr-survey.svg points to https://forms.gle/jiejcRve7CuJjSju5
-function SurveyQr({ qr }: { qr: number }) {
+function SurveyQr({ qr, text = qr * 0.24 }: { qr: number; text?: number }) {
   return (
     <div className="flex items-center rounded-3xl bg-white text-left shadow-xl" style={{ gap: qr * 0.14, padding: qr * 0.1 }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/qr-survey.svg" alt="QR code for our survey" style={{ width: qr, height: qr }} />
-      <div className="font-display leading-[1.05] text-ink" style={{ fontSize: qr * 0.24, paddingRight: qr * 0.12 }}>
+      <div className="font-display leading-[1.05] text-ink" style={{ fontSize: text, paddingRight: text * 0.5 }}>
         <span className="text-cherry">Tell us what</span>
         <br />
         you&apos;d love!
@@ -1480,22 +1481,29 @@ const PAMPHLETS: BannerDef[] = [
           <div className="mt-5 grid grid-cols-2 gap-4">
             <Benefit icon="🛡️" title="Safe & soft" text="Fully padded play area, CCTV and caring staff." />
             <Benefit icon="🎉" title="Non-stop fun" text="Slides, ball pool, trampoline, sandpit, role play and rides." />
-            <Benefit icon="🪑" title="Parents relax" text="Seating next to the play area to watch your little ones." />
+            <Benefit icon="🪑" title="Parents relax" text="Seating next to the play area, plus a snack corner." />
             <Benefit icon="🧼" title="Clean & hygienic" text="Socks-only play area, cleaned and sanitised regularly." />
           </div>
 
-          <div className="mt-10">
+          <div className="mt-8">
             <SectionHead en="Membership Passes" />
           </div>
-          <div className="mt-8">
+          <div className="mt-6">
             <MemberCards compact />
           </div>
 
-          <div className="mt-9 flex items-center gap-6 rounded-[36px] bg-grape px-8 py-6 text-white shadow-xl">
+          <div className="mt-6 flex items-center gap-6 rounded-[36px] bg-grape px-8 py-5 text-white shadow-xl">
             <span className="text-[70px] leading-none">🧸</span>
             <div className="min-w-0">
               <div className="font-display text-[44px] leading-none">Toys · Stationery · Return Gifts</div>
               <div className="mt-1 text-[24px] font-semibold text-white/85">Shop at our counter while the kids play</div>
+            </div>
+          </div>
+          <div className="mt-3 flex items-center gap-6 rounded-[36px] bg-cherry px-8 py-4 text-white shadow-xl">
+            <span className="text-[56px] leading-none">🍿</span>
+            <div className="min-w-0">
+              <div className="font-display text-[40px] leading-none">Snack corner</div>
+              <div className="mt-1 text-[22px] font-semibold text-white/90">Yummy treats for kids, outside the play area</div>
             </div>
           </div>
         </div>
@@ -1734,9 +1742,9 @@ export const BANNERS: BannerDef[] = [
         </div>
 
         {/* right: what's coming + survey */}
-        <div className="absolute right-[40px] top-[290px] flex w-[680px] flex-col items-center gap-8">
+        <div className="absolute right-[40px] top-[180px] flex w-[680px] flex-col items-center gap-5">
           <OfferIcons tile={128} label={30} />
-          <SurveyQr qr={160} />
+          <SurveyQr qr={240} text={46} />
         </div>
 
         <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
@@ -1746,7 +1754,7 @@ export const BANNERS: BannerDef[] = [
         <div className="absolute bottom-[130px] left-[560px]">
           <Car className="w-32" color="var(--color-sun)" />
         </div>
-        <ContactBar text="WhatsApp us for opening updates" place="none" />
+        <ContactBar text="WhatsApp for opening offers" place="none" />
       </Frame>
     ),
   },
@@ -1775,8 +1783,8 @@ export const BANNERS: BannerDef[] = [
           <div className="mt-10">
             <OfferIcons tile={180} label={40} />
           </div>
-          <div className="mt-10">
-            <SurveyQr qr={210} />
+          <div className="mt-8">
+            <SurveyQr qr={300} text={54} />
           </div>
         </div>
 
@@ -1785,7 +1793,7 @@ export const BANNERS: BannerDef[] = [
           <HeroScene className="absolute inset-0 h-full w-full" />
         </div>
         <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
-        <ContactBar text="WhatsApp us for opening updates" place="none" />
+        <ContactBar text="WhatsApp for opening offers" place="none" />
       </Frame>
     ),
   },
@@ -1814,9 +1822,9 @@ export const BANNERS: BannerDef[] = [
         </div>
 
         {/* right: what's coming + survey */}
-        <div className="absolute right-[30px] top-[120px] flex w-[580px] flex-col items-center gap-9">
+        <div className="absolute right-[30px] top-[110px] flex w-[580px] flex-col items-center gap-6">
           <OfferIcons tile={118} label={27} />
-          <SurveyQr qr={150} />
+          <SurveyQr qr={225} text={42} />
         </div>
 
         {/* playground on the road (frozen for print) */}
@@ -1827,7 +1835,7 @@ export const BANNERS: BannerDef[] = [
         <div className="absolute bottom-[130px] left-[60px]">
           <Car className="w-36 -scale-x-100" color="var(--color-cherry)" balloons />
         </div>
-        <ContactBar text="WhatsApp us for opening updates" place="none" />
+        <ContactBar text="WhatsApp for opening offers" place="none" />
       </Frame>
     ),
   },
@@ -1868,7 +1876,7 @@ export const BANNERS: BannerDef[] = [
         <div className="absolute inset-x-0 bottom-[128px] flex justify-center">
           <SurveyQr qr={124} />
         </div>
-        <ContactBar text="WhatsApp us for opening updates" place="none" />
+        <ContactBar text="WhatsApp for opening offers" place="none" />
       </Frame>
     ),
   },
@@ -1911,7 +1919,7 @@ export const BANNERS: BannerDef[] = [
         <div className="absolute inset-x-0 bottom-[120px] h-[300px]">
           <HeroScene className="absolute inset-0 h-full w-full" />
         </div>
-        <ContactBar text="WhatsApp us for opening updates" place="none" />
+        <ContactBar text="WhatsApp for opening offers" place="none" />
       </Frame>
     ),
   },

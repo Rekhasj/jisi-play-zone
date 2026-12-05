@@ -335,7 +335,7 @@ export function Footer() {
             <li>
               <a href={telLink} className="flex gap-3">
                 <span>📞</span>
-                {BUSINESS.phoneDisplay}
+                {BUSINESS.phoneDisplay} · Call or WhatsApp
               </a>
             </li>
             <li>
