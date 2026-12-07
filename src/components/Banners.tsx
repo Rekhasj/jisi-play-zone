@@ -1384,8 +1384,6 @@ function PamphletFooter({ h = 196 }: { h?: number }) {
           Scan for
           <br />
           <span className="text-sun">location</span>
-          <br />
-          on Maps
         </div>
       </div>
     </div>
