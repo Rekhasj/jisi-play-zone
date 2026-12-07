@@ -1381,7 +1381,8 @@ const STORY_SPECKS: Speck[] = [
 const PRINT_LINKS = { web: "www.jisiplayzone.com", insta: "@jisiplayzone" };
 
 // QR opens our Google Maps location (the phone + WhatsApp icon is already on the left).
-function PamphletFooter({ h = 196 }: { h?: number }) {
+// te: Telugu text for the Telugu side of the pamphlet.
+function PamphletFooter({ h = 196, te = false }: { h?: number; te?: boolean }) {
   return (
     <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink px-12 text-white" style={{ height: h }}>
       <div className="min-w-0">
@@ -1392,7 +1393,7 @@ function PamphletFooter({ h = 196 }: { h?: number }) {
           <span className="font-display text-[50px] leading-none">{BUSINESS.phoneDisplay}</span>
         </div>
         <div className="mt-2 text-[24px] font-semibold text-white/80">
-          📍 First Floor, {BUSINESS.city} · Open daily 10 AM – 8 PM
+          📍 {te ? "మొదటి అంతస్తు, కుప్పం · ప్రతిరోజూ ఉదయం 10 – రాత్రి 8" : `First Floor, ${BUSINESS.city} · Open daily 10 AM – 8 PM`}
         </div>
         <div className="mt-1 flex gap-6 text-[24px] font-bold text-sun">
           <span>🌐 {PRINT_LINKS.web}</span>
@@ -1408,20 +1409,131 @@ function PamphletFooter({ h = 196 }: { h?: number }) {
           <img src="/qr-location.svg" alt="QR code for our location" style={{ width: 124, height: 124 }} />
         </div>
         <div className="font-display text-[24px] leading-tight text-white">
-          Scan for
+          {te ? "లొకేషన్ కోసం" : "Scan for"}
           <br />
-          <span className="text-sun">location</span>
+          <span className="text-sun">{te ? "స్కాన్ చేయండి" : "location"}</span>
         </div>
       </div>
     </div>
   );
 }
 
-function SectionHead({ en, light = false }: { en: string; light?: boolean }) {
+// Parents pamphlet text: front in English, back the same design in Telugu.
+const PAMPHLET_TEXT = {
+  en: {
+    tagline: ["Play", "Shop", "Celebrate"],
+    icons: ["Ball pool", "Slides", "Trampoline", "Sandpit", "Soft climbing", "Role play"],
+    offer: "🎉 Opening offer prices",
+    days: [WEEKDAY.days, WEEKEND.days],
+    perHour: "per child / hour",
+    rides: `Rides · ${RIDES.rounds} rounds`,
+    ridesSub: "Car, bike or scooty",
+    pills: ["👶 Under 3 yrs: 20% off weekdays", "🧸 Toys, stationery & gifts shop", "🍿 Snack corner"],
+    open: "Open all 7 days · 🧦 Socks compulsory",
+    party: "Party hall + decoration",
+    partySub: "Birthdays · Baby showers · Naming ceremonies · Family get-togethers & more",
+    tc: TC,
+  },
+  te: {
+    tagline: ["ఆట", "షాపింగ్", "వేడుకలు"],
+    icons: ["బాల్ పూల్", "జారుడు బల్ల", "ట్రాంపోలిన్", "ఇసుక ఆట", "క్లైంబింగ్", "రోల్ ప్లే"],
+    offer: "🎉 ప్రారంభ ఆఫర్ ధరలు",
+    days: ["సోమ – శుక్ర", "శని & ఆది"],
+    perHour: "ఒక్కరికి / గంటకు",
+    rides: `రైడ్స్ · ${RIDES.rounds} రౌండ్లు`,
+    ridesSub: "కారు, బైక్ లేదా స్కూటీ",
+    pills: ["👶 3 ఏళ్ల లోపు: సోమ–శుక్ర 20% తగ్గింపు", "🧸 బొమ్మలు, స్టేషనరీ & గిఫ్ట్స్ షాప్", "🍿 స్నాక్స్ కార్నర్"],
+    open: "వారంలో 7 రోజులూ తెరిచి ఉంటుంది · 🧦 సాక్స్ తప్పనిసరి",
+    party: "పార్టీ హాల్ + డెకరేషన్",
+    partySub: "పుట్టినరోజులు · సీమంతం · నామకరణం · కుటుంబ వేడుకలు & మరెన్నో",
+    tc: "*షరతులు వర్తిస్తాయి",
+  },
+};
+
+function PamphletSide({ lang }: { lang: "en" | "te" }) {
+  const t = PAMPHLET_TEXT[lang];
+  const te = lang === "te";
+  const k = 230 / 320;
+  const burst = (i: 0 | 1, color: string, rotate: number) => (
+    <Burst size={230} color={color} rotate={rotate}>
+      <div className="font-bold uppercase text-ink" style={{ fontSize: 30 * k, lineHeight: te ? 1.5 : undefined }}>
+        {t.days[i]}
+      </div>
+      <div className="font-display text-ink" style={{ fontSize: 112 * k, lineHeight: 0.95 }}>
+        {inr((i ? WEEKEND : WEEKDAY).price)}
+      </div>
+      <div className="font-bold text-ink/80" style={{ fontSize: 24 * k, lineHeight: te ? 1.6 : undefined }}>
+        {t.perHour}
+      </div>
+    </Burst>
+  );
   return (
-    <div>
-      <div className={`font-display text-[54px] leading-none ${light ? "text-white" : "text-grape"}`}>{en}</div>
-    </div>
+    <Frame size="a5" still className={`${PRINT_BG} ${te ? "lang-te" : ""}`}>
+      <SunRays />
+      <Bunting top={0} count={20} />
+      <Cloud className="absolute left-4 top-[250px] w-32 opacity-80" color="#ffffff" />
+      <Star className="absolute right-16 top-[150px] w-12" />
+      <div className="absolute inset-x-0 top-[120px] flex flex-col items-center text-center text-white">
+        <KidsLogo jisi={190} />
+        <div className="mt-5 font-display leading-none [text-shadow:0_3px_0_rgb(18_53_91/0.25)]" style={{ fontSize: te ? 48 : 54 }}>
+          <span className="text-white">{t.tagline[0]}</span>
+          <span className="text-white/60"> · </span>
+          <span className="text-cherry">{t.tagline[1]}</span>
+          <span className="text-white/60"> · </span>
+          <span className="text-sun">{t.tagline[2]}</span>
+        </div>
+        <div className="mt-14 flex" style={{ gap: 18 }}>
+          {ICONS.map(({ label, Art }, i) => (
+            <div key={label} className="flex w-[128px] flex-col items-center">
+              <div className="grid h-[128px] w-[128px] place-items-center overflow-hidden rounded-full border-[6px] border-white bg-white shadow-xl">
+                <Art className="w-[125%] max-w-none" />
+              </div>
+              <div className="mt-2 whitespace-nowrap font-display leading-none text-white" style={{ fontSize: te ? 22 : 24 }}>
+                {t.icons[i]}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-14 rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl">
+          {t.offer}
+        </div>
+        <div className="mt-8 flex items-center gap-5">
+          {burst(0, "var(--color-sun)", -6)}
+          {burst(1, "#ffffff", 5)}
+          <div className="flex flex-col gap-3 text-left">
+            <Feature
+              size={0.72}
+              art={<Car className="w-[80%]" color={CORAL} />}
+              title={
+                <>
+                  {t.rides} <span className="text-[color:var(--color-cherry)]">{inr(RIDES.price)}</span>
+                </>
+              }
+              sub={t.ridesSub}
+            />
+            {t.pills.map((p) => (
+              <div key={p} className="whitespace-nowrap rounded-full bg-white px-6 py-3 font-display leading-tight text-ink shadow-xl" style={{ fontSize: te ? 23 : 26 }}>
+                {p}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="mt-10 text-[26px] font-bold">{t.open}</div>
+        <div className="mt-10 flex rotate-[-2deg] items-center gap-4 rounded-[40px] bg-cherry px-9 py-3 shadow-xl">
+          <span className="text-[50px] leading-none">🎉</span>
+          <span className="text-left">
+            <span className="block font-display text-[42px] text-white" style={{ lineHeight: te ? 1.3 : 1 }}>
+              {t.party} <span className="text-sun">{inr(BASIC.price)}*</span>
+            </span>
+            <span className="block font-bold text-white/90" style={{ fontSize: te ? 20 : 21, lineHeight: te ? 1.5 : 1.25, marginTop: te ? 2 : 4 }}>
+              {t.partySub}
+            </span>
+          </span>
+        </div>
+        <div className="mt-2 text-[20px] font-semibold text-ink/60">{t.tc}</div>
+      </div>
+      <PamphletFooter te={te} />
+    </Frame>
   );
 }
 
@@ -1440,104 +1552,15 @@ function Benefit({ icon, title, text }: { icon: string; title: string; text: str
 const PAMPHLETS: BannerDef[] = [
   {
     id: "pamphlet-parents-front",
-    title: "Pamphlet for parents · A5 front",
+    title: "Pamphlet for parents · A5 front (English)",
     size: "a5",
-    render: () => (
-      <Frame size="a5" still className={PRINT_BG}>
-        <SunRays />
-        <Bunting top={0} count={20} />
-        <Cloud className="absolute left-4 top-[250px] w-32 opacity-80" color="#ffffff" />
-        <InfoSticker top="Ages" bottom="1–12" size={150} className="absolute right-10 top-[96px]" />
-        <Star className="absolute left-14 top-[470px] w-12" />
-        <div className="absolute inset-x-0 top-[100px] flex flex-col items-center text-center text-white">
-          <KidsLogo jisi={168} />
-          <div className="mt-4">
-            <LightTagline size={50} />
-          </div>
-          <div className="mt-6 font-display text-[70px] leading-[0.95] [text-shadow:0_4px_0_rgb(18_53_91/0.3)]">
-            Kuppam&apos;s Indoor
-            <br />
-            Soft Play Zone
-          </div>
-          {/* no "First Floor · Kuppam" pill here: the footer has the address and the location QR */}
-          <div className="mt-9">
-            <Attractions size={128} gap={18} labelSize={24} />
-          </div>
-          <div className="mt-12 rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl">
-            🎉 Opening offer prices
-          </div>
-          <div className="mt-7 flex items-center gap-5">
-            <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={230} rotate={-6} />
-            <PriceBurst t={WEEKEND} color="#ffffff" size={230} rotate={5} />
-            <div className="flex flex-col gap-3 text-left">
-              <RidesFeature size={0.72} />
-              <div className="rounded-full bg-white px-6 py-3 font-display text-[26px] leading-tight text-ink shadow-xl">
-                👶 Under 3 yrs: 20% off weekdays
-              </div>
-              <div className="rounded-full bg-white px-6 py-3 font-display text-[26px] leading-tight text-ink shadow-xl">
-                🧸 Toys, stationery &amp; gifts shop
-              </div>
-            </div>
-          </div>
-          <div className="mt-7 text-[26px] font-bold">Open all 7 days · 🧦 Socks compulsory</div>
-          <div className="mt-8 flex rotate-[-2deg] items-center gap-4 rounded-[40px] bg-cherry px-9 py-3 shadow-xl">
-            <span className="text-[50px] leading-none">🎉</span>
-            <span className="text-left">
-              <span className="block font-display text-[42px] leading-none text-white">
-                Party hall + decoration <span className="text-sun">{inr(BASIC.price)}*</span>
-              </span>
-              <span className="mt-1 block text-[21px] font-bold leading-tight text-white/90">
-                Birthdays · Baby showers · Naming ceremonies · Family get-togethers &amp; more
-              </span>
-            </span>
-          </div>
-          <div className="mt-2 text-[20px] font-semibold text-ink/60">{TC}</div>
-        </div>
-        <PamphletFooter />
-      </Frame>
-    ),
+    render: () => <PamphletSide lang="en" />,
   },
   {
     id: "pamphlet-parents-back",
-    title: "Pamphlet for parents · A5 back",
+    title: "Pamphlet for parents · A5 back (Telugu)",
     size: "a5",
-    render: () => (
-      <Frame size="a5" still className="bg-cream">
-        <Bunting top={0} count={20} />
-        <div className="absolute inset-x-12 top-[90px]">
-          <SectionHead en="Why parents love JiSi" />
-          <div className="mt-5 grid grid-cols-2 gap-4">
-            <Benefit icon="🛡️" title="Safe & soft" text="Fully padded play area, CCTV and caring staff." />
-            <Benefit icon="🎉" title="Non-stop fun" text="Slides, ball pool, trampoline, sandpit, role play and rides." />
-            <Benefit icon="🪑" title="Parents relax" text="Seating next to the play area, plus a snack corner." />
-            <Benefit icon="🧼" title="Clean & hygienic" text="Socks-only play area, cleaned and sanitised regularly." />
-          </div>
-
-          <div className="mt-8">
-            <SectionHead en="Membership Passes" />
-          </div>
-          <div className="mt-6">
-            <MemberCards compact />
-          </div>
-
-          <div className="mt-6 flex items-center gap-6 rounded-[36px] bg-grape px-8 py-5 text-white shadow-xl">
-            <span className="text-[70px] leading-none">🧸</span>
-            <div className="min-w-0">
-              <div className="font-display text-[44px] leading-none">Toys · Stationery · Return Gifts</div>
-              <div className="mt-1 text-[24px] font-semibold text-white/85">Shop at our counter while the kids play</div>
-            </div>
-          </div>
-          <div className="mt-3 flex items-center gap-6 rounded-[36px] bg-cherry px-8 py-4 text-white shadow-xl">
-            <span className="text-[56px] leading-none">🍿</span>
-            <div className="min-w-0">
-              <div className="font-display text-[40px] leading-none">Snack corner</div>
-              <div className="mt-1 text-[22px] font-semibold text-white/90">Yummy treats for kids, outside the play area</div>
-            </div>
-          </div>
-        </div>
-        <PamphletFooter />
-      </Frame>
-    ),
+    render: () => <PamphletSide lang="te" />,
   },
   {
     id: "flyer-school-trips",

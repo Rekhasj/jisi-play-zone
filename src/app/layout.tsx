@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, Fredoka } from "next/font/google";
+import { Baloo_2, Baloo_Tammudu_2, Fredoka } from "next/font/google";
 import "./globals.css";
 
 const baloo = Baloo_2({ subsets: ["latin", "latin-ext"], variable: "--font-baloo", weight: ["600", "700", "800"] });
+// Telugu side of the print pamphlet only (not preloaded, so the website does not download it).
+const tammudu = Baloo_Tammudu_2({ subsets: ["telugu", "latin"], variable: "--font-telugu", weight: ["500", "600", "700", "800"], preload: false });
 const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka", weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
@@ -28,7 +30,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${baloo.variable} ${fredoka.variable}`}>
+    <html lang="en" className={`${baloo.variable} ${fredoka.variable} ${tammudu.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

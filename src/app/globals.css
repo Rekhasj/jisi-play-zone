@@ -241,3 +241,12 @@ h1, h2, h3, h4, .font-display {
   from { transform: translateX(1100px); }
   to { transform: translateX(-180px); }
 }
+
+/* Telugu print pieces: Latin letters, numbers and the logo stay in the usual fonts,
+   Telugu letters fall back to the Telugu Baloo (the usual fonts have no Telugu letters). */
+.lang-te {
+  font-family: var(--font-fredoka), var(--font-telugu), ui-rounded, system-ui, sans-serif;
+}
+.lang-te .font-display {
+  font-family: var(--font-baloo), var(--font-telugu), ui-rounded, system-ui, sans-serif;
+}
