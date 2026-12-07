@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BANNERS, SIZES } from "@/components/Banners";
+import { SINGLE_LABELS } from "@/components/ShopLabels";
 
 export const metadata: Metadata = {
   title: "Banners | JiSi Play Zone",
@@ -9,11 +10,21 @@ export const metadata: Metadata = {
 // Preview scale for the gallery (banners are drawn at 1080 px wide).
 const SCALE = 0.4;
 
-export default async function BannersPage({ searchParams }: { searchParams: Promise<{ b?: string; t?: string }> }) {
-  const { b, t } = await searchParams;
+export default async function BannersPage({ searchParams }: { searchParams: Promise<{ b?: string; t?: string; label?: string }> }) {
+  const { b, t, label } = await searchParams;
   // ?t=<seconds> freezes every animation at that moment, so a video can be saved frame by frame.
   const freezeAt = t !== undefined && Number.isFinite(Number(t)) ? Math.round(Number(t) * 1000) : null;
   const single = BANNERS.find((x) => x.id === b);
+
+  // ?label=<id> shows one price label alone at its true size, for printing as a single piece.
+  const one = SINGLE_LABELS.find((x) => x.id === label);
+  if (one)
+    return (
+      <div className="w-fit">
+        <style>{"nextjs-portal{display:none!important}"}</style>
+        {one.render()}
+      </div>
+    );
 
   // ?b=<id> shows one banner at full size, for saving as an image.
   if (single)

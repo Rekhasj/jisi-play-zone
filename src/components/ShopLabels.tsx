@@ -136,7 +136,7 @@ function HangTag({ kind }: { kind: Kind }) {
   return (
     <div className="relative h-full">
       {/* dashed cut line follows the tag shape */}
-      <svg className="absolute -inset-[6px]" width={w + 12} height={mm(125) + 12} aria-hidden>
+      <svg className="cut-line absolute -inset-[6px]" width={w + 12} height={mm(125) + 12} aria-hidden>
         <polygon
           points={`${notch + 6},6 ${w - notch + 6},6 ${w + 6},${notch + 6} ${w + 6},${mm(125) + 6} 6,${mm(125) + 6} 6,${notch + 6}`}
           fill="none"
@@ -260,7 +260,7 @@ function ShopTag() {
   const notch = 44;
   return (
     <div className="relative h-full">
-      <svg className="absolute -inset-[6px]" width={w + 12} height={mm(125) + 12} aria-hidden>
+      <svg className="cut-line absolute -inset-[6px]" width={w + 12} height={mm(125) + 12} aria-hidden>
         <polygon
           points={`${notch + 6},6 ${w - notch + 6},6 ${w + 6},${notch + 6} ${w + 6},${mm(125) + 6} 6,${mm(125) + 6} 6,${notch + 6}`}
           fill="none"
@@ -412,4 +412,38 @@ export const SHOP_LABELS: BannerDef[] = [
       </Sheet>
     ),
   },
+];
+
+/* ---------- one label per file, at its true size (for the printer to print and cut one piece) ---------- */
+
+export type SingleLabel = { id: string; file: string; w: number; h: number; render: () => ReactNode };
+
+// No dashed cut lines here: the page edge is the cut line.
+function Single({ w, h, children }: { w: number; h: number; children: ReactNode }) {
+  const page = `@page { size: ${w}mm ${h}mm; margin: 0 } html, body { margin: 0 } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }`;
+  return (
+    <div className="single-label banner-static relative overflow-hidden bg-white font-sans text-ink" style={{ width: mm(w), height: mm(h) }}>
+      <style>{`${page} .single-label * { outline: none !important } .single-label .cut-line { display: none }`}</style>
+      <div className="relative h-full w-full">{children}</div>
+    </div>
+  );
+}
+
+const one = (id: string, file: string, w: number, h: number, node: () => ReactNode): SingleLabel => ({
+  id,
+  file,
+  w,
+  h,
+  render: () => <Single w={w} h={h}>{node()}</Single>,
+});
+
+export const SINGLE_LABELS: SingleLabel[] = [
+  one("small-round", "Price Sticker SMALL round - 30x30mm", 30, 30, () => <RoundSticker color="var(--color-grape)" />),
+  ...KINDS.map((k) => one(`medium-${k.key}`, `Price Sticker MEDIUM ${k.name} - 60x35mm`, 60, 35, () => <MediumSticker kind={k} />)),
+  ...KINDS.map((k) => one(`tag-${k.key}`, `Hang Tag BIG ${k.name} - 60x125mm`, 60, 125, () => <HangTag kind={k} />)),
+  ...SHELF.map((k) => one(`shelf-${k.key}`, `Shelf Label ${k.name} - 190x85mm`, 190, 85, () => <ShelfLabel kind={k} />)),
+  one("store-sticker", "JiSi Store Price Sticker - 60x35mm", 60, 35, () => <ShopSticker />),
+  one("store-mini", "JiSi Store MINI Price Sticker - 38x21mm", 38, 21, () => <ShopMini />),
+  one("store-tag", "JiSi Store Hang Tag - 60x125mm", 60, 125, () => <ShopTag />),
+  one("store-board", "JiSi Store Counter Board - 190x130mm", 190, 130, () => <ShopBoard />),
 ];
