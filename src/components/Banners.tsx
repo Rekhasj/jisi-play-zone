@@ -1364,7 +1364,7 @@ const MEMBER_CARD: BannerDef[] = [
           </div>
 
           {/* rules */}
-          <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-3 text-[19px] font-semibold leading-snug text-ink/85">
+          <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-1.5 text-[19px] font-semibold leading-snug text-ink/85">
             {MEMBER_RULES.map((r) => (
               <div key={r} className="flex gap-2">
                 <span className="text-cherry">•</span>
@@ -1375,15 +1375,21 @@ const MEMBER_CARD: BannerDef[] = [
         </div>
 
         {/* footer */}
-        <div className="absolute inset-x-0 bottom-0 flex h-[56px] items-center justify-center gap-6 bg-ink text-[20px] font-bold text-white">
-          <span className="flex items-center gap-2">
-            <span className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#25d366]">
-              <WhatsAppIcon className="h-[60%] w-[60%]" />
+        <div className="absolute inset-x-0 bottom-0 flex h-[96px] flex-col items-center justify-center gap-1.5 bg-ink text-white">
+          <div className="flex items-center gap-7 text-[21px] font-bold">
+            <span className="flex items-center gap-2">
+              <span className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#25d366]">
+                <WhatsAppIcon className="h-[60%] w-[60%]" />
+              </span>
+              {BUSINESS.phoneDisplay}
             </span>
-            {BUSINESS.phoneDisplay}
-          </span>
-          <span className="text-sun">🌐 {PRINT_LINKS.web}</span>
-          <span className="text-white/85">📍 Nethaji Rd, Kuppam</span>
+            <span className="text-sun">🌐 {PRINT_LINKS.web}</span>
+            <span className="flex items-center gap-2 text-sun">
+              <InstagramIcon size={24} />
+              {PRINT_LINKS.insta}
+            </span>
+          </div>
+          <div className="whitespace-nowrap text-[17px] font-semibold text-white/85">📍 {PRINT_ADDRESS.en.join(" ")}</div>
         </div>
       </Frame>
     ),
