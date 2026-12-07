@@ -449,7 +449,21 @@ function QrMini({ size, light = false }: { size: number; light?: boolean }) {
   );
 }
 
-function Footer({ h, qr, phone, full = false }: { h: number; qr: number; phone: number; full?: boolean }) {
+function PrintLinks({ size, stacked }: { size: number; stacked: boolean }) {
+  return (
+    <div className={`flex font-bold text-sun ${stacked ? "flex-col gap-2" : "gap-6"}`} style={{ fontSize: size }}>
+      <span className="flex items-center gap-2">🌐 {PRINT_LINKS.web}</span>
+      <span className="flex items-center gap-2">
+        <InstagramIcon size={size * 1.1} />
+        {PRINT_LINKS.insta}
+      </span>
+    </div>
+  );
+}
+
+// full: hours, full address, website and Instagram. links "side" = in their own column (wide pieces),
+// "below" = a line under the address (narrow pieces).
+function Footer({ h, qr, phone, full = false, links = "side" }: { h: number; qr: number; phone: number; full?: boolean; links?: "side" | "below" }) {
   return (
     <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink px-12 text-white" style={{ height: h }}>
       <div>
@@ -482,8 +496,35 @@ function Footer({ h, qr, phone, full = false }: { h: number; qr: number; phone: 
             📍 {BUSINESS.city} · Open all 7 days · 🧦 Socks compulsory for kids
           </div>
         )}
+        {full && links === "below" && (
+          <div className="mt-2">
+            <PrintLinks size={phone * 0.55} stacked={false} />
+          </div>
+        )}
       </div>
+      {full && links === "side" && <PrintLinks size={phone * 0.62} stacked />}
       <QrMini size={qr} light />
+    </div>
+  );
+}
+
+// Opening day (change here if the date moves).
+const OPENING_DATE = { day: "25th", month: "December" };
+
+function OpeningDateBadge({ size, className = "" }: { size: number; className?: string }) {
+  return (
+    <div
+      className={`grid rotate-[8deg] place-items-center rounded-full bg-sun text-center text-ink shadow-xl ${className}`}
+      style={{ width: size, height: size, border: `${size * 0.045}px dashed #ffffff`, outline: `${size * 0.035}px solid var(--color-sun)` }}
+    >
+      <div className="font-display leading-[0.95]">
+        <div style={{ fontSize: size * 0.12 }}>🎉 Grand</div>
+        <div style={{ fontSize: size * 0.12 }}>Opening</div>
+        <div className="text-cherry" style={{ fontSize: size * 0.3, lineHeight: 1 }}>
+          {OPENING_DATE.day}
+        </div>
+        <div style={{ fontSize: size * 0.13 }}>{OPENING_DATE.month}</div>
+      </div>
     </div>
   );
 }
@@ -523,6 +564,7 @@ const PRINT_BANNERS: BannerDef[] = [
       <Frame size="flex" still className={PRINT_BG}>
         <SunRays />
         <Bunting top={0} count={32} />
+        <OpeningDateBadge size={210} className="absolute left-[1045px] top-[90px]" />
 
         {/* left: brand, attractions, prices + rides/membership/shop/snacks */}
         <div className="absolute left-12 top-[66px]">
@@ -578,7 +620,7 @@ const PRINT_BANNERS: BannerDef[] = [
         <SunRays />
         <Bunting top={0} count={22} />
         <Cloud className="absolute left-6 top-[150px] w-32 opacity-90" color="#ffffff" />
-        <Cloud className="absolute right-6 top-[200px] w-28 opacity-80" color="#ffffff" />
+        <OpeningDateBadge size={200} className="absolute right-8 top-[95px]" />
 
         <div className="absolute inset-x-0 top-[80px] flex flex-col items-center text-center">
           <KidsLogo jisi={140} />
@@ -611,7 +653,7 @@ const PRINT_BANNERS: BannerDef[] = [
           </div>
         </div>
 
-        <div className="absolute inset-x-8 top-[1170px] flex items-center justify-between">
+        <div className="absolute inset-x-8 top-[1140px] flex items-center justify-between">
           <BirthdayBurst size={330} rotate={-4} />
           <div className="flex w-[620px] flex-col items-center">
             <div className="w-[400px]">
@@ -623,7 +665,7 @@ const PRINT_BANNERS: BannerDef[] = [
           </div>
         </div>
 
-        <Footer h={180} qr={112} phone={42} full />
+        <Footer h={215} qr={112} phone={42} full links="below" />
       </Frame>
     ),
   },
@@ -635,6 +677,7 @@ const PRINT_BANNERS: BannerDef[] = [
       <Frame size="posterWide" still className={PRINT_BG}>
         <SunRays />
         <Bunting top={0} count={28} />
+        <OpeningDateBadge size={175} className="absolute left-[770px] top-[70px]" />
 
         {/* left: brand, attractions, prices + rides/membership/shop/snacks */}
         <div className="absolute left-10 top-[86px]">
