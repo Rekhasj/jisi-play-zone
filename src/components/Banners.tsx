@@ -1267,14 +1267,6 @@ function OfferIcons({ tile, label }: { tile: number; label: number }) {
   );
 }
 
-function WherePill({ size }: { size: number }) {
-  return (
-    <div className="rotate-[-2deg] rounded-full bg-sun font-display text-ink shadow-xl" style={{ fontSize: size, padding: `${size * 0.22}px ${size * 0.7}px` }}>
-      📍 {OPENING.where} <span className="text-cherry">↑</span>
-    </div>
-  );
-}
-
 // Survey for everyone (Google Form). QR in /public/qr-survey.svg points to https://forms.gle/jiejcRve7CuJjSju5
 function SurveyQr({ qr, text = qr * 0.24 }: { qr: number; text?: number }) {
   return (
@@ -1432,13 +1424,11 @@ const PAMPHLETS: BannerDef[] = [
             <br />
             Soft Play Zone
           </div>
-          <div className="mt-5">
-            <WherePill size={38} />
-          </div>
-          <div className="mt-5">
+          {/* no "First Floor · Kuppam" pill here: the footer has the address and the location QR */}
+          <div className="mt-9">
             <Attractions size={128} gap={18} labelSize={24} />
           </div>
-          <div className="mt-6 rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl">
+          <div className="mt-10 rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl">
             🎉 Opening offer prices
           </div>
           <div className="mt-2 flex items-center gap-5">
