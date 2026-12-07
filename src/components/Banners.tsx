@@ -830,7 +830,7 @@ const WALL_BOARD: BannerDef[] = [
         <div className="absolute right-[60px] top-[78px] flex w-[800px] flex-col gap-2.5">
           <Feature size={0.94} art={<Car className="w-[90%]" color="var(--color-cherry)" />} title={<>Car, bike &amp; scooty rides</>} />
           <Feature size={0.94} art={<span className="text-[50px] leading-none">🧸</span>} title={<>Toys, stationery &amp; gifts</>} />
-          <Feature size={0.94} art={<PartyCake className="w-[70%]" />} title={<>Birthday parties</>} />
+          <Feature size={0.94} art={<PartyCake className="w-[70%]" />} title={<>Parties &amp; celebrations</>} />
           <Feature size={0.94} art={<span className="text-[50px] leading-none">🍿</span>} title={<>Snack corner</>} />
         </div>
 
@@ -949,7 +949,7 @@ const VISITING_CARD: BannerDef[] = [
           </div>
           {/* one line so anyone knows what kind of place this is */}
           <div className="mt-3 rounded-full bg-white/90 px-6 py-1.5 font-display text-[28px] leading-none text-grape shadow-md">
-            Indoor Soft Play · Birthday Parties · Toys &amp; Gifts
+            Indoor Soft Play · Parties &amp; Celebrations · Toys &amp; Gifts
           </div>
         </div>
         {/* playground along the bottom (frozen for print) */}
@@ -2078,7 +2078,7 @@ export const BANNERS: BannerDef[] = [
           <div className="sticker mt-5 flex items-center gap-5 rounded-[44px] bg-pink-soft px-7 py-3">
             <PartyScene className="w-52 shrink-0" accent="var(--color-grape)" />
             <div className="leading-tight">
-              <div className="text-[28px] font-bold uppercase text-ink/70">🎂 Birthday parties at just</div>
+              <div className="text-[28px] font-bold uppercase text-ink/70">🎉 Parties &amp; celebrations at just</div>
               <div className="font-display text-[100px] leading-none text-cherry-dark">
                 {inr(BASIC.price)}
                 <sup className="text-[44px]">*</sup>

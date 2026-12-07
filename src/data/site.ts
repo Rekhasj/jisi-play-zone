@@ -229,7 +229,7 @@ export const SHOP_ITEMS: { name: string; text: string; art: ShopArtKey; bg: stri
 // Gallery tiles (cartoon scenes).
 export type GalleryItem = { alt: string; scene: SceneKey; accent?: string };
 export const GALLERY: GalleryItem[] = [
-  { scene: "party", accent: "var(--color-grape)", alt: "Birthday parties" },
+  { scene: "party", accent: "var(--color-grape)", alt: "Parties and celebrations" },
   { scene: "ballpit", alt: "Ball pool fun" },
   { scene: "trampoline", alt: "Trampoline jumps" },
   { scene: "balloons", accent: "var(--color-sky)", alt: "Balloon setup" },
