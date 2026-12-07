@@ -31,7 +31,7 @@ export default function Birthday() {
         <SectionTitle
           eyebrow="🎈 Parties & Celebrations"
           title="Celebrate Every Moment at JiSi!"
-          text="Our party hall is for every celebration: birthdays, baby showers, family get-togethers and more. The kids play while you celebrate!"
+          text="Our party hall is for every celebration: birthdays, baby showers, naming ceremonies, family get-togethers and more. The kids play while you celebrate!"
           ribbonClass="bg-grape text-white"
         />
 

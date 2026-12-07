@@ -54,7 +54,7 @@ export const HERO_SLIDES = [
   },
   {
     title: "Parties Made Easy",
-    text: "Birthdays, baby showers & family get-togethers. Kids play while you celebrate!",
+    text: "Birthdays, baby showers, naming ceremonies & family get-togethers. Kids play while you celebrate!",
   },
   {
     title: "Safe, Clean, Soft & Fun",
@@ -159,7 +159,7 @@ export const MEMBERSHIP_NOTES = [
   "Unused hours expire after the validity period",
 ];
 
-// Party options (birthdays, baby showers, family get-togethers): two simple choices, plus add-ons.
+// Party options (birthdays, baby showers, naming ceremonies, family get-togethers): two simple choices, plus add-ons.
 export type BirthdayOption = {
   name: string;
   price: number | null; // null = price shared on enquiry
@@ -197,7 +197,7 @@ export const PARTY_AREA_OFFER = BIRTHDAY_OPTIONS[0] as BirthdayOption & { price:
 
 // Add-ons for any party. Prices are shared on enquiry.
 export const BIRTHDAY_ADDONS = [
-  { icon: "🎈", name: "Theme decoration", detail: "Balloon arch, theme backdrop or baby shower decor" },
+  { icon: "🎈", name: "Theme decoration", detail: "Balloon arch, theme backdrop, baby shower or naming ceremony decor" },
   { icon: "🎂", name: "Cake", detail: "Price per kg · choose your flavour" },
   { icon: "🍟", name: "Snacks", detail: "For kids & guests" },
   { icon: "🧃", name: "Juice & drinks", detail: "For kids & guests" },
@@ -248,7 +248,7 @@ export const FAQS = [
   { q: "What age group is the play zone for?", a: "Children aged 1 to 12 years. Kids under 3 must wear a diaper and be accompanied by a parent or guardian." },
   { q: "Are socks compulsory?", a: "Yes, socks are compulsory for kids inside the play area, for hygiene and safety. Bring your own or buy them at the counter." },
   { q: "Can we bring outside food?", a: "Outside food is not allowed. Snacks are available at our snack corner, outside the play area. For parties, you may bring your own cake." },
-  { q: "Can I book the party hall for a baby shower or a family function?", a: "Yes! The party hall is for every celebration: birthdays, baby showers, family get-togethers and more. The kids can enjoy the play zone while you celebrate." },
+  { q: "Can I book the party hall for a baby shower, naming ceremony or a family function?", a: "Yes! The party hall is for every celebration: birthdays, baby showers, naming ceremonies, family get-togethers and more. The kids can enjoy the play zone while you celebrate." },
   { q: "How do I book a party?", a: "Fill the booking form or WhatsApp us. A 50% advance confirms your date and time." },
   { q: "Do I need to book play time in advance?", a: "Yes, advance booking is compulsory. Book your date and time slot on WhatsApp or call us before you come." },
 ];

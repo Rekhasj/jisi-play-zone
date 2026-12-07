@@ -1460,7 +1460,7 @@ const PAMPHLETS: BannerDef[] = [
                 Party hall + decoration <span className="text-sun">{inr(BASIC.price)}*</span>
               </span>
               <span className="mt-1 block text-[21px] font-bold leading-tight text-white/90">
-                Birthdays · Baby showers · Family get-togethers. Kids play while you celebrate!
+                Birthdays · Baby showers · Naming ceremonies · Family get-togethers. Kids play while you celebrate!
               </span>
             </span>
           </div>
