@@ -207,23 +207,6 @@ function ShelfLabel({ kind }: { kind: (typeof SHELF)[number] }) {
 
 /* ---------- common "JiSi Shop" labels: for any item, toys, stationery or gifts ---------- */
 
-// Teddy, pencils and gift together, for labels that cover the whole shop.
-function ShopTrio({ size }: { size: number }) {
-  return (
-    <div className="relative" style={{ width: size, height: size * 0.72 }}>
-      <div className="absolute left-0 top-[18%]" style={{ width: size * 0.42 }}>
-        <Pencils className="w-full" />
-      </div>
-      <div className="absolute right-0 top-[18%]" style={{ width: size * 0.42 }}>
-        <GiftBox className="w-full" />
-      </div>
-      <div className="absolute left-1/2 top-0 -translate-x-1/2" style={{ width: size * 0.5 }}>
-        <TeddyBear className="w-full" />
-      </div>
-    </div>
-  );
-}
-
 // "JiSi Shop" name: the JiSi wordmark in teal with "Shop" in coral.
 function ShopName({ size, shop = "var(--color-cherry)", jisi = "var(--color-grape)" }: { size: number; shop?: string; jisi?: string }) {
   return (
@@ -242,7 +225,7 @@ function ShopSticker() {
   return (
     <div className="flex h-full overflow-hidden rounded-[18px] bg-white" style={{ border: "5px solid var(--color-grape)", outline: CUT, outlineOffset: 4 }}>
       <div className="grid shrink-0 place-items-center bg-sun-soft" style={{ width: mm(22) }}>
-        <ShopTrio size={mm(20)} />
+        <JiSiKids hd height={100} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-between px-4 pb-3 pt-4">
         <div>
@@ -294,7 +277,7 @@ function ShopTag() {
         <div className="mt-4 flex w-full flex-1 flex-col items-center rounded-[22px] bg-white px-4 pb-4 pt-5">
           <ShopName size={54} />
           <div className="mt-4 grid w-full place-items-center rounded-[18px] bg-sun-soft py-3">
-            <ShopTrio size={190} />
+            <JiSiKids hd height={160} />
           </div>
           <div className="mt-3 text-[18px] font-extrabold text-ink/70">{SHOP_LINE}</div>
           <div className="mt-3 w-full border-t-2 border-dashed border-ink/20 pt-3">
@@ -318,7 +301,7 @@ function ShopBoard() {
       <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
       <div className="absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-white/10" />
       <div className="relative grid h-[340px] w-[340px] shrink-0 place-items-center rounded-full bg-white shadow-xl">
-        <ShopTrio size={290} />
+        <JiSiKids hd height={270} />
       </div>
       <div className="relative min-w-0 flex-1 text-white">
         <ShopName size={128} jisi="var(--color-sun)" shop="#ffffff" />
