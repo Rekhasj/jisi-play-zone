@@ -31,6 +31,7 @@ export const SIZES = {
   nameBoard: { w: 1600, h: 800, label: "Name board · 8 × 4 ft" },
   wallBoard: { w: 2000, h: 800, label: "Wall banner · 10 × 4 ft" },
   card: { w: 1050, h: 600, label: "Visiting card · 3.5 × 2 in" },
+  memberCard: { w: 1070, h: 675, label: "Membership card · 85.6 × 54 mm (PVC card size)" },
   strip: { w: 2520, h: 180, label: "Name board · bottom strip · 7 ft × 6 in" },
   ledBox: { w: 900, h: 1200, label: "Standing LED board · 3 × 4 ft" },
   ledSquare: { w: 900, h: 900, label: "Standing LED board · 3 × 3 ft" },
@@ -1266,6 +1267,129 @@ const VISITING_CARD: BannerDef[] = [
   },
 ];
 
+// Membership card, PVC card size 85.6 x 54 mm.
+// Front: brand on teal. Back: write-in details, the pass, an hours tracker to tick, and the rules.
+function MemberField({ label, className = "" }: { label: string; className?: string }) {
+  return (
+    <div className={`flex items-end gap-3 ${className}`}>
+      <span className="shrink-0 text-[21px] font-extrabold uppercase tracking-[0.08em] text-grape">{label}</span>
+      <span className="mb-1 h-0 flex-1 border-b-2 border-dashed border-ink/35" />
+    </div>
+  );
+}
+
+const MEMBER_RULES = [
+  "Use your hours any day, Mon – Sun, 10 AM – 8 PM",
+  "Show this card at the counter on every visit",
+  "Unused hours expire after the valid-until date",
+  "Not refundable or exchangeable for cash",
+  "Socks compulsory in the play area",
+  "JiSi is not responsible for a lost or damaged card",
+];
+
+const MEMBER_CARD: BannerDef[] = [
+  {
+    id: "member-card-front",
+    title: "Membership card · front",
+    size: "memberCard",
+    render: () => (
+      <Frame size="memberCard" still className={PRINT_BG}>
+        <SunRays />
+        <Bunting top={0} count={18} />
+        <div className="absolute inset-x-0 top-[66px] flex flex-col items-center">
+          <KidsLogo jisi={150} />
+          <div className="mt-2">
+            <LightTagline size={50} />
+          </div>
+        </div>
+        <div className="absolute inset-x-0 top-[372px] flex justify-center gap-5">
+          {ICONS.map(({ label, Art }) => (
+            <div key={label} className="grid h-[118px] w-[118px] place-items-center overflow-hidden rounded-full border-[5px] border-white bg-white shadow-xl">
+              <Art className="w-[125%] max-w-none" />
+            </div>
+          ))}
+        </div>
+        <div className="absolute inset-x-0 bottom-[38px] flex justify-center">
+          <div className="rotate-[-2deg] rounded-full bg-sun px-10 py-2.5 font-display text-[42px] leading-none text-ink shadow-xl" style={{ outline: "3px dashed #ffffff", outlineOffset: -9 }}>
+            ★ Membership Card ★
+          </div>
+        </div>
+      </Frame>
+    ),
+  },
+  {
+    id: "member-card-back",
+    title: "Membership card · back",
+    size: "memberCard",
+    render: () => (
+      <Frame size="memberCard" still className="bg-[#f0fdfa]">
+        {/* header */}
+        <div className="absolute inset-x-0 top-0 flex h-[80px] items-center justify-between bg-grape px-11 text-white">
+          <div className="font-display text-[32px] leading-none">
+            <span className="text-sun">JiSi</span> Play Zone · <span className="text-white/90">Membership</span>
+          </div>
+          <div className="flex items-end gap-2 text-[20px] font-extrabold uppercase tracking-[0.08em] text-sun">
+            Card No.
+            <span className="mb-1 inline-block w-[150px] border-b-2 border-dashed border-white/60" />
+          </div>
+        </div>
+
+        <div className="absolute inset-x-11 top-[110px]">
+          {/* details to fill in */}
+          <MemberField label="Child's name" />
+          <div className="mt-7 flex gap-8">
+            <MemberField label="Phone" className="flex-1" />
+            <MemberField label="Valid until" className="flex-1" />
+          </div>
+
+          {/* which pass */}
+          <div className="mt-7 flex items-center gap-7 text-[24px] font-bold text-ink">
+            <span className="text-[19px] font-extrabold uppercase tracking-[0.08em] text-grape">Pass</span>
+            {MEMBERSHIPS.map((m) => (
+              <span key={m.name} className="flex items-center gap-2 whitespace-nowrap">
+                <span className="inline-block h-[28px] w-[28px] rounded-md border-[3px] border-ink/60 bg-white" />
+                {m.name.replace(" Pass", "")} · {m.hours} hrs
+              </span>
+            ))}
+          </div>
+
+          {/* hours tracker */}
+          <div className="mt-7 text-[19px] font-extrabold uppercase tracking-[0.08em] text-grape">Hours used · tick one box per hour</div>
+          <div className="mt-2 flex justify-between">
+            {Array.from({ length: 15 }, (_, i) => (
+              <div key={i} className="grid h-[66px] w-[56px] place-items-start rounded-lg border-[3px] border-grape/60 bg-white pl-1.5 pt-0.5 text-[15px] font-bold leading-none text-grape/70">
+                {i + 1}
+              </div>
+            ))}
+          </div>
+
+          {/* rules */}
+          <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-3 text-[19px] font-semibold leading-snug text-ink/85">
+            {MEMBER_RULES.map((r) => (
+              <div key={r} className="flex gap-2">
+                <span className="text-cherry">•</span>
+                {r}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* footer */}
+        <div className="absolute inset-x-0 bottom-0 flex h-[56px] items-center justify-center gap-6 bg-ink text-[20px] font-bold text-white">
+          <span className="flex items-center gap-2">
+            <span className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#25d366]">
+              <WhatsAppIcon className="h-[60%] w-[60%]" />
+            </span>
+            {BUSINESS.phoneDisplay}
+          </span>
+          <span className="text-sun">🌐 {PRINT_LINKS.web}</span>
+          <span className="text-white/85">📍 Nethaji Rd, Kuppam</span>
+        </div>
+      </Frame>
+    ),
+  },
+];
+
 // Bottom line of the 3D name board as ONE frame (one shape to cut): tagline · hours · phone.
 // Board colours: teal #0D9488, coral #FF7A59, soft yellow #FFD166, navy #12355B, cloud white #F0FDFA.
 const STRIP = { teal: "#0D9488", yellow: "#FFD166", navy: "#12355B", white: "#F0FDFA" };
@@ -2004,6 +2128,7 @@ export const BANNERS: BannerDef[] = [
   ...REVIEW_CARD,
   ...BOARD_STRIP,
   ...VISITING_CARD,
+  ...MEMBER_CARD,
   ...LED_BOARD,
   ...WALL_BOARD,
   ...NAME_BOARD,
