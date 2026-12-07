@@ -630,7 +630,7 @@ const PRINT_BANNERS: BannerDef[] = [
               <div className="mb-4">
                 <GrandOpeningRibbon size={24} />
               </div>
-              <div className="mb-3 rotate-[-2deg] rounded-full bg-sun px-6 py-1.5 font-display leading-tight text-ink shadow-xl" style={{ fontSize: 27 }}>
+              <div className="mb-3 rotate-[-2deg] rounded-full bg-ink px-6 py-1.5 font-display leading-tight text-sun shadow-xl" style={{ fontSize: 27 }}>
                 🎉 Opening offer prices
               </div>
               <div className="flex items-center" style={{ gap: 16 }}>
@@ -683,26 +683,26 @@ const PRINT_BANNERS: BannerDef[] = [
         <OpeningDateBadge size={200} className="absolute right-8 top-[95px]" />
 
         <div className="absolute inset-x-0 top-[80px] flex flex-col items-center text-center">
-          <KidsLogo jisi={140} />
+          <KidsLogo jisi={128} />
           <div className="mt-3">
-            <LightTagline size={72} />
+            <LightTagline size={62} />
           </div>
-          <div className="mt-7">
-            <AttractionGrid size={124} gapX={4} gapY={0} labelSize={22} cols={8} cell={140} />
+          <div className="mt-5">
+            <AttractionGrid size={122} gapX={24} gapY={12} labelSize={24} cols={4} cell={190} />
           </div>
         </div>
 
-        <div className="absolute inset-x-0 top-[585px] flex flex-col items-center">
-          <div className="mb-4 rotate-[-2deg] rounded-full bg-sun px-7 py-1.5 font-display text-[32px] leading-tight text-ink shadow-xl">
+        <div className="absolute inset-x-0 top-[722px] flex flex-col items-center">
+          <div className="mb-4 rotate-[-2deg] rounded-full bg-ink px-7 py-1.5 font-display text-[32px] leading-tight text-sun shadow-xl">
             🎉 Opening offer prices
           </div>
           <div className="flex justify-center gap-10">
-            <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={300} rotate={-6} />
-            <PriceBurst t={WEEKEND} color="#ffffff" size={300} rotate={5} />
+            <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={262} rotate={-6} />
+            <PriceBurst t={WEEKEND} color="#ffffff" size={262} rotate={5} />
           </div>
         </div>
 
-        <div className="absolute inset-x-0 top-[965px] flex flex-col items-center gap-3">
+        <div className="absolute inset-x-0 top-[1050px] flex flex-col items-center gap-2.5">
           <div className="flex justify-center gap-4">
             <RidesFeature size={0.74} />
             <MemberFeature size={0.74} />
@@ -714,10 +714,10 @@ const PRINT_BANNERS: BannerDef[] = [
           <InfoPill size={24}>🧦 Socks compulsory for kids</InfoPill>
         </div>
 
-        <div className="absolute inset-x-8 top-[1180px] flex items-center justify-between">
-          <BirthdayBurst size={330} rotate={-4} />
+        <div className="absolute inset-x-8 top-[1258px] flex items-center justify-between">
+          <BirthdayBurst size={300} rotate={-4} />
           <div className="flex w-[620px] flex-col items-center">
-            <div className="w-[400px]">
+            <div className="w-[290px]">
               <PartyScene className="h-auto w-full" accent={CORAL} transparent />
             </div>
             <div className="-mt-1">
@@ -757,7 +757,7 @@ const PRINT_BANNERS: BannerDef[] = [
               <div className="mb-4">
                 <GrandOpeningRibbon size={22} />
               </div>
-              <div className="mb-3 rotate-[-2deg] rounded-full bg-sun px-6 py-1.5 font-display leading-tight text-ink shadow-xl" style={{ fontSize: 27 }}>
+              <div className="mb-3 rotate-[-2deg] rounded-full bg-ink px-6 py-1.5 font-display leading-tight text-sun shadow-xl" style={{ fontSize: 27 }}>
                 🎉 Opening offer prices
               </div>
               <div className="flex items-center" style={{ gap: 14 }}>
