@@ -630,7 +630,7 @@ const PRINT_BANNERS: BannerDef[] = [
               <div className="mb-4">
                 <GrandOpeningRibbon size={24} />
               </div>
-              <div className="mb-3 rotate-[-2deg] rounded-full bg-ink px-6 py-1.5 font-display leading-tight text-sun shadow-xl" style={{ fontSize: 27 }}>
+              <div className="mb-3 rotate-[-2deg] rounded-full bg-cherry px-6 py-1.5 font-display leading-tight text-white shadow-xl" style={{ fontSize: 27 }}>
                 🎉 Opening offer prices
               </div>
               <div className="flex items-center" style={{ gap: 16 }}>
@@ -693,7 +693,7 @@ const PRINT_BANNERS: BannerDef[] = [
         </div>
 
         <div className="absolute inset-x-0 top-[722px] flex flex-col items-center">
-          <div className="mb-4 rotate-[-2deg] rounded-full bg-ink px-7 py-1.5 font-display text-[32px] leading-tight text-sun shadow-xl">
+          <div className="mb-4 rotate-[-2deg] rounded-full bg-cherry px-7 py-1.5 font-display text-[32px] leading-tight text-white shadow-xl">
             🎉 Opening offer prices
           </div>
           <div className="flex justify-center gap-10">
@@ -757,7 +757,7 @@ const PRINT_BANNERS: BannerDef[] = [
               <div className="mb-4">
                 <GrandOpeningRibbon size={22} />
               </div>
-              <div className="mb-3 rotate-[-2deg] rounded-full bg-ink px-6 py-1.5 font-display leading-tight text-sun shadow-xl" style={{ fontSize: 27 }}>
+              <div className="mb-3 rotate-[-2deg] rounded-full bg-cherry px-6 py-1.5 font-display leading-tight text-white shadow-xl" style={{ fontSize: 27 }}>
                 🎉 Opening offer prices
               </div>
               <div className="flex items-center" style={{ gap: 14 }}>
