@@ -116,7 +116,8 @@ function Brand({ light = false, scale = 1 }: { light?: boolean; scale?: number }
 const ADDRESS = ["First Floor, Sri Krishna Traders Building", "Nethaji Road, beside Bheema Restaurant", "Kuppam – 517 425"];
 
 // `place`: right side shows the city, the short address, or nothing (then the phone sits in the middle).
-function ContactBar({ text = "Book on WhatsApp", place = "city" }: { text?: string; place?: "city" | "address" | "none" }) {
+// `insta`: also show our Instagram handle in the middle (for boards people read up close, like the wall banner).
+function ContactBar({ text = "Book on WhatsApp", place = "city", insta = false }: { text?: string; place?: "city" | "address" | "none"; insta?: boolean }) {
   return (
     <div className={`absolute inset-x-0 bottom-0 flex items-center ${place === "none" ? "justify-center" : "justify-between"} bg-ink px-14 text-white`} style={{ height: 120 }}>
       <div className="flex items-center gap-4">
@@ -128,6 +129,12 @@ function ContactBar({ text = "Book on WhatsApp", place = "city" }: { text?: stri
           <div className="font-display text-[40px] leading-none">{BUSINESS.phoneDisplay}</div>
         </div>
       </div>
+      {insta && (
+        <div className="leading-tight">
+          <div className="text-[22px] font-semibold text-white/70">Follow us on Instagram</div>
+          <div className="font-display text-[40px] leading-none">📸 {PRINT_LINKS.insta}</div>
+        </div>
+      )}
       {place === "address" && (
         <div className="text-right leading-tight">
           <div className="font-display text-[34px] leading-none text-sun">📍 {ADDRESS[0]}</div>
@@ -843,7 +850,7 @@ const WALL_BOARD: BannerDef[] = [
         <div className="absolute bottom-[130px] left-[1040px]">
           <Car className="w-36 -scale-x-100" color="var(--color-sun)" balloons />
         </div>
-        <ContactBar text="Call or WhatsApp" place="address" />
+        <ContactBar text="Call or WhatsApp" place="address" insta />
       </Frame>
     ),
   },
