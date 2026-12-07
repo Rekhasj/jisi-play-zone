@@ -524,36 +524,48 @@ const PRINT_BANNERS: BannerDef[] = [
         <SunRays />
         <Bunting top={0} count={32} />
 
-        {/* left: brand, attractions, prices */}
-        <div className="absolute left-12 top-[78px]">
+        {/* left: brand, attractions, prices + rides/membership/shop/snacks */}
+        <div className="absolute left-12 top-[70px]">
           <div className="flex items-end gap-12">
-            <KidsLogo jisi={140} />
+            <KidsLogo jisi={124} />
             <div className="pb-2">
-              <StackTagline size={64} />
+              <StackTagline size={54} />
             </div>
           </div>
-          <div className="mt-7">
-            <Attractions size={140} gap={24} labelSize={26} />
+          <div className="mt-5">
+            <Attractions size={124} gap={24} labelSize={24} />
           </div>
-          <div className="mt-6 flex items-center gap-8">
-            <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={230} rotate={-6} />
-            <PriceBurst t={WEEKEND} color="#ffffff" size={230} rotate={5} />
-            <div className="flex flex-col gap-4">
-              <RidesFeature size={0.9} />
-              <MemberFeature size={0.9} />
+          <div className="mt-7 flex items-center gap-6">
+            <div className="flex flex-col items-center">
+              <div className="z-10 -mb-3 rotate-[-3deg] rounded-full bg-sun px-5 py-1 font-display text-[24px] leading-tight text-ink shadow-xl">
+                🎉 Opening offer prices
+              </div>
+              <div className="flex items-center gap-4">
+                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={215} rotate={-6} />
+                <PriceBurst t={WEEKEND} color="#ffffff" size={215} rotate={5} />
+              </div>
+            </div>
+            <div className="flex flex-col gap-2.5">
+              <RidesFeature size={0.7} />
+              <MemberFeature size={0.7} />
+              <InfoPill size={23}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
+              <InfoPill size={23}>🍿 Snack corner · 🧦 Socks compulsory</InfoPill>
             </div>
           </div>
         </div>
 
-        {/* right: birthday */}
-        <div className="absolute right-12 top-[80px] flex w-[560px] flex-col items-center">
-          <BirthdayBurst size={400} rotate={-4} />
-          <div className="-mt-6 w-[420px]">
+        {/* right: parties */}
+        <div className="absolute right-10 top-[66px] flex w-[540px] flex-col items-center">
+          <BirthdayBurst size={320} rotate={-4} />
+          <div className="-mt-3 w-[330px]">
             <PartyScene className="h-auto w-full" accent={CORAL} transparent />
           </div>
+          <div className="-mt-1">
+            <OccasionsCard size={18} />
+          </div>
         </div>
 
-        <Footer h={130} qr={104} phone={44} />
+        <Footer h={140} qr={100} phone={42} full />
       </Frame>
     ),
   },
@@ -568,33 +580,50 @@ const PRINT_BANNERS: BannerDef[] = [
         <Cloud className="absolute left-6 top-[150px] w-32 opacity-90" color="#ffffff" />
         <Cloud className="absolute right-6 top-[200px] w-28 opacity-80" color="#ffffff" />
 
-        <div className="absolute inset-x-0 top-[84px] flex flex-col items-center text-center">
-          <KidsLogo jisi={150} />
-          <div className="mt-4">
-            <LightTagline size={80} />
+        <div className="absolute inset-x-0 top-[80px] flex flex-col items-center text-center">
+          <KidsLogo jisi={140} />
+          <div className="mt-3">
+            <LightTagline size={72} />
           </div>
-          <div className="mt-8">
-            <Attractions size={150} gap={22} labelSize={26} />
-          </div>
-        </div>
-
-        <div className="absolute inset-x-0 top-[690px] flex justify-center gap-10">
-          <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={330} rotate={-6} />
-          <PriceBurst t={WEEKEND} color="#ffffff" size={330} rotate={5} />
-        </div>
-
-        <div className="absolute inset-x-10 top-[1040px] flex items-center justify-between">
-          <BirthdayBurst size={400} rotate={-4} />
-          <div className="w-[560px]">
-            <PartyScene className="h-auto w-full" accent={CORAL} transparent />
+          <div className="mt-7">
+            <Attractions size={146} gap={22} labelSize={26} />
           </div>
         </div>
 
-        <div className="absolute inset-x-0 top-[1460px] flex justify-center gap-5">
-          <RidesFeature size={0.78} />
-          <MemberFeature size={0.78} />
+        <div className="absolute inset-x-0 top-[585px] flex flex-col items-center">
+          <div className="z-10 -mb-2 rotate-[-2deg] rounded-full bg-sun px-7 py-1.5 font-display text-[32px] leading-tight text-ink shadow-xl">
+            🎉 Opening offer prices
+          </div>
+          <div className="flex justify-center gap-10">
+            <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={300} rotate={-6} />
+            <PriceBurst t={WEEKEND} color="#ffffff" size={300} rotate={5} />
+          </div>
         </div>
-        <Footer h={190} qr={130} phone={48} />
+
+        <div className="absolute inset-x-0 top-[935px] flex flex-col items-center gap-3">
+          <div className="flex justify-center gap-4">
+            <RidesFeature size={0.74} />
+            <MemberFeature size={0.74} />
+          </div>
+          <div className="flex justify-center gap-4">
+            <InfoPill size={24}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
+            <InfoPill size={24}>🍿 Snack corner · 🧦 Socks compulsory</InfoPill>
+          </div>
+        </div>
+
+        <div className="absolute inset-x-8 top-[1150px] flex items-center justify-between">
+          <BirthdayBurst size={330} rotate={-4} />
+          <div className="flex w-[620px] flex-col items-center">
+            <div className="w-[400px]">
+              <PartyScene className="h-auto w-full" accent={CORAL} transparent />
+            </div>
+            <div className="-mt-1">
+              <OccasionsCard size={19} />
+            </div>
+          </div>
+        </div>
+
+        <Footer h={180} qr={112} phone={42} full />
       </Frame>
     ),
   },
