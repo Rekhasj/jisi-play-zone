@@ -26,14 +26,11 @@ export const SIZES = {
   flex: { w: 1800, h: 900, label: "Print flex banner · 6 × 3 ft" },
   poster: { w: 1200, h: 1800, label: "Print poster · 2 × 3 ft" },
   posterWide: { w: 1500, h: 1000, label: "Print poster · 3 × 2 ft (landscape)" },
-  signFront: { w: 2520, h: 420, label: "Shop sign · front parapet · 42 × 7 ft" },
-  signBlade: { w: 600, h: 1600, label: "Shop sign · blade, double-sided · 3 × 8 ft" },
   nameBoard: { w: 1600, h: 800, label: "Name board · 8 × 4 ft" },
   wallBoard: { w: 2000, h: 800, label: "Wall banner · 10 × 4 ft" },
   card: { w: 1050, h: 600, label: "Visiting card · 3.5 × 2 in" },
   memberCard: { w: 1070, h: 675, label: "Membership card · 85.6 × 54 mm (PVC card size)" },
   strip: { w: 2520, h: 180, label: "Name board · bottom strip · 7 ft × 6 in" },
-  ledBox: { w: 900, h: 1200, label: "Standing LED board · 3 × 4 ft" },
   ledSquare: { w: 900, h: 900, label: "Standing LED board · 3 × 3 ft" },
   logo: { w: 1000, h: 1000, label: "Logo · square" },
   stickerWings: { w: 1200, h: 1092, label: "Wall sticker · balloon wings · 6 × 5.46 ft" },
@@ -822,31 +819,6 @@ const PRINT_BANNERS: BannerDef[] = [
 
 /* ---------- shop signs for the building (first-floor play zone): white icon board, round-logo blade ---------- */
 
-// Coral "First floor" pill: the play zone is upstairs, so every sign says so.
-function FirstFloor({ size }: { size: number }) {
-  return (
-    <div
-      className="inline-flex items-center rounded-full bg-cherry font-display text-white shadow-xl"
-      style={{ fontSize: size, padding: `${size * 0.18}px ${size * 0.6}px`, gap: size * 0.3, lineHeight: 1 }}
-    >
-      First Floor <span style={{ fontSize: size * 1.05 }}>↑</span>
-    </div>
-  );
-}
-
-function SignPhone({ size }: { size: number }) {
-  return (
-    <div className="flex items-center rounded-full bg-ink text-white shadow-xl" style={{ gap: size * 0.35, padding: `${size * 0.22}px ${size * 0.7}px ${size * 0.22}px ${size * 0.25}px` }}>
-      <span className="grid shrink-0 place-items-center rounded-full bg-[#25d366]" style={{ width: size * 1.35, height: size * 1.35 }}>
-        <WhatsAppIcon className="h-3/5 w-3/5" />
-      </span>
-      <span className="font-display leading-none" style={{ fontSize: size }}>
-        {BUSINESS.phoneDisplay.replace("+91 ", "")}
-      </span>
-    </div>
-  );
-}
-
 function Tagline({ size }: { size: number }) {
   return (
     <div className="font-display leading-none" style={{ fontSize: size }}>
@@ -855,22 +827,6 @@ function Tagline({ size }: { size: number }) {
       <span className="text-cherry">Shop</span>
       <span className="text-ink/40"> · </span>
       <span className="text-sun-dark">Celebrate</span>
-    </div>
-  );
-}
-
-// Round teal logo: the kids sitting on top of a circle with the white JiSi wordmark.
-function RoundLogo({ d }: { d: number }) {
-  return (
-    <div className="relative" style={{ width: d, height: d * 1.18 }}>
-      <div className="absolute inset-x-0 bottom-0 grid place-items-center rounded-full bg-grape shadow-xl" style={{ height: d, border: `${d * 0.04}px solid #fff` }}>
-        <div className="font-display text-white" style={{ fontSize: d * 0.42, lineHeight: 0.8, paddingTop: d * 0.12 }}>
-          <JiSiWordmark />
-        </div>
-      </div>
-      <div className="absolute left-1/2 top-0 -translate-x-1/2">
-        <JiSiKids hd height={Math.round(d * 0.53)} />
-      </div>
     </div>
   );
 }
@@ -901,17 +857,6 @@ function LogoStars({ color }: { color: string }) {
         </span>
       ))}
     </>
-  );
-}
-
-function IconTile({ bg, art, label, width = 150 }: { bg: string; art: ReactNode; label: ReactNode; width?: number }) {
-  return (
-    <div className="flex flex-col items-center" style={{ width }}>
-      <div className={`grid place-items-center overflow-hidden rounded-full ${bg} shadow-lg`} style={{ width: 112, height: 112, border: "6px solid #fff" }}>
-        {art}
-      </div>
-      <div className="mt-2 text-center font-display text-[27px] leading-[1.02] text-ink">{label}</div>
-    </div>
   );
 }
 
@@ -1100,39 +1045,7 @@ const WALL_BOARD: BannerDef[] = [
   },
 ];
 
-// 3 × 4 ft standing LED box sign: white face with the logo, teal strip with First Floor and the phone number.
 const LED_BOARD: BannerDef[] = [
-  {
-    id: "led-board",
-    title: "Standing LED board · 3 × 4 ft",
-    size: "ledBox",
-    render: () => (
-      <Frame size="ledBox" still className="bg-white">
-        <div className="absolute inset-0 flex flex-col">
-          {/* white face: kids, name, tagline */}
-          <div className="flex flex-1 flex-col items-center justify-center pt-2">
-            {/* same layout as the website logo */}
-            <NameLogo jisi={250} top={70} name="text-grape" zone="text-cherry" />
-            <div className="mt-6">
-              <Tagline size={50} />
-            </div>
-            <div className="mt-7 rounded-full bg-cherry px-9 py-3 font-display text-[46px] leading-none text-white">Open 10 AM – 8 PM</div>
-          </div>
-          {/* coral line + teal strip: where to go and who to call */}
-          <div className="h-[14px] bg-cherry" />
-          <div className="flex h-[290px] flex-col items-center justify-center bg-grape text-white">
-            <div className="font-display text-[88px] leading-none text-sun">First Floor ↑</div>
-            <div className="mt-7 flex items-center gap-5">
-              <span className="grid h-[84px] w-[84px] place-items-center rounded-full bg-white text-grape">
-                <PhoneIcon className="h-[58%] w-[58%]" />
-              </span>
-              <span className="font-display text-[76px] leading-none">{BUSINESS.phoneDisplay.replace("+91 ", "")}</span>
-            </div>
-          </div>
-        </div>
-      </Frame>
-    ),
-  },
   {
     // square version of the standing board: same content, no empty space
     id: "led-board-3x3",
@@ -1456,23 +1369,6 @@ const BOARD_STRIP: BannerDef[] = [
       </Frame>
     ),
   },
-  {
-    // B: wavy top edge that follows the board's wave, flat bottom (one piece)
-    id: "board-strip-wave",
-    title: "Name board · bottom strip · wave top (one frame)",
-    size: "strip",
-    render: () => (
-      <Frame size="strip" still className="bg-transparent">
-        <style>{STRIP_PAGE}</style>
-        <svg viewBox={`0 0 ${SIZES.strip.w} ${SIZES.strip.h}`} className="absolute inset-0 h-full w-full" aria-hidden>
-          <path d="M0 40 C 280 8, 560 58, 840 30 S 1400 4, 1680 30 S 2240 58, 2520 26 V150 Q2520 180 2490 180 H30 Q0 180 0 150 Z" fill={STRIP.teal} />
-        </svg>
-        <div className="absolute inset-x-0 bottom-0 top-[26px] flex items-center justify-center">
-          <StripContent />
-        </div>
-      </Frame>
-    ),
-  },
 ];
 
 // Counter card (A5): "Scan & rate us on Google" with the review QR (/public/qr-review.svg).
@@ -1528,82 +1424,6 @@ const REVIEW_CARD: BannerDef[] = [
   },
 ];
 
-const SIGN_V2: BannerDef[] = [
-  {
-    id: "sign-wide",
-    title: "Shop sign · white icon board (front parapet)",
-    size: "signFront",
-    render: () => (
-      <Frame size="signFront" still className="bg-white">
-        <Bunting top={0} count={44} />
-        <svg viewBox="0 0 2520 120" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[92px] w-full" aria-hidden>
-          <path d="M0 50 C 300 0, 600 100, 900 50 S 1500 0, 1800 50 S 2300 100, 2520 40 V120 H0 Z" fill="#14b8a6" />
-          <path d="M0 80 C 350 40, 650 120, 1000 80 S 1650 40, 2000 80 S 2350 110, 2520 70 V120 H0 Z" fill="#0f766e" />
-        </svg>
-        {/* the two kids stand beside the name, below the flags (not on top of a round logo) */}
-        <div className="absolute left-[92px] top-[58px]">
-          <JiSiKids hd height={256} />
-        </div>
-        <div className="absolute left-[390px] top-[96px]">
-          <div className="whitespace-nowrap font-display leading-none" style={{ fontSize: 138 }}>
-            <span className="text-grape">
-              <JiSiWordmark />
-            </span>
-            <span className="text-cherry"> PLAY</span>
-            <span className="text-grape"> ZONE</span>
-          </div>
-          <div className="mt-4">
-            <Tagline size={70} />
-          </div>
-        </div>
-        <div className="absolute left-[1318px] top-[92px] flex gap-1.5">
-          <IconTile width={128} bg="bg-grape" art={<SlideScene className="w-[150%] max-w-none" />} label={<>Soft<br />Play</>} />
-          <IconTile width={128} bg="bg-cherry" art={<Car className="w-[78%]" color="#ffffff" />} label={<>Ride-on<br />Cars</>} />
-          <IconTile width={128} bg="bg-[#fff1ec]" art={<RolePlayScene className="w-[150%] max-w-none" />} label={<>Role<br />Play</>} />
-          <IconTile width={128} bg="bg-sun" art={<span className="text-[60px] leading-none">🧸</span>} label={<>Toys &amp;<br />Gifts</>} />
-          <IconTile width={128} bg="bg-sky" art={<PartyCake className="w-[70%]" />} label={<>Parties &amp;<br />Events</>} />
-        </div>
-        {/* this board is fixed on the first floor itself, so no "First Floor ↑" here (the ground-floor LED board shows it) */}
-        <div className="absolute right-12 top-[132px]">
-          <SignPhone size={56} />
-        </div>
-      </Frame>
-    ),
-  },
-  {
-    id: "sign-blade-round",
-    title: "Shop sign · blade with round logo",
-    size: "signBlade",
-    render: () => (
-      <Frame size="signBlade" still className="bg-grape">
-        <div className="absolute inset-4 rounded-[36px] border-[6px] border-white/90" />
-        <div className="absolute inset-x-0 top-[70px] flex flex-col items-center text-center">
-          <RoundLogo d={420} />
-          <div className="mt-10 font-display uppercase text-white" style={{ fontSize: 120, lineHeight: 0.92 }}>
-            Play
-            <br />
-            Zone
-          </div>
-          <div className="mt-10 h-1.5 w-[440px] rounded-full bg-white/80" />
-          <div className="mt-8 font-display leading-[1.05]" style={{ fontSize: 76 }}>
-            <div className="text-white">Play</div>
-            <div className="text-cherry">Shop</div>
-            <div className="text-sun">Celebrate</div>
-          </div>
-          <div className="mt-10">
-            <FirstFloor size={50} />
-          </div>
-          <div className="mt-6">
-            <SignPhone size={42} />
-          </div>
-        </div>
-        <svg viewBox="0 0 600 60" className="absolute inset-x-0 bottom-[60px] w-full" aria-hidden>
-          <path d="M60 30 q 40 -30 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0" fill="none" stroke="#fff" strokeWidth="10" strokeLinecap="round" />
-        </svg>
-      </Frame>
-    ),
-  },
-];
 
 /* ---------- opening announcement pieces ---------- */
 
@@ -2138,7 +1958,6 @@ export const BANNERS: BannerDef[] = [
   ...LED_BOARD,
   ...WALL_BOARD,
   ...NAME_BOARD,
-  ...SIGN_V2,
   ...SHOP_LABELS,
   {
     id: "opening-flex",
