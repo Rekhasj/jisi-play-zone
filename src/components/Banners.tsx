@@ -1180,7 +1180,7 @@ const SIGN_V2: BannerDef[] = [
           <IconTile width={128} bg="bg-cherry" art={<Car className="w-[78%]" color="#ffffff" />} label={<>Ride-on<br />Cars</>} />
           <IconTile width={128} bg="bg-[#fff1ec]" art={<RolePlayScene className="w-[150%] max-w-none" />} label={<>Role<br />Play</>} />
           <IconTile width={128} bg="bg-sun" art={<span className="text-[60px] leading-none">🧸</span>} label={<>Toys &amp;<br />Gifts</>} />
-          <IconTile width={128} bg="bg-sky" art={<PartyCake className="w-[70%]" />} label={<>Birthday<br />Parties</>} />
+          <IconTile width={128} bg="bg-sky" art={<PartyCake className="w-[70%]" />} label={<>Parties &amp;<br />Events</>} />
         </div>
         {/* this board is fixed on the first floor itself, so no "First Floor ↑" here (the ground-floor LED board shows it) */}
         <div className="absolute right-12 top-[132px]">
@@ -1246,7 +1246,7 @@ function OfferIcons({ tile, label }: { tile: number; label: number }) {
     ["bg-white", <SlideScene key="s" className="w-[150%] max-w-none" />, <>Soft<br />Play</>],
     ["bg-cherry", <Car key="c" className="w-[78%]" color="#ffffff" />, <>Ride-on<br />Cars</>],
     ["bg-sun", <span key="t" style={{ fontSize: tile * 0.5, lineHeight: 1 }}>🧸</span>, <>Toys, Stationery<br />&amp; Gifts</>],
-    ["bg-white", <PartyCake key="p" className="w-[70%]" />, <>Birthday<br />Parties</>],
+    ["bg-white", <PartyCake key="p" className="w-[70%]" />, <>Parties &amp;<br />Events</>],
   ];
   return (
     <div className="flex justify-center" style={{ gap: tile * 0.35 }}>
@@ -1460,7 +1460,7 @@ const PAMPHLETS: BannerDef[] = [
                 Party hall + decoration <span className="text-sun">{inr(BASIC.price)}*</span>
               </span>
               <span className="mt-1 block text-[21px] font-bold leading-tight text-white/90">
-                Birthdays · Baby showers · Naming ceremonies · Family get-togethers. Kids play while you celebrate!
+                Birthdays · Baby showers · Naming ceremonies · Family get-togethers &amp; more
               </span>
             </span>
           </div>
@@ -1978,7 +1978,7 @@ export const BANNERS: BannerDef[] = [
   },
   {
     id: "birthday-post",
-    title: `Birthday at ${inr(BASIC.price)} · Instagram post`,
+    title: `Party at ${inr(BASIC.price)} · Instagram post`,
     size: "post",
     render: () => (
       <Frame size="post" className="bg-pink-soft">
@@ -1988,9 +1988,9 @@ export const BANNERS: BannerDef[] = [
           <div className="w-[560px]">
             <Brand scale={0.85} />
             <div className="mt-6 inline-block rotate-[-3deg] rounded-full bg-grape px-6 py-2 font-display text-[34px] text-white">
-              🎉 Birthday parties
+              🎉 Parties &amp; celebrations
             </div>
-            <h1 className="mt-4 font-display text-[78px] leading-[0.95] text-ink">Celebrate your birthday at just</h1>
+            <h1 className="mt-4 font-display text-[78px] leading-[0.95] text-ink">Celebrate any occasion at just</h1>
             <div className="font-display text-[176px] leading-[0.85] text-cherry-dark">
               {inr(BASIC.price)}
               <sup className="text-[74px]">*</sup>
@@ -2011,7 +2011,7 @@ export const BANNERS: BannerDef[] = [
   },
   {
     id: "birthday-story",
-    title: `Birthday at ${inr(BASIC.price)} · WhatsApp status / Instagram story`,
+    title: `Party at ${inr(BASIC.price)} · WhatsApp status / Instagram story`,
     size: "story",
     render: () => (
       <Frame size="story" className="bg-pink-soft">
@@ -2021,11 +2021,11 @@ export const BANNERS: BannerDef[] = [
         <Mascot className="absolute right-10 top-[640px] w-20" color="var(--color-grape)" />
         <div className="relative flex flex-col items-center pt-32 text-center">
           <Brand scale={1.2} />
-          <div className="mt-10 rotate-[-3deg] rounded-full bg-grape px-10 py-3 font-display text-[48px] text-white">🎉 Birthday parties</div>
+          <div className="mt-10 rotate-[-3deg] rounded-full bg-grape px-10 py-3 font-display text-[48px] text-white">🎉 Parties &amp; celebrations</div>
           <h1 className="mt-6 font-display text-[100px] leading-[0.95] text-ink">
-            Celebrate your
+            Celebrate any
             <br />
-            birthday at just
+            occasion at just
           </h1>
           <div className="font-display text-[260px] leading-[0.85] text-cherry-dark">
             {inr(BASIC.price)}
