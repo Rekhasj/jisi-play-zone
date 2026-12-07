@@ -1380,11 +1380,17 @@ const STORY_SPECKS: Speck[] = [
 // insta: placeholder handle — change here when the real Instagram account is ready (pamphlets + visiting card use it).
 const PRINT_LINKS = { web: "www.jisiplayzone.com", insta: "@jisiplayzone" };
 
+// Full address for the print footers (Telugu side of the pamphlet in Telugu).
+const PRINT_ADDRESS = {
+  en: ["First Floor, Sri Krishna Traders Building, Nethaji Rd,", "beside Bheema Restaurant, Kuppam, Andhra Pradesh 517425"],
+  te: ["మొదటి అంతస్తు, శ్రీ కృష్ణ ట్రేడర్స్ బిల్డింగ్, నేతాజీ రోడ్,", "భీమా రెస్టారెంట్ పక్కన, కుప్పం, ఆంధ్రప్రదేశ్ 517425"],
+};
+
 // QR opens our Google Maps location (the phone + WhatsApp icon is already on the left).
 // te: Telugu text for the Telugu side of the pamphlet.
-function PamphletFooter({ h = 196, te = false }: { h?: number; te?: boolean }) {
+function PamphletFooter({ h = 236, te = false }: { h?: number; te?: boolean }) {
   return (
-    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink px-12 text-white" style={{ height: h }}>
+    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-6 bg-ink px-12 text-white" style={{ height: h }}>
       <div className="min-w-0">
         <div className="flex items-center gap-3">
           <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-[#25d366]">
@@ -1392,10 +1398,17 @@ function PamphletFooter({ h = 196, te = false }: { h?: number; te?: boolean }) {
           </span>
           <span className="font-display text-[50px] leading-none">{BUSINESS.phoneDisplay}</span>
         </div>
-        <div className="mt-2 text-[24px] font-semibold text-white/80">
-          📍 {te ? "మొదటి అంతస్తు, కుప్పం · ప్రతిరోజూ ఉ. 10 – రా. 8" : `First Floor, ${BUSINESS.city} · Open daily 10 AM – 8 PM`}
+        <div className="mt-2 flex gap-2 font-semibold text-white/85" style={{ fontSize: te ? 21 : 22, lineHeight: te ? 1.45 : 1.3 }}>
+          <span>📍</span>
+          <span>
+            {PRINT_ADDRESS[te ? "te" : "en"].map((l) => (
+              <span key={l} className="block whitespace-nowrap">
+                {l}
+              </span>
+            ))}
+          </span>
         </div>
-        <div className="mt-1 flex gap-6 text-[24px] font-bold text-sun">
+        <div className="mt-1.5 flex gap-6 text-[24px] font-bold text-sun">
           <span>🌐 {PRINT_LINKS.web}</span>
           <span className="flex items-center gap-2">
             <InstagramIcon size={26} />
@@ -1429,21 +1442,21 @@ const PAMPHLET_TEXT = {
     rides: `Rides · ${RIDES.rounds} rounds`,
     ridesSub: "Car, bike or scooty",
     pills: ["🧸 Toys, stationery & gifts shop", "🍿 Snack corner"],
-    open: "Open all 7 days · 🧦 Socks compulsory",
+    open: ["Open all 7 days · 10 AM – 8 PM · 🧦 Socks compulsory"],
     party: "Party hall + decoration",
     partySub: "Birthdays · Baby showers · Naming ceremonies · Family get-togethers & more",
     tc: TC,
   },
   te: {
-    tagline: ["ఆడుకోండి", "కొనుక్కోండి", "సంబరాలు చేసుకోండి"],
-    icons: ["బంతుల కొలను", "జారుడు బల్లలు", "గెంతుల ఆట", "ఇసుక ఆట", "ఎక్కే ఆట", "బొమ్మరిల్లు"],
-    offer: "🎉 ప్రారంభోత్సవ ప్రత్యేక ధరలు",
+    tagline: ["ఆటలు", "షాపింగ్", "సంబరాలు"],
+    icons: ["బంతుల కొలను", "జారుడు బల్లలు", "గెంతుల ఆట", "ఇసుక ఆట", "ఎక్కే ఆట", "రోల్ ప్లే"],
+    offer: "🎉 ప్రారంభోత్సవ ప్రత్యేక ఆఫర్లు",
     days: ["సోమ – శుక్ర", "శని, ఆదివారాలు"],
-    perHour: "ఒక్కో బిడ్డకు / గంటకు",
-    rides: `సవారీలు · ${RIDES.rounds} రౌండ్లు`,
+    perHour: "ఒక్కో పిల్లవాడికి / గంటకు",
+    rides: `రైడ్స్ – ${RIDES.rounds} రౌండ్లు`,
     ridesSub: "కారు, బైక్ లేదా స్కూటీ",
     pills: ["🧸 బొమ్మలు, స్టేషనరీ & బహుమతుల దుకాణం", "🍿 చిరుతిండ్లు అందుబాటులో"],
-    open: "ప్రతిరోజూ తెరిచి ఉంటుంది · 🧦 సాక్సులు తప్పనిసరి",
+    open: ["వారంలో 7 రోజులూ తెరిచి ఉంటాము · ఉ. 10 – రా. 8", "🧦 ఆట స్థలంలోకి ప్రవేశించడానికి సాక్స్ తప్పనిసరి"],
     party: "పార్టీ హాల్ + అలంకరణ",
     partySub: "పుట్టినరోజులు · సీమంతాలు · నామకరణాలు · కుటుంబ వేడుకలు ఇంకా ఎన్నో",
     tc: "*షరతులు వర్తిస్తాయి",
@@ -1473,16 +1486,16 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
       <Bunting top={0} count={20} />
       <Cloud className="absolute left-4 top-[250px] w-32 opacity-80" color="#ffffff" />
       <Star className="absolute right-16 top-[150px] w-12" />
-      <div className="absolute inset-x-0 top-[120px] flex flex-col items-center text-center text-white">
+      <div className="absolute inset-x-0 top-[105px] flex flex-col items-center text-center text-white">
         <KidsLogo jisi={190} />
-        <div className="mt-5 font-display leading-none [text-shadow:0_3px_0_rgb(18_53_91/0.25)]" style={{ fontSize: te ? 40 : 54 }}>
+        <div className="mt-5 font-display leading-none [text-shadow:0_3px_0_rgb(18_53_91/0.25)]" style={{ fontSize: te ? 50 : 54 }}>
           <span className="text-white">{t.tagline[0]}</span>
           <span className="text-white/60"> · </span>
           <span className="text-cherry">{t.tagline[1]}</span>
           <span className="text-white/60"> · </span>
           <span className="text-sun">{t.tagline[2]}</span>
         </div>
-        <div className="mt-14 flex" style={{ gap: 18 }}>
+        <div className={`${te ? "mt-10" : "mt-14"} flex`} style={{ gap: 18 }}>
           {ICONS.map(({ label, Art }, i) => (
             <div key={label} className="flex w-[128px] flex-col items-center">
               <div className="grid h-[128px] w-[128px] place-items-center overflow-hidden rounded-full border-[6px] border-white bg-white shadow-xl">
@@ -1494,7 +1507,7 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
             </div>
           ))}
         </div>
-        <div className="mt-14 rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl">
+        <div className={`${te ? "mt-9" : "mt-14"} rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl`}>
           {t.offer}
         </div>
         <div className="mt-8 flex items-center gap-5">
@@ -1518,8 +1531,12 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
             ))}
           </div>
         </div>
-        <div className="mt-10 text-[26px] font-bold">{t.open}</div>
-        <div className="mt-10 flex rotate-[-2deg] items-center gap-4 rounded-[40px] bg-cherry px-9 py-3 shadow-xl">
+        <div className={`${te ? "mt-7" : "mt-10"} text-[26px] font-bold leading-snug`}>
+          {t.open.map((l) => (
+            <div key={l}>{l}</div>
+          ))}
+        </div>
+        <div className={`${te ? "mt-7" : "mt-10"} flex rotate-[-2deg] items-center gap-4 rounded-[40px] bg-cherry px-9 py-3 shadow-xl`}>
           <span className="text-[50px] leading-none">🎉</span>
           <span className="text-left">
             <span className="block font-display text-[42px] text-white" style={{ lineHeight: te ? 1.3 : 1 }}>
@@ -1626,7 +1643,7 @@ const PAMPHLETS: BannerDef[] = [
             <span className="text-[90px] leading-none">🎒</span>
           </div>
         </div>
-        <PamphletFooter />
+        <PamphletFooter h={206} />
       </Frame>
     ),
   },

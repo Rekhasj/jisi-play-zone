@@ -7,7 +7,7 @@ import type { ShopArtKey } from "@/components/ShopArt";
 export const BUSINESS = {
   name: "JiSi Play Zone",
   city: "Kuppam",
-  address: "Kuppam, Chittoor District, Andhra Pradesh 517425",
+  address: "First Floor, Sri Krishna Traders Building, Nethaji Rd, beside Bheema Restaurant, Kuppam, Andhra Pradesh 517425",
   phone: "917075662830", // calls and WhatsApp: country code + number, digits only
   phoneDisplay: "+91 70756 62830",
   email: "jisiplayzone@gmail.com",
