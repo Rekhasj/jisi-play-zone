@@ -205,16 +205,16 @@ function ShelfLabel({ kind }: { kind: (typeof SHELF)[number] }) {
   );
 }
 
-/* ---------- common "JiSi Shop" labels: for any item, toys, stationery or gifts ---------- */
+/* ---------- common "JiSi Store" labels: for any item, toys, stationery or gifts ---------- */
 
-// "JiSi Shop" name: the JiSi wordmark in teal with "Shop" in coral.
+// "JiSi Store" name: the JiSi wordmark in teal with "Store" in coral.
 function ShopName({ size, shop = "var(--color-cherry)", jisi = "var(--color-grape)" }: { size: number; shop?: string; jisi?: string }) {
   return (
     <div className="flex items-baseline font-display leading-none" style={{ fontSize: size, gap: size * 0.18 }}>
       <span style={{ color: jisi }}>
         <JiSiWordmark />
       </span>
-      <span style={{ color: shop }}>Shop</span>
+      <span style={{ color: shop }}>Store</span>
     </div>
   );
 }
@@ -366,7 +366,7 @@ export const SHOP_LABELS: BannerDef[] = [
   },
   {
     id: "shop-price-medium",
-    title: "JiSi Shop · common price stickers · 60 × 35 mm (21 on A4)",
+    title: "JiSi Store · common price stickers · 60 × 35 mm (21 on A4)",
     size: "a4",
     render: () => (
       <Sheet>
@@ -378,7 +378,7 @@ export const SHOP_LABELS: BannerDef[] = [
   },
   {
     id: "shop-price-mini",
-    title: "JiSi Shop · mini price stickers · 38 × 21 mm (65 on A4)",
+    title: "JiSi Store · mini price stickers · 38 × 21 mm (65 on A4)",
     size: "a4",
     render: () => (
       <Sheet>
@@ -390,7 +390,7 @@ export const SHOP_LABELS: BannerDef[] = [
   },
   {
     id: "shop-tag-big",
-    title: "JiSi Shop · common hang tags · 60 × 125 mm (6 on A4)",
+    title: "JiSi Store · common hang tags · 60 × 125 mm (6 on A4)",
     size: "a4",
     render: () => (
       <Sheet>
@@ -402,7 +402,7 @@ export const SHOP_LABELS: BannerDef[] = [
   },
   {
     id: "shop-board",
-    title: "JiSi Shop · counter board · 190 × 130 mm (2 on A4)",
+    title: "JiSi Store · counter board · 190 × 130 mm (2 on A4)",
     size: "a4",
     render: () => (
       <Sheet>
