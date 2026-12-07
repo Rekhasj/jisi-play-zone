@@ -1439,6 +1439,9 @@ const PAMPHLETS: BannerDef[] = [
               <div className="rounded-full bg-white px-6 py-3 font-display text-[26px] leading-tight text-ink shadow-xl">
                 👶 Under 3 yrs: 20% off weekdays
               </div>
+              <div className="rounded-full bg-white px-6 py-3 font-display text-[26px] leading-tight text-ink shadow-xl">
+                🧸 Toys, stationery &amp; gifts shop
+              </div>
             </div>
           </div>
           <div className="mt-4 text-[26px] font-bold">Open all 7 days · 🧦 Socks compulsory</div>
