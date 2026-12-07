@@ -1378,7 +1378,7 @@ const STORY_SPECKS: Speck[] = [
 
 // Printed links. Placeholders for now: change here when the domain and Instagram handle are final.
 // insta: placeholder handle — change here when the real Instagram account is ready (pamphlets + visiting card use it).
-const PRINT_LINKS = { web: "jisiplayzone.com", insta: "@jisiplayzone" };
+const PRINT_LINKS = { web: "www.jisiplayzone.com", insta: "@jisiplayzone" };
 
 // QR opens our Google Maps location (the phone + WhatsApp icon is already on the left).
 function PamphletFooter({ h = 196 }: { h?: number }) {
