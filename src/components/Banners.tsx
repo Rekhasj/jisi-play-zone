@@ -5,6 +5,7 @@ import { BIRTHDAY_ADDONS, BIRTHDAY_OPTIONS, BUSINESS, MEMBERSHIPS, PRICING } fro
 import { PartyCake, Rocket, SlideScene, SunFace, TrampolineScene, Trophy } from "./Illustrations";
 import { BallPitScene, ClimbScene, HeroScene, PartyScene, RolePlayScene, SandpitScene } from "./Scenes";
 import { JiSiKids } from "./Kids";
+import { SHOP_LABELS } from "./ShopLabels";
 import { FloorSticker, HeightChartSticker, PhotoFrameSticker, WingsSticker } from "./WallStickers";
 import { JiSiWordmark, KidsWordmark, PlayShopCelebrate } from "./Wordmark";
 import { Bike, Car, Cloud, Mascot, Star, WhatsAppIcon } from "./ui";
@@ -1709,6 +1710,7 @@ export const BANNERS: BannerDef[] = [
   ...WALL_BOARD,
   ...NAME_BOARD,
   ...SIGN_V2,
+  ...SHOP_LABELS,
   {
     id: "opening-flex",
     title: "Opening Soon · print flex banner",
