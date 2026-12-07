@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { BIRTHDAY_ADDONS, BIRTHDAY_OPTIONS, BUSINESS, MEMBERSHIPS, PRICING } from "@/data/site";
 import { PartyCake, Rocket, SlideScene, SunFace, TrampolineScene, Trophy } from "./Illustrations";
-import { BallPitScene, ClimbScene, HeroScene, PartyScene, RolePlayScene, SandpitScene } from "./Scenes";
+import { BallPitScene, BridgeScene, ClimbScene, HeroScene, PartyScene, RolePlayScene, SandpitScene, SwingScene } from "./Scenes";
 import { JiSiKids } from "./Kids";
 import { SHOP_LABELS } from "./ShopLabels";
 import { FloorSticker, HeightChartSticker, PhotoFrameSticker, WingsSticker } from "./WallStickers";
@@ -524,18 +524,31 @@ function GrandOpeningRibbon({ size }: { size: number }) {
   );
 }
 
-// The six attraction icons as a 3 x 2 grid.
-function AttractionGrid({ size, gapX, gapY, labelSize }: { size: number; gapX: number; gapY: number; labelSize: number }) {
+// All eight attractions for the wall posters ("\n" = label line break).
+const WALL_ICONS = [
+  ...ICONS,
+  { label: "Bridges &\ntunnel", Art: BridgeScene },
+  { label: "Swings &\npunching bags", Art: SwingScene },
+];
+
+// The attraction icons in rows of `cols`; a short last row is centred.
+function AttractionGrid({ size, gapX, gapY, labelSize, cols, cell }: { size: number; gapX: number; gapY: number; labelSize: number; cols: number; cell: number }) {
+  const rows: (typeof WALL_ICONS)[] = [];
+  for (let i = 0; i < WALL_ICONS.length; i += cols) rows.push(WALL_ICONS.slice(i, i + cols));
   return (
-    <div className="grid grid-cols-3" style={{ columnGap: gapX, rowGap: gapY }}>
-      {ICONS.map(({ label, Art }) => (
-        <div key={label} className="flex flex-col items-center">
-          <div className="grid place-items-center overflow-hidden rounded-full border-[6px] border-white bg-white shadow-xl" style={{ width: size, height: size }}>
-            <Art className="w-[125%] max-w-none" />
-          </div>
-          <div className="mt-1.5 whitespace-nowrap font-display leading-none text-white" style={{ fontSize: labelSize }}>
-            {label}
-          </div>
+    <div className="flex flex-col items-center" style={{ rowGap: gapY }}>
+      {rows.map((row, r) => (
+        <div key={r} className="flex items-start justify-center" style={{ columnGap: gapX }}>
+          {row.map(({ label, Art }) => (
+            <div key={label} className="flex flex-col items-center" style={{ width: cell }}>
+              <div className="grid place-items-center overflow-hidden rounded-full border-[6px] border-white bg-white shadow-xl" style={{ width: size, height: size }}>
+                <Art className="w-[125%] max-w-none" />
+              </div>
+              <div className="mt-1.5 whitespace-pre-line text-center font-display leading-[1.05] text-white" style={{ fontSize: labelSize }}>
+                {label}
+              </div>
+            </div>
+          ))}
         </div>
       ))}
     </div>
@@ -608,7 +621,7 @@ const PRINT_BANNERS: BannerDef[] = [
                 <LightTagline size={42} />
               </div>
             </div>
-            <AttractionGrid size={106} gapX={44} gapY={10} labelSize={23} />
+            <AttractionGrid size={104} gapX={6} gapY={12} labelSize={20} cols={4} cell={132} />
             <GrandOpeningRibbon size={27} />
           </div>
 
@@ -733,7 +746,7 @@ const PRINT_BANNERS: BannerDef[] = [
                 <LightTagline size={44} />
               </div>
             </div>
-            <AttractionGrid size={116} gapX={34} gapY={12} labelSize={23} />
+            <AttractionGrid size={108} gapX={8} gapY={10} labelSize={21} cols={3} cell={148} />
             <GrandOpeningRibbon size={25} />
           </div>
 

@@ -80,8 +80,10 @@ export function PartyScene({
       {!transparent && <rect width="220" height="160" fill="var(--color-pink-soft)" />}
       <path d="M0 18 Q110 44 220 18" stroke="var(--color-sky-soft)" strokeWidth="2" fill="none" />
       {[14, 38, 62, 86, 110, 134, 158, 182, 206].map((x, i) => {
-        const dy = Math.round(Math.sin(i / 1.4) * 5);
-        return <path key={x} d={`M${x - 9} ${20 + dy} L${x + 9} ${22 + dy} L${x} ${36 + dy} Z`} fill={COLORS[i % COLORS.length]} />;
+        // the string: from (0,18) to (220,18), sagging to 31 in the middle
+        const sag = (px: number) => 18 + 52 * (px / 220) * (1 - px / 220);
+        const yl = sag(x - 9), yr = sag(x + 9), yt = (yl + yr) / 2 + 14;
+        return <path key={x} d={`M${x - 9} ${yl} L${x + 9} ${yr} L${x} ${yt} Z`} fill={COLORS[i % COLORS.length]} />;
       })}
       <rect x="54" y="44" width="112" height="20" rx="10" fill={accent} />
       <text x="110" y="57.8" textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff" fontFamily="system-ui" letterSpacing="0.5">
