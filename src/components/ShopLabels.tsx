@@ -59,11 +59,12 @@ function Sheet({ children }: { children: ReactNode }) {
 }
 
 // Grid of equal labels, centred on the page, with dashed cut lines around each one.
-function Grid({ cols, rows, w, h, gap, children }: { cols: number; rows: number; w: number; h: number; gap: number; children: (i: number) => ReactNode }) {
+// rowGap: set it when rows touch with no gap (ready-cut label sheets).
+function Grid({ cols, rows, w, h, gap, rowGap = gap, children }: { cols: number; rows: number; w: number; h: number; gap: number; rowGap?: number; children: (i: number) => ReactNode }) {
   return (
     <div
       className="absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2"
-      style={{ gridTemplateColumns: `repeat(${cols}, ${mm(w)}px)`, gridAutoRows: `${mm(h)}px`, gap: mm(gap) }}
+      style={{ gridTemplateColumns: `repeat(${cols}, ${mm(w)}px)`, gridAutoRows: `${mm(h)}px`, columnGap: mm(gap), rowGap: mm(rowGap) }}
     >
       {Array.from({ length: cols * rows }).map((_, i) => (
         <div key={i} className="relative">
@@ -253,6 +254,22 @@ function ShopSticker() {
   );
 }
 
+// Mini sticker for small toys and stationery: 38.1 × 21.2 mm, laid out like the common
+// ready-cut "65 labels per A4" sticker sheets (5 across, 13 down), so it can also be printed on those.
+function ShopMini() {
+  return (
+    <div className="absolute inset-[3px] flex overflow-hidden rounded-[12px] bg-white" style={{ border: "3px solid var(--color-grape)", outline: CUT, outlineOffset: 1 }}>
+      <div className="grid shrink-0 place-items-center bg-sun-soft" style={{ width: mm(11) }}>
+        <TeddyBear className="w-[88%]" />
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col justify-between px-2 pb-1.5 pt-2">
+        <ShopName size={22} />
+        <Rupee size={34} line={70} />
+      </div>
+    </div>
+  );
+}
+
 function ShopTag() {
   const w = mm(60);
   const notch = 44;
@@ -370,6 +387,18 @@ export const SHOP_LABELS: BannerDef[] = [
       <Sheet>
         <Grid cols={3} rows={7} w={60} h={35} gap={4}>
           {() => <ShopSticker />}
+        </Grid>
+      </Sheet>
+    ),
+  },
+  {
+    id: "shop-price-mini",
+    title: "JiSi Shop · mini price stickers · 38 × 21 mm (65 on A4)",
+    size: "a4",
+    render: () => (
+      <Sheet>
+        <Grid cols={5} rows={13} w={38.1} h={21.2} gap={2.5} rowGap={0}>
+          {() => <ShopMini />}
         </Grid>
       </Sheet>
     ),
