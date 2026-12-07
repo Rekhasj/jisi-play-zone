@@ -203,6 +203,116 @@ function ShelfLabel({ kind }: { kind: (typeof SHELF)[number] }) {
   );
 }
 
+/* ---------- common "JiSi Shop" labels: for any item, toys, stationery or gifts ---------- */
+
+// Teddy, pencils and gift together, for labels that cover the whole shop.
+function ShopTrio({ size }: { size: number }) {
+  return (
+    <div className="relative" style={{ width: size, height: size * 0.72 }}>
+      <div className="absolute left-0 top-[18%]" style={{ width: size * 0.42 }}>
+        <Pencils className="w-full" />
+      </div>
+      <div className="absolute right-0 top-[18%]" style={{ width: size * 0.42 }}>
+        <GiftBox className="w-full" />
+      </div>
+      <div className="absolute left-1/2 top-0 -translate-x-1/2" style={{ width: size * 0.5 }}>
+        <TeddyBear className="w-full" />
+      </div>
+    </div>
+  );
+}
+
+// "JiSi Shop" name: the JiSi wordmark in teal with "Shop" in coral.
+function ShopName({ size, shop = "var(--color-cherry)", jisi = "var(--color-grape)" }: { size: number; shop?: string; jisi?: string }) {
+  return (
+    <div className="flex items-baseline font-display leading-none" style={{ fontSize: size, gap: size * 0.18 }}>
+      <span style={{ color: jisi }}>
+        <JiSiWordmark />
+      </span>
+      <span style={{ color: shop }}>Shop</span>
+    </div>
+  );
+}
+
+const SHOP_LINE = "Toys · Stationery · Gifts";
+
+function ShopSticker() {
+  return (
+    <div className="flex h-full overflow-hidden rounded-[18px] bg-white" style={{ border: "5px solid var(--color-grape)", outline: CUT, outlineOffset: 4 }}>
+      <div className="grid shrink-0 place-items-center bg-sun-soft" style={{ width: mm(22) }}>
+        <ShopTrio size={mm(20)} />
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col justify-between px-4 pb-3 pt-4">
+        <div>
+          <ShopName size={34} />
+          <div className="mt-1 text-[14px] font-bold text-ink/60">{SHOP_LINE}</div>
+        </div>
+        <Rupee size={60} line={110} />
+      </div>
+    </div>
+  );
+}
+
+function ShopTag() {
+  const w = mm(60);
+  const notch = 44;
+  return (
+    <div className="relative h-full">
+      <svg className="absolute -inset-[6px]" width={w + 12} height={mm(125) + 12} aria-hidden>
+        <polygon
+          points={`${notch + 6},6 ${w - notch + 6},6 ${w + 6},${notch + 6} ${w + 6},${mm(125) + 6} 6,${mm(125) + 6} 6,${notch + 6}`}
+          fill="none"
+          stroke="rgb(18 53 91 / 0.35)"
+          strokeWidth="1.5"
+          strokeDasharray="6 5"
+        />
+      </svg>
+      <div
+        className="relative flex h-full flex-col items-center px-5 pb-5 text-center"
+        style={{ background: "var(--color-grape)", clipPath: `polygon(${notch}px 0, calc(100% - ${notch}px) 0, 100% ${notch}px, 100% 100%, 0 100%, 0 ${notch}px)` }}
+      >
+        <div className="mt-6 h-9 w-9 rounded-full border-[5px] border-white/70 bg-white" />
+        <div className="mt-4 flex w-full flex-1 flex-col items-center rounded-[22px] bg-white px-4 pb-4 pt-5">
+          <ShopName size={54} />
+          <div className="mt-4 grid w-full place-items-center rounded-[18px] bg-sun-soft py-3">
+            <ShopTrio size={190} />
+          </div>
+          <div className="mt-3 text-[18px] font-extrabold text-ink/70">{SHOP_LINE}</div>
+          <div className="mt-3 w-full border-t-2 border-dashed border-ink/20 pt-3">
+            <div className="text-left text-[17px] font-bold text-ink/60">Item</div>
+            <div className="mt-6 border-b-2 border-ink/30" />
+          </div>
+          <div className="mt-auto flex w-full items-end justify-center">
+            <Rupee size={72} line={150} />
+          </div>
+        </div>
+        <div className="mt-3 font-display text-[20px] leading-none text-sun">Play · Shop · Celebrate</div>
+      </div>
+    </div>
+  );
+}
+
+// Counter board: two on a sheet (one for the counter front, one for the wall behind).
+function ShopBoard() {
+  return (
+    <div className="relative flex h-full items-center gap-8 overflow-hidden rounded-[40px] bg-grape px-10" style={{ outline: CUT, outlineOffset: 6 }}>
+      <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
+      <div className="absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-white/10" />
+      <div className="relative grid h-[340px] w-[340px] shrink-0 place-items-center rounded-full bg-white shadow-xl">
+        <ShopTrio size={290} />
+      </div>
+      <div className="relative min-w-0 flex-1 text-white">
+        <ShopName size={128} jisi="var(--color-sun)" shop="#ffffff" />
+        <div className="mt-4 font-display text-[40px] leading-tight text-sun">{SHOP_LINE}</div>
+        <div className="mt-3 text-[26px] font-bold leading-snug text-white/85">Return gifts · party things · school needs</div>
+        <div className="mt-6 inline-block rounded-full bg-white px-7 py-3 font-display text-[30px] leading-none text-ink">
+          🛍️ Ask at the counter
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const SHOP_LABELS: BannerDef[] = [
   {
     id: "price-small",
@@ -248,6 +358,42 @@ export const SHOP_LABELS: BannerDef[] = [
       <Sheet>
         <Grid cols={1} rows={3} w={190} h={85} gap={6}>
           {(i) => <ShelfLabel kind={SHELF[i]} />}
+        </Grid>
+      </Sheet>
+    ),
+  },
+  {
+    id: "shop-price-medium",
+    title: "JiSi Shop · common price stickers · 60 × 35 mm (21 on A4)",
+    size: "a4",
+    render: () => (
+      <Sheet>
+        <Grid cols={3} rows={7} w={60} h={35} gap={4}>
+          {() => <ShopSticker />}
+        </Grid>
+      </Sheet>
+    ),
+  },
+  {
+    id: "shop-tag-big",
+    title: "JiSi Shop · common hang tags · 60 × 125 mm (6 on A4)",
+    size: "a4",
+    render: () => (
+      <Sheet>
+        <Grid cols={3} rows={2} w={60} h={125} gap={6}>
+          {() => <ShopTag />}
+        </Grid>
+      </Sheet>
+    ),
+  },
+  {
+    id: "shop-board",
+    title: "JiSi Shop · counter board · 190 × 130 mm (2 on A4)",
+    size: "a4",
+    render: () => (
+      <Sheet>
+        <Grid cols={1} rows={2} w={190} h={130} gap={8}>
+          {() => <ShopBoard />}
         </Grid>
       </Sheet>
     ),
