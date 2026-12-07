@@ -558,20 +558,33 @@ function AttractionGrid({ size, gapX, gapY, labelSize, cols, cell }: { size: num
 // Opening day (change here if the date moves).
 const OPENING_DATE = { day: "25th", month: "December" };
 
-function OpeningDateBadge({ size, className = "" }: { size: number; className?: string }) {
+const OPENING_DATE_TE = { day: "25", month: "డిసెంబర్" };
+
+function OpeningDateBadge({ size, className = "", te = false }: { size: number; className?: string; te?: boolean }) {
   return (
     <div
       className={`grid rotate-[8deg] place-items-center rounded-full bg-sun text-center text-ink shadow-xl ${className}`}
       style={{ width: size, height: size, border: `${size * 0.045}px dashed #ffffff`, outline: `${size * 0.035}px solid var(--color-sun)` }}
     >
-      <div className="font-display leading-[0.95]">
-        <div style={{ fontSize: size * 0.12 }}>🎉 Grand</div>
-        <div style={{ fontSize: size * 0.12 }}>Opening</div>
-        <div className="text-cherry" style={{ fontSize: size * 0.3, lineHeight: 1 }}>
-          {OPENING_DATE.day}
+      {te ? (
+        <div className="font-display" style={{ lineHeight: 1.25 }}>
+          <div style={{ fontSize: size * 0.1 }}>🎉 ఘన</div>
+          <div style={{ fontSize: size * 0.1 }}>ప్రారంభోత్సవం</div>
+          <div className="text-cherry" style={{ fontSize: size * 0.3, lineHeight: 1 }}>
+            {OPENING_DATE_TE.day}
+          </div>
+          <div style={{ fontSize: size * 0.11 }}>{OPENING_DATE_TE.month}</div>
         </div>
-        <div style={{ fontSize: size * 0.13 }}>{OPENING_DATE.month}</div>
-      </div>
+      ) : (
+        <div className="font-display leading-[0.95]">
+          <div style={{ fontSize: size * 0.12 }}>🎉 Grand</div>
+          <div style={{ fontSize: size * 0.12 }}>Opening</div>
+          <div className="text-cherry" style={{ fontSize: size * 0.3, lineHeight: 1 }}>
+            {OPENING_DATE.day}
+          </div>
+          <div style={{ fontSize: size * 0.13 }}>{OPENING_DATE.month}</div>
+        </div>
+      )}
     </div>
   );
 }
@@ -1689,7 +1702,7 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
       <SunRays />
       <Bunting top={0} count={20} />
       <Cloud className="absolute left-4 top-[250px] w-32 opacity-80" color="#ffffff" />
-      <Star className="absolute right-16 top-[150px] w-12" />
+      <OpeningDateBadge size={210} te={te} className="absolute right-7 top-[100px]" />
       <div className="absolute inset-x-0 top-[95px] flex flex-col items-center text-center text-white">
         <KidsLogo jisi={190} />
         <div className="mt-5 font-display leading-none [text-shadow:0_3px_0_rgb(18_53_91/0.25)]" style={{ fontSize: te ? 50 : 54 }}>
