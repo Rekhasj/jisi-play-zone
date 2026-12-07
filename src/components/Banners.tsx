@@ -421,78 +421,123 @@ const MemberFeature = ({ size }: { size?: number }) => (
   <Feature size={size} art={<Trophy className="w-[78%]" />} title="Membership available" sub={MEMBERSHIPS.map((m) => m.name).join(" · ")} />
 );
 
-function QrMini({ size, light = false }: { size: number; light?: boolean }) {
+// Address on three short lines, for the wall poster footers.
+const WALL_ADDRESS = ["First Floor, Sri Krishna Traders Building,", "Nethaji Rd, beside Bheema Restaurant,", "Kuppam, Andhra Pradesh 517425"];
+
+function FootLabel({ children, k }: { children: ReactNode; k: number }) {
   return (
-    <div className="flex items-center" style={{ gap: size * 0.14 }}>
-      <div className="rounded-2xl bg-white p-2">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/qr-location.svg" alt="QR code for our location" style={{ width: size, height: size }} />
-      </div>
-      {/* pin on its own line so both words line up on the left */}
-      <div className={`flex flex-col items-start font-display ${light ? "text-white" : "text-ink"}`} style={{ fontSize: size * 0.22, lineHeight: 1.05 }}>
-        <span style={{ fontSize: size * 0.3, lineHeight: 1, marginLeft: -size * 0.05 }}>📍</span>
-        <span className="mt-1">Scan for</span>
-        <span className="text-sun">location</span>
-      </div>
+    <div className="font-extrabold uppercase tracking-[0.12em] text-sun" style={{ fontSize: 15 * k, marginBottom: 6 * k }}>
+      {children}
     </div>
   );
 }
 
-function PrintLinks({ size, stacked }: { size: number; stacked: boolean }) {
-  return (
-    <div className={`flex font-bold text-sun ${stacked ? "flex-col gap-2" : "gap-6"}`} style={{ fontSize: size }}>
-      <span className="flex items-center gap-2">🌐 {PRINT_LINKS.web}</span>
-      <span className="flex items-center gap-2">
-        <InstagramIcon size={size * 1.1} />
+// Wall poster footer, divided into sections: call | visit | follow | scan.
+// tall: narrow poster, website + Instagram move to a strip along the bottom.
+function WallFooter({ h, k = 1, tall = false }: { h: number; k?: number; tall?: boolean }) {
+  const divider = "border-l-2 border-white/15";
+  const links = (
+    <>
+      <span className="flex items-center gap-2 whitespace-nowrap">🌐 {PRINT_LINKS.web}</span>
+      <span className="flex items-center gap-2 whitespace-nowrap">
+        <InstagramIcon size={22 * k} />
         {PRINT_LINKS.insta}
       </span>
+    </>
+  );
+  return (
+    <div className="absolute inset-x-0 bottom-0 flex flex-col bg-ink text-white" style={{ height: h }}>
+      <div className="flex min-h-0 flex-1 items-center justify-between" style={{ padding: `0 ${40 * k}px` }}>
+        {/* call */}
+        <div className="shrink-0" style={{ paddingRight: 34 * k }}>
+          <FootLabel k={k}>Call / WhatsApp</FootLabel>
+          <div className="flex items-center" style={{ gap: 10 * k }}>
+            <span className="grid shrink-0 place-items-center rounded-full bg-[#25d366]" style={{ width: 50 * k, height: 50 * k }}>
+              <WhatsAppIcon className="h-3/5 w-3/5" />
+            </span>
+            <span className="whitespace-nowrap font-display leading-none" style={{ fontSize: 42 * k }}>
+              {BUSINESS.phoneDisplay}
+            </span>
+          </div>
+          <div className="mt-2 whitespace-nowrap font-bold text-white/85" style={{ fontSize: 19 * k }}>
+            🕙 Open all 7 days · 10 AM – 8 PM
+          </div>
+        </div>
+        {/* visit */}
+        <div className={`shrink-0 ${divider}`} style={{ padding: `0 ${34 * k}px` }}>
+          <FootLabel k={k}>Visit us</FootLabel>
+          <div className="font-semibold leading-snug text-white/90" style={{ fontSize: 19 * k }}>
+            {WALL_ADDRESS.map((l) => (
+              <div key={l} className="whitespace-nowrap">
+                {l}
+              </div>
+            ))}
+          </div>
+        </div>
+        {/* follow */}
+        {!tall && (
+          <div className={`shrink-0 ${divider}`} style={{ padding: `0 ${34 * k}px` }}>
+            <FootLabel k={k}>Follow us</FootLabel>
+            <div className="flex flex-col font-bold text-sun" style={{ fontSize: 21 * k, gap: 6 * k }}>
+              {links}
+            </div>
+          </div>
+        )}
+        {/* scan */}
+        <div className={`flex shrink-0 items-center ${divider}`} style={{ paddingLeft: 30 * k, gap: 12 * k }}>
+          <div className="rounded-2xl bg-white p-1.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/qr-location.svg" alt="QR code for our location" style={{ width: 96 * k, height: 96 * k }} />
+          </div>
+          <div className="font-display leading-tight" style={{ fontSize: 21 * k }}>
+            📍 Scan for
+            <br />
+            <span className="text-sun">location</span>
+          </div>
+        </div>
+      </div>
+      {tall && (
+        <div className="flex items-center justify-center bg-white/10 font-bold text-sun" style={{ height: 48 * k, gap: 40 * k, fontSize: 21 * k }}>
+          <span className="font-extrabold uppercase tracking-[0.12em] text-white/80" style={{ fontSize: 15 * k }}>
+            Follow us
+          </span>
+          {links}
+        </div>
+      )}
     </div>
   );
 }
 
-// full: hours, full address, website and Instagram. links "side" = in their own column (wide pieces),
-// "below" = a line under the address (narrow pieces).
-function Footer({ h, qr, phone, full = false, links = "side" }: { h: number; qr: number; phone: number; full?: boolean; links?: "side" | "below" }) {
+// "Grand Opening · 25th December" as a wide ribbon.
+function GrandOpeningRibbon({ size }: { size: number }) {
   return (
-    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink px-12 text-white" style={{ height: h }}>
-      <div>
-        <div className="flex items-center gap-3">
-          <span className="grid shrink-0 place-items-center rounded-full bg-[#25d366]" style={{ width: phone * 1.25, height: phone * 1.25 }}>
-            <WhatsAppIcon className="h-3/5 w-3/5" />
-          </span>
-          <span className="font-display leading-none" style={{ fontSize: phone }}>
-            {BUSINESS.phoneDisplay}
-          </span>
-          {full && (
-            <span className="ml-5 rounded-full bg-white/10 px-4 py-1.5 font-bold text-sun" style={{ fontSize: phone * 0.55 }}>
-              🕙 Open all 7 days · 10 AM – 8 PM
-            </span>
-          )}
+    <div
+      className="flex rotate-[-2deg] items-center whitespace-nowrap rounded-full bg-sun font-display leading-none text-ink shadow-xl"
+      style={{ fontSize: size, gap: size * 0.4, padding: `${size * 0.4}px ${size * 0.9}px`, outline: `${size * 0.1}px dashed #ffffff`, outlineOffset: -size * 0.25 }}
+    >
+      <span>🎉 Grand Opening</span>
+      <span className="text-cherry" style={{ fontSize: size * 1.45 }}>
+        {OPENING_DATE.day}
+      </span>
+      <span>{OPENING_DATE.month}</span>
+    </div>
+  );
+}
+
+// The six attraction icons as a 3 x 2 grid.
+function AttractionGrid({ size, gapX, gapY, labelSize }: { size: number; gapX: number; gapY: number; labelSize: number }) {
+  return (
+    <div className="grid grid-cols-3" style={{ columnGap: gapX, rowGap: gapY }}>
+      {ICONS.map(({ label, Art }) => (
+        <div key={label} className="flex flex-col items-center">
+          <div className="grid place-items-center overflow-hidden rounded-full border-[6px] border-white bg-white shadow-xl" style={{ width: size, height: size }}>
+            <Art className="w-[125%] max-w-none" />
+          </div>
+          <div className="mt-1.5 whitespace-nowrap font-display leading-none text-white" style={{ fontSize: labelSize }}>
+            {label}
+          </div>
         </div>
-        {full ? (
-          <div className="mt-2 flex gap-2 font-semibold text-white/85" style={{ fontSize: phone * 0.52, lineHeight: 1.3 }}>
-            <span>📍</span>
-            <span>
-              {PRINT_ADDRESS.en.map((l) => (
-                <span key={l} className="block whitespace-nowrap">
-                  {l}
-                </span>
-              ))}
-            </span>
-          </div>
-        ) : (
-          <div className="mt-2 font-semibold text-white/75" style={{ fontSize: phone * 0.55 }}>
-            📍 {BUSINESS.city} · Open all 7 days · 🧦 Socks compulsory for kids
-          </div>
-        )}
-        {full && links === "below" && (
-          <div className="mt-2">
-            <PrintLinks size={phone * 0.55} stacked={false} />
-          </div>
-        )}
-      </div>
-      {full && links === "side" && <PrintLinks size={phone * 0.62} stacked />}
-      <QrMini size={qr} light />
+      ))}
     </div>
   );
 }
@@ -518,9 +563,9 @@ function OpeningDateBadge({ size, className = "" }: { size: number; className?: 
   );
 }
 
-function InfoPill({ children, size }: { children: ReactNode; size: number }) {
+function InfoPill({ children, size, tight = false }: { children: ReactNode; size: number; tight?: boolean }) {
   return (
-    <div className="whitespace-nowrap rounded-full bg-white px-6 py-2.5 font-display leading-tight text-ink shadow-xl" style={{ fontSize: size }}>
+    <div className={`whitespace-nowrap rounded-full bg-white py-2.5 font-display leading-tight text-ink shadow-xl ${tight ? "px-4" : "px-6"}`} style={{ fontSize: size }}>
       {children}
     </div>
   );
@@ -553,49 +598,61 @@ const PRINT_BANNERS: BannerDef[] = [
       <Frame size="flex" still className={PRINT_BG}>
         <SunRays />
         <Bunting top={0} count={32} />
-        <OpeningDateBadge size={210} className="absolute left-[1045px] top-[90px]" />
 
-        {/* left: brand, attractions, prices + rides/membership/shop/snacks */}
-        <div className="absolute left-12 top-[62px] flex flex-col items-center">
-          <KidsLogo jisi={100} />
-          <div className="mt-1">
-            <LightTagline size={40} />
-          </div>
-          <div className="mt-4">
-            <Attractions size={110} gap={34} labelSize={23} />
-          </div>
-          <div className="mt-3 flex items-center gap-10">
+        <div className="absolute flex items-stretch justify-between" style={{ left: 40, right: 40, top: 72, bottom: 170 }}>
+          {/* brand, attractions, opening date */}
+          <div className="flex flex-col items-center justify-between" style={{ width: 560 }}>
             <div className="flex flex-col items-center">
-              <div className="mb-3 rotate-[-2deg] rounded-full bg-sun px-6 py-1.5 font-display text-[26px] leading-tight text-ink shadow-xl">
+              <KidsLogo jisi={108} />
+              <div className="mt-1">
+                <LightTagline size={42} />
+              </div>
+            </div>
+            <AttractionGrid size={112} gapX={44} gapY={14} labelSize={23} />
+            <GrandOpeningRibbon size={27} />
+          </div>
+
+          {/* prices and extras */}
+          <div className="flex flex-col items-stretch justify-evenly" style={{ width: 520 }}>
+            <div className="flex flex-col items-center">
+              <div className="mb-3 rotate-[-2deg] rounded-full bg-sun px-6 py-1.5 font-display leading-tight text-ink shadow-xl" style={{ fontSize: 27 }}>
                 🎉 Opening offer prices
               </div>
-              <div className="flex items-center gap-5">
-                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={205} rotate={-6} />
-                <PriceBurst t={WEEKEND} color="#ffffff" size={205} rotate={5} />
+              <div className="flex items-center" style={{ gap: 16 }}>
+                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={232} rotate={-6} />
+                <PriceBurst t={WEEKEND} color="#ffffff" size={232} rotate={5} />
               </div>
             </div>
-            <div className="flex flex-col gap-2">
-              <RidesFeature size={0.66} />
-              <MemberFeature size={0.66} />
-              <InfoPill size={22}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
-              <InfoPill size={22}>🍿 Snack corner</InfoPill>
-              <InfoPill size={22}>🧦 Socks compulsory for kids</InfoPill>
+            <div className="flex flex-col" style={{ gap: 10 }}>
+              <RidesFeature size={0.72} />
+              <MemberFeature size={0.72} />
+              <InfoPill size={23}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
+              <div className="flex" style={{ gap: 10 }}>
+                <div className="flex-1">
+                  <InfoPill size={22} tight>
+                    🍿 Snack corner
+                  </InfoPill>
+                </div>
+                <div className="flex-1">
+                  <InfoPill size={22} tight>
+                    🧦 Socks compulsory
+                  </InfoPill>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* right: parties */}
-        <div className="absolute right-[80px] top-[66px] flex w-[540px] flex-col items-center">
-          <BirthdayBurst size={320} rotate={-4} />
-          <div className="-mt-3 w-[330px]">
-            <PartyScene className="h-auto w-full" accent={CORAL} transparent />
-          </div>
-          <div className="-mt-1">
+          {/* parties */}
+          <div className="flex flex-col items-center justify-between" style={{ width: 520 }}>
+            <BirthdayBurst size={300} rotate={-4} />
+            <div style={{ width: 330 }}>
+              <PartyScene className="h-auto w-full" accent={CORAL} transparent />
+            </div>
             <OccasionsCard size={18} />
           </div>
         </div>
 
-        <Footer h={140} qr={100} phone={42} full />
+        <WallFooter h={160} k={1.00} />
       </Frame>
     ),
   },
@@ -654,7 +711,7 @@ const PRINT_BANNERS: BannerDef[] = [
           </div>
         </div>
 
-        <Footer h={215} qr={112} phone={42} full links="below" />
+        <WallFooter h={215} k={0.9} tall />
       </Frame>
     ),
   },
@@ -666,49 +723,61 @@ const PRINT_BANNERS: BannerDef[] = [
       <Frame size="posterWide" still className={PRINT_BG}>
         <SunRays />
         <Bunting top={0} count={28} />
-        <OpeningDateBadge size={175} className="absolute left-[770px] top-[70px]" />
 
-        {/* left: brand, attractions, prices + rides/membership/shop/snacks */}
-        <div className="absolute left-10 top-[80px] flex flex-col items-center">
-          <KidsLogo jisi={112} />
-          <div className="mt-1">
-            <LightTagline size={44} />
-          </div>
-          <div className="mt-4">
-            <Attractions size={112} gap={20} labelSize={22} />
-          </div>
-          <div className="mt-4 flex items-center gap-6">
+        <div className="absolute flex items-stretch justify-between" style={{ left: 30, right: 30, top: 66, bottom: 162 }}>
+          {/* brand, attractions, opening date */}
+          <div className="flex flex-col items-center justify-between" style={{ width: 460 }}>
             <div className="flex flex-col items-center">
-              <div className="mb-3 rotate-[-2deg] rounded-full bg-sun px-5 py-1 font-display text-[24px] leading-tight text-ink shadow-xl">
+              <KidsLogo jisi={112} />
+              <div className="mt-1">
+                <LightTagline size={44} />
+              </div>
+            </div>
+            <AttractionGrid size={124} gapX={34} gapY={14} labelSize={23} />
+            <GrandOpeningRibbon size={25} />
+          </div>
+
+          {/* prices and extras */}
+          <div className="flex flex-col items-stretch justify-evenly" style={{ width: 470 }}>
+            <div className="flex flex-col items-center">
+              <div className="mb-3 rotate-[-2deg] rounded-full bg-sun px-6 py-1.5 font-display leading-tight text-ink shadow-xl" style={{ fontSize: 27 }}>
                 🎉 Opening offer prices
               </div>
-              <div className="flex items-center gap-3">
-                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={205} rotate={-6} />
-                <PriceBurst t={WEEKEND} color="#ffffff" size={205} rotate={5} />
+              <div className="flex items-center" style={{ gap: 14 }}>
+                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={225} rotate={-6} />
+                <PriceBurst t={WEEKEND} color="#ffffff" size={225} rotate={5} />
               </div>
             </div>
-            <div className="ml-1 flex flex-col gap-2">
-              <RidesFeature size={0.66} />
-              <MemberFeature size={0.66} />
-              <InfoPill size={22}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
-              <InfoPill size={22}>🍿 Snack corner</InfoPill>
-              <InfoPill size={22}>🧦 Socks compulsory for kids</InfoPill>
+            <div className="flex flex-col" style={{ gap: 12 }}>
+              <RidesFeature size={0.74} />
+              <MemberFeature size={0.74} />
+              <InfoPill size={23}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
+              <div className="flex" style={{ gap: 10 }}>
+                <div className="flex-1">
+                  <InfoPill size={21} tight>
+                    🍿 Snack corner
+                  </InfoPill>
+                </div>
+                <div className="flex-1">
+                  <InfoPill size={21} tight>
+                    🧦 Socks compulsory
+                  </InfoPill>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* right: parties */}
-        <div className="absolute right-4 top-[86px] flex w-[490px] flex-col items-center">
-          <BirthdayBurst size={330} rotate={-4} />
-          <div className="-mt-2 w-[360px]">
-            <PartyScene className="h-auto w-full" accent={CORAL} transparent />
-          </div>
-          <div className="-mt-1">
+          {/* parties */}
+          <div className="flex flex-col items-center justify-between" style={{ width: 460 }}>
+            <BirthdayBurst size={310} rotate={-4} />
+            <div style={{ width: 340 }}>
+              <PartyScene className="h-auto w-full" accent={CORAL} transparent />
+            </div>
             <OccasionsCard size={17} />
           </div>
         </div>
 
-        <Footer h={150} qr={100} phone={42} full />
+        <WallFooter h={150} k={0.92} />
       </Frame>
     ),
   },
