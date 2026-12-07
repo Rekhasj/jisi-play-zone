@@ -1393,7 +1393,7 @@ function PamphletFooter({ h = 196, te = false }: { h?: number; te?: boolean }) {
           <span className="font-display text-[50px] leading-none">{BUSINESS.phoneDisplay}</span>
         </div>
         <div className="mt-2 text-[24px] font-semibold text-white/80">
-          📍 {te ? "మొదటి అంతస్తు, కుప్పం · ప్రతిరోజూ ఉదయం 10 – రాత్రి 8" : `First Floor, ${BUSINESS.city} · Open daily 10 AM – 8 PM`}
+          📍 {te ? "మొదటి అంతస్తు, కుప్పం · ప్రతిరోజూ ఉ. 10 – రా. 8" : `First Floor, ${BUSINESS.city} · Open daily 10 AM – 8 PM`}
         </div>
         <div className="mt-1 flex gap-6 text-[24px] font-bold text-sun">
           <span>🌐 {PRINT_LINKS.web}</span>
@@ -1409,7 +1409,7 @@ function PamphletFooter({ h = 196, te = false }: { h?: number; te?: boolean }) {
           <img src="/qr-location.svg" alt="QR code for our location" style={{ width: 124, height: 124 }} />
         </div>
         <div className="font-display text-[24px] leading-tight text-white">
-          {te ? "లొకేషన్ కోసం" : "Scan for"}
+          {te ? "చిరునామా కోసం" : "Scan for"}
           <br />
           <span className="text-sun">{te ? "స్కాన్ చేయండి" : "location"}</span>
         </div>
@@ -1428,24 +1428,24 @@ const PAMPHLET_TEXT = {
     perHour: "per child / hour",
     rides: `Rides · ${RIDES.rounds} rounds`,
     ridesSub: "Car, bike or scooty",
-    pills: ["👶 Under 3 yrs: 20% off weekdays", "🧸 Toys, stationery & gifts shop", "🍿 Snack corner"],
+    pills: ["🧸 Toys, stationery & gifts shop", "🍿 Snack corner"],
     open: "Open all 7 days · 🧦 Socks compulsory",
     party: "Party hall + decoration",
     partySub: "Birthdays · Baby showers · Naming ceremonies · Family get-togethers & more",
     tc: TC,
   },
   te: {
-    tagline: ["ఆట", "షాపింగ్", "వేడుకలు"],
-    icons: ["బాల్ పూల్", "జారుడు బల్ల", "ట్రాంపోలిన్", "ఇసుక ఆట", "క్లైంబింగ్", "రోల్ ప్లే"],
-    offer: "🎉 ప్రారంభ ఆఫర్ ధరలు",
-    days: ["సోమ – శుక్ర", "శని & ఆది"],
-    perHour: "ఒక్కరికి / గంటకు",
-    rides: `రైడ్స్ · ${RIDES.rounds} రౌండ్లు`,
+    tagline: ["ఆడుకోండి", "కొనుక్కోండి", "సంబరాలు చేసుకోండి"],
+    icons: ["బంతుల కొలను", "జారుడు బల్లలు", "గెంతుల ఆట", "ఇసుక ఆట", "ఎక్కే ఆట", "బొమ్మరిల్లు"],
+    offer: "🎉 ప్రారంభోత్సవ ప్రత్యేక ధరలు",
+    days: ["సోమ – శుక్ర", "శని, ఆదివారాలు"],
+    perHour: "ఒక్కో బిడ్డకు / గంటకు",
+    rides: `సవారీలు · ${RIDES.rounds} రౌండ్లు`,
     ridesSub: "కారు, బైక్ లేదా స్కూటీ",
-    pills: ["👶 3 ఏళ్ల లోపు: సోమ–శుక్ర 20% తగ్గింపు", "🧸 బొమ్మలు, స్టేషనరీ & గిఫ్ట్స్ షాప్", "🍿 స్నాక్స్ కార్నర్"],
-    open: "వారంలో 7 రోజులూ తెరిచి ఉంటుంది · 🧦 సాక్స్ తప్పనిసరి",
-    party: "పార్టీ హాల్ + డెకరేషన్",
-    partySub: "పుట్టినరోజులు · సీమంతం · నామకరణం · కుటుంబ వేడుకలు & మరెన్నో",
+    pills: ["🧸 బొమ్మలు, స్టేషనరీ & బహుమతుల దుకాణం", "🍿 చిరుతిండ్లు అందుబాటులో"],
+    open: "ప్రతిరోజూ తెరిచి ఉంటుంది · 🧦 సాక్సులు తప్పనిసరి",
+    party: "పార్టీ హాల్ + అలంకరణ",
+    partySub: "పుట్టినరోజులు · సీమంతాలు · నామకరణాలు · కుటుంబ వేడుకలు ఇంకా ఎన్నో",
     tc: "*షరతులు వర్తిస్తాయి",
   },
 };
@@ -1462,7 +1462,7 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
       <div className="font-display text-ink" style={{ fontSize: 112 * k, lineHeight: 0.95 }}>
         {inr((i ? WEEKEND : WEEKDAY).price)}
       </div>
-      <div className="font-bold text-ink/80" style={{ fontSize: 24 * k, lineHeight: te ? 1.6 : undefined }}>
+      <div className="whitespace-nowrap font-bold text-ink/80" style={{ fontSize: (te ? 21 : 24) * k, lineHeight: te ? 1.6 : undefined }}>
         {t.perHour}
       </div>
     </Burst>
@@ -1475,7 +1475,7 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
       <Star className="absolute right-16 top-[150px] w-12" />
       <div className="absolute inset-x-0 top-[120px] flex flex-col items-center text-center text-white">
         <KidsLogo jisi={190} />
-        <div className="mt-5 font-display leading-none [text-shadow:0_3px_0_rgb(18_53_91/0.25)]" style={{ fontSize: te ? 48 : 54 }}>
+        <div className="mt-5 font-display leading-none [text-shadow:0_3px_0_rgb(18_53_91/0.25)]" style={{ fontSize: te ? 40 : 54 }}>
           <span className="text-white">{t.tagline[0]}</span>
           <span className="text-white/60"> · </span>
           <span className="text-cherry">{t.tagline[1]}</span>
@@ -1488,7 +1488,7 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
               <div className="grid h-[128px] w-[128px] place-items-center overflow-hidden rounded-full border-[6px] border-white bg-white shadow-xl">
                 <Art className="w-[125%] max-w-none" />
               </div>
-              <div className="mt-2 whitespace-nowrap font-display leading-none text-white" style={{ fontSize: te ? 22 : 24 }}>
+              <div className={`mt-2 font-display text-white ${te ? "w-[118px] leading-[1.2]" : "whitespace-nowrap leading-none"}`} style={{ fontSize: te ? 22 : 24 }}>
                 {t.icons[i]}
               </div>
             </div>
