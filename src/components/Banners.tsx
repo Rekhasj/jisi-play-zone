@@ -115,6 +115,27 @@ function Brand({ light = false, scale = 1 }: { light?: boolean; scale?: number }
 // Short shop address for banners that show where to find us.
 const ADDRESS = ["First Floor, Sri Krishna Traders Building", "Nethaji Road, beside Bheema Restaurant", "Kuppam – 517 425"];
 
+// Instagram glyph (rounded square, lens, dot) in Instagram's colours, next to our handle.
+function InstagramIcon({ size }: { size: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden className="inline-block shrink-0">
+      <defs>
+        <radialGradient id="ig-grad" cx="30%" cy="107%" r="150%">
+          <stop offset="0" stopColor="#fdf497" />
+          <stop offset="0.05" stopColor="#fdf497" />
+          <stop offset="0.45" stopColor="#fd5949" />
+          <stop offset="0.6" stopColor="#d6249f" />
+          <stop offset="0.9" stopColor="#285AEB" />
+        </radialGradient>
+      </defs>
+      <rect width="24" height="24" rx="6.5" fill="url(#ig-grad)" />
+      <rect x="4.5" y="4.5" width="15" height="15" rx="4.5" fill="none" stroke="#fff" strokeWidth="1.9" />
+      <circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" strokeWidth="1.9" />
+      <circle cx="16.6" cy="7.4" r="1.15" fill="#fff" />
+    </svg>
+  );
+}
+
 // `place`: right side shows the city, the short address, or nothing (then the phone sits in the middle).
 // `insta`: also show our Instagram handle in the middle (for boards people read up close, like the wall banner).
 function ContactBar({ text = "Book on WhatsApp", place = "city", insta = false }: { text?: string; place?: "city" | "address" | "none"; insta?: boolean }) {
@@ -132,7 +153,10 @@ function ContactBar({ text = "Book on WhatsApp", place = "city", insta = false }
       {insta && (
         <div className="leading-tight">
           <div className="text-[22px] font-semibold text-white/70">Follow us on Instagram</div>
-          <div className="font-display text-[40px] leading-none">📸 {PRINT_LINKS.insta}</div>
+          <div className="flex items-center gap-3 font-display text-[40px] leading-none">
+            <InstagramIcon size={40} />
+            {PRINT_LINKS.insta}
+          </div>
         </div>
       )}
       {place === "address" && (
@@ -1372,7 +1396,10 @@ function PamphletFooter({ h = 196 }: { h?: number }) {
         </div>
         <div className="mt-1 flex gap-6 text-[24px] font-bold text-sun">
           <span>🌐 {PRINT_LINKS.web}</span>
-          <span>📸 {PRINT_LINKS.insta}</span>
+          <span className="flex items-center gap-2">
+            <InstagramIcon size={26} />
+            {PRINT_LINKS.insta}
+          </span>
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
