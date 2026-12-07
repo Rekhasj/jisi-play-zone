@@ -6,7 +6,7 @@ const baloo = Baloo_2({ subsets: ["latin", "latin-ext"], variable: "--font-baloo
 const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka", weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jisiplayzone.netlify.app"),
+  metadataBase: new URL("https://jisiplayzone.com"),
   title: "JiSi Play Zone | Indoor Soft Play & Party Hall in Kuppam",
   description:
     "Kuppam's indoor soft play zone for kids aged 1–12: ball pool, slides, trampoline, sandpit, car & bike rides, and a party hall for birthdays, baby showers, naming ceremonies & family get-togethers. Book on WhatsApp.",
