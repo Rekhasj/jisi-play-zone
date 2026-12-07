@@ -1441,6 +1441,8 @@ const PAMPHLET_TEXT = {
     perHour: "per child / hour",
     rides: `Rides · ${RIDES.rounds} rounds`,
     ridesSub: "Car, bike or scooty",
+    member: "Membership available",
+    memberSub: MEMBERSHIPS.map((m) => m.name).join(" · "),
     pills: ["🧸 Toys, stationery & gifts shop", "🍿 Snack corner"],
     open: ["Open all 7 days · 10 AM – 8 PM · 🧦 Socks compulsory"],
     party: "Party hall + decoration",
@@ -1455,6 +1457,8 @@ const PAMPHLET_TEXT = {
     perHour: "ఒక్కో పిల్లవాడికి / గంటకు",
     rides: `రైడ్స్ – ${RIDES.rounds} రౌండ్లు`,
     ridesSub: "కారు, బైక్ లేదా స్కూటీ",
+    member: "మెంబర్‌షిప్ అందుబాటులో ఉంది",
+    memberSub: "స్టార్టర్ పాస్ · ఫన్ పాస్ · సూపర్ పాస్",
     pills: ["🧸 బొమ్మలు, స్టేషనరీ & బహుమతుల దుకాణం", "🍿 చిరుతిండ్లు అందుబాటులో"],
     open: ["వారంలో 7 రోజులూ తెరిచి ఉంటాము · ఉ. 10 – రా. 8", "🧦 ఆట స్థలంలోకి ప్రవేశించడానికి సాక్స్ తప్పనిసరి"],
     party: "పార్టీ హాల్ + అలంకరణ",
@@ -1486,7 +1490,7 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
       <Bunting top={0} count={20} />
       <Cloud className="absolute left-4 top-[250px] w-32 opacity-80" color="#ffffff" />
       <Star className="absolute right-16 top-[150px] w-12" />
-      <div className="absolute inset-x-0 top-[105px] flex flex-col items-center text-center text-white">
+      <div className="absolute inset-x-0 top-[95px] flex flex-col items-center text-center text-white">
         <KidsLogo jisi={190} />
         <div className="mt-5 font-display leading-none [text-shadow:0_3px_0_rgb(18_53_91/0.25)]" style={{ fontSize: te ? 50 : 54 }}>
           <span className="text-white">{t.tagline[0]}</span>
@@ -1495,7 +1499,7 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
           <span className="text-white/60"> · </span>
           <span className="text-sun">{t.tagline[2]}</span>
         </div>
-        <div className={`${te ? "mt-10" : "mt-14"} flex`} style={{ gap: 18 }}>
+        <div className={`${te ? "mt-8" : "mt-10"} flex`} style={{ gap: 18 }}>
           {ICONS.map(({ label, Art }, i) => (
             <div key={label} className="flex w-[128px] flex-col items-center">
               <div className="grid h-[128px] w-[128px] place-items-center overflow-hidden rounded-full border-[6px] border-white bg-white shadow-xl">
@@ -1507,10 +1511,10 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
             </div>
           ))}
         </div>
-        <div className={`${te ? "mt-9" : "mt-14"} rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl`}>
+        <div className={`${te ? "mt-7" : "mt-10"} rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl`}>
           {t.offer}
         </div>
-        <div className="mt-8 flex items-center gap-5">
+        <div className="mt-6 flex items-center gap-5">
           {burst(0, "var(--color-sun)", -6)}
           {burst(1, "#ffffff", 5)}
           <div className="flex flex-col gap-3 text-left">
@@ -1524,6 +1528,7 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
               }
               sub={t.ridesSub}
             />
+            <Feature size={0.72} art={<Trophy className="w-[78%]" />} title={t.member} sub={t.memberSub} />
             {t.pills.map((p) => (
               <div key={p} className="whitespace-nowrap rounded-full bg-white px-6 py-3 font-display leading-tight text-ink shadow-xl" style={{ fontSize: te ? 23 : 26 }}>
                 {p}
@@ -1531,12 +1536,12 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
             ))}
           </div>
         </div>
-        <div className={`${te ? "mt-7" : "mt-10"} text-[26px] font-bold leading-snug`}>
+        <div className={`${te ? "mt-5" : "mt-7"} text-[26px] font-bold leading-snug`}>
           {t.open.map((l) => (
             <div key={l}>{l}</div>
           ))}
         </div>
-        <div className={`${te ? "mt-7" : "mt-10"} flex rotate-[-2deg] items-center gap-4 rounded-[40px] bg-cherry px-9 py-3 shadow-xl`}>
+        <div className={`${te ? "mt-5" : "mt-7"} flex rotate-[-2deg] items-center gap-4 rounded-[40px] bg-cherry px-9 py-3 shadow-xl`}>
           <span className="text-[50px] leading-none">🎉</span>
           <span className="text-left">
             <span className="block font-display text-[42px] text-white" style={{ lineHeight: te ? 1.3 : 1 }}>
