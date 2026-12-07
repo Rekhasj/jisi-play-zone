@@ -449,7 +449,7 @@ function QrMini({ size, light = false }: { size: number; light?: boolean }) {
   );
 }
 
-function Footer({ h, qr, phone }: { h: number; qr: number; phone: number }) {
+function Footer({ h, qr, phone, full = false }: { h: number; qr: number; phone: number; full?: boolean }) {
   return (
     <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink px-12 text-white" style={{ height: h }}>
       <div>
@@ -460,12 +460,54 @@ function Footer({ h, qr, phone }: { h: number; qr: number; phone: number }) {
           <span className="font-display leading-none" style={{ fontSize: phone }}>
             {BUSINESS.phoneDisplay}
           </span>
+          {full && (
+            <span className="ml-5 rounded-full bg-white/10 px-4 py-1.5 font-bold text-sun" style={{ fontSize: phone * 0.55 }}>
+              🕙 Open all 7 days · 10 AM – 8 PM
+            </span>
+          )}
         </div>
-        <div className="mt-2 font-semibold text-white/75" style={{ fontSize: phone * 0.55 }}>
-          📍 {BUSINESS.city} · Open all 7 days · 🧦 Socks compulsory for kids
-        </div>
+        {full ? (
+          <div className="mt-2 flex gap-2 font-semibold text-white/85" style={{ fontSize: phone * 0.52, lineHeight: 1.3 }}>
+            <span>📍</span>
+            <span>
+              {PRINT_ADDRESS.en.map((l) => (
+                <span key={l} className="block whitespace-nowrap">
+                  {l}
+                </span>
+              ))}
+            </span>
+          </div>
+        ) : (
+          <div className="mt-2 font-semibold text-white/75" style={{ fontSize: phone * 0.55 }}>
+            📍 {BUSINESS.city} · Open all 7 days · 🧦 Socks compulsory for kids
+          </div>
+        )}
       </div>
       <QrMini size={qr} light />
+    </div>
+  );
+}
+
+function InfoPill({ children, size }: { children: ReactNode; size: number }) {
+  return (
+    <div className="whitespace-nowrap rounded-full bg-white px-6 py-2.5 font-display leading-tight text-ink shadow-xl" style={{ fontSize: size }}>
+      {children}
+    </div>
+  );
+}
+
+// Party occasions, for the print posters.
+function OccasionsCard({ size }: { size: number }) {
+  return (
+    <div className="rounded-[28px] bg-white px-6 py-3 text-center shadow-xl">
+      <div className="font-display leading-tight text-[color:var(--color-cherry-dark)]" style={{ fontSize: size * 1.15 }}>
+        For every celebration
+      </div>
+      <div className="mt-1 whitespace-nowrap font-bold leading-snug text-ink" style={{ fontSize: size }}>
+        🎂 Birthdays · 🤰 Baby showers · 👶 Naming ceremonies
+        <br />
+        👨‍👩‍👧 Family get-togethers &amp; more
+      </div>
     </div>
   );
 }
@@ -565,36 +607,48 @@ const PRINT_BANNERS: BannerDef[] = [
         <SunRays />
         <Bunting top={0} count={28} />
 
-        {/* left: brand, attractions, prices + rides/membership */}
+        {/* left: brand, attractions, prices + rides/membership/shop/snacks */}
         <div className="absolute left-10 top-[100px]">
           <div className="flex items-end gap-10">
-            <KidsLogo jisi={136} />
+            <KidsLogo jisi={128} />
             <div className="pb-2">
-              <StackTagline size={58} />
+              <StackTagline size={54} />
             </div>
           </div>
-          <div className="mt-10">
-            <Attractions size={128} gap={18} labelSize={23} />
+          <div className="mt-6">
+            <Attractions size={120} gap={18} labelSize={22} />
           </div>
-          <div className="mt-11 flex items-center gap-5">
-            <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={232} rotate={-6} />
-            <PriceBurst t={WEEKEND} color="#ffffff" size={232} rotate={5} />
-            <div className="ml-2 flex flex-col gap-4">
-              <RidesFeature size={0.8} />
-              <MemberFeature size={0.8} />
+          <div className="mt-9 flex items-center gap-5">
+            <div className="flex flex-col items-center">
+              <div className="z-10 -mb-3 rotate-[-3deg] rounded-full bg-sun px-5 py-1 font-display text-[24px] leading-tight text-ink shadow-xl">
+                🎉 Opening offer prices
+              </div>
+              <div className="flex items-center gap-3">
+                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={220} rotate={-6} />
+                <PriceBurst t={WEEKEND} color="#ffffff" size={220} rotate={5} />
+              </div>
+            </div>
+            <div className="ml-1 flex flex-col gap-2.5">
+              <RidesFeature size={0.7} />
+              <MemberFeature size={0.7} />
+              <InfoPill size={23}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
+              <InfoPill size={23}>🍿 Snack corner · 🧦 Socks compulsory</InfoPill>
             </div>
           </div>
         </div>
 
-        {/* right: birthday */}
-        <div className="absolute right-6 top-[96px] flex w-[470px] flex-col items-center">
-          <BirthdayBurst size={370} rotate={-4} />
-          <div className="-mt-2 w-[430px]">
+        {/* right: parties */}
+        <div className="absolute right-4 top-[86px] flex w-[490px] flex-col items-center">
+          <BirthdayBurst size={330} rotate={-4} />
+          <div className="-mt-2 w-[360px]">
             <PartyScene className="h-auto w-full" accent={CORAL} transparent />
           </div>
+          <div className="-mt-1">
+            <OccasionsCard size={17} />
+          </div>
         </div>
 
-        <Footer h={124} qr={96} phone={42} />
+        <Footer h={150} qr={100} phone={42} full />
       </Frame>
     ),
   },
