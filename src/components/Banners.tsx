@@ -1356,7 +1356,8 @@ const STORY_SPECKS: Speck[] = [
 // insta: placeholder handle — change here when the real Instagram account is ready (pamphlets + visiting card use it).
 const PRINT_LINKS = { web: "jisiplayzone.netlify.app", insta: "@jisiplayzone" };
 
-function PamphletFooter({ h = 196 }: { h?: number }) {
+// qr: WhatsApp chat (parents) or our Google Maps location (school flyer).
+function PamphletFooter({ h = 196, qr = "whatsapp" }: { h?: number; qr?: "whatsapp" | "location" }) {
   return (
     <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink px-12 text-white" style={{ height: h }}>
       <div className="min-w-0">
@@ -1377,15 +1378,29 @@ function PamphletFooter({ h = 196 }: { h?: number }) {
       <div className="flex shrink-0 items-center gap-3">
         <div className="rounded-2xl bg-white p-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/qr-whatsapp.svg" alt="QR code to chat with us on WhatsApp" style={{ width: 124, height: 124 }} />
+          {qr === "location" ? (
+            <img src="/qr-location.svg" alt="QR code for our location" style={{ width: 124, height: 124 }} />
+          ) : (
+            <img src="/qr-whatsapp.svg" alt="QR code to chat with us on WhatsApp" style={{ width: 124, height: 124 }} />
+          )}
         </div>
-        <div className="font-display text-[24px] leading-tight text-white">
-          Scan to
-          <br />
-          <span className="text-[#25d366]">WhatsApp</span>
-          <br />
-          us
-        </div>
+        {qr === "location" ? (
+          <div className="font-display text-[24px] leading-tight text-white">
+            Scan for
+            <br />
+            <span className="text-sun">location</span>
+            <br />
+            on Maps
+          </div>
+        ) : (
+          <div className="font-display text-[24px] leading-tight text-white">
+            Scan to
+            <br />
+            <span className="text-[#25d366]">WhatsApp</span>
+            <br />
+            us
+          </div>
+        )}
       </div>
     </div>
   );
@@ -1576,7 +1591,7 @@ const PAMPHLETS: BannerDef[] = [
             <span className="text-[90px] leading-none">🎒</span>
           </div>
         </div>
-        <PamphletFooter />
+        <PamphletFooter qr="location" />
       </Frame>
     ),
   },
