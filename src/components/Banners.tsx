@@ -434,7 +434,8 @@ function FootLabel({ children, k }: { children: ReactNode; k: number }) {
 
 // Wall poster footer, divided into sections: call | visit | follow | scan.
 // tall: narrow poster, website + Instagram move to a strip along the bottom.
-function WallFooter({ h, k = 1, tall = false }: { h: number; k?: number; tall?: boolean }) {
+// email: show our email under the phone number (school / group flyers).
+function WallFooter({ h, k = 1, tall = false, email = false }: { h: number; k?: number; tall?: boolean; email?: boolean }) {
   const divider = "border-l-2 border-white/15";
   const links = (
     <>
@@ -462,6 +463,11 @@ function WallFooter({ h, k = 1, tall = false }: { h: number; k?: number; tall?: 
           <div className="mt-2 whitespace-nowrap font-bold text-white/85" style={{ fontSize: 19 * k }}>
             🕙 Open all 7 days · 10 AM – 8 PM
           </div>
+          {email && (
+            <div className="mt-1 whitespace-nowrap font-bold text-sun" style={{ fontSize: 19 * k }}>
+              ✉️ {BUSINESS.email}
+            </div>
+          )}
         </div>
         {/* visit */}
         <div className={`shrink-0 ${divider}`} style={{ padding: `0 ${34 * k}px` }}>
@@ -1815,7 +1821,7 @@ const PAMPHLETS: BannerDef[] = [
           </div>
         </div>
 
-        <div className="absolute inset-x-12 top-[400px]">
+        <div className="absolute inset-x-12 top-[392px]">
           <div className="text-[20px] font-extrabold uppercase tracking-[0.14em] text-cherry">For principals, directors &amp; school management</div>
           <p className="mt-1 text-[27px] font-semibold leading-snug text-ink">
             Dear Sir / Madam, bring your students for a fun, safe and active morning at <b>JiSi Play Zone</b>, Kuppam&apos;s indoor soft play
@@ -1829,10 +1835,10 @@ const PAMPHLETS: BannerDef[] = [
             <Benefit icon="🧼" title="Clean & hygienic" text="Socks-only play area, cleaned and sanitised regularly." />
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-6">
+          <div className="mt-4 grid grid-cols-2 gap-6">
             <div>
               <div className="font-display text-[40px] leading-none text-grape">What the trip includes</div>
-              <ul className="mt-3 space-y-1.5 text-[24px] font-semibold text-ink">
+              <ul className="mt-2 space-y-1 text-[24px] font-semibold text-ink">
                 <li>✅ 1 hour of supervised play</li>
                 <li>✅ Ball pool, slides, trampoline</li>
                 <li>✅ Sandpit, soft climbing, spiral slide</li>
@@ -1843,7 +1849,7 @@ const PAMPHLETS: BannerDef[] = [
             </div>
             <div>
               <div className="font-display text-[40px] leading-none text-grape">Good to know</div>
-              <ul className="mt-3 space-y-1.5 text-[24px] font-semibold text-ink">
+              <ul className="mt-2 space-y-1 text-[24px] font-semibold text-ink">
                 <li>🕚 Weekday mornings, 11 am – 3 pm</li>
                 <li>👧 Groups of 20–40 children</li>
                 <li>📅 Book your date in advance</li>
@@ -1853,7 +1859,7 @@ const PAMPHLETS: BannerDef[] = [
             </div>
           </div>
 
-          <div className="mt-5 flex items-center justify-between gap-6 rounded-[40px] bg-cherry px-10 py-4 text-white shadow-xl">
+          <div className="mt-5 flex items-center justify-between gap-6 rounded-[40px] bg-cherry px-10 py-3 text-white shadow-xl">
             <div className="min-w-0">
               <div className="font-display text-[50px] leading-none">Special group price</div>
               <div className="mt-2 text-[26px] font-semibold">Call or WhatsApp us for a quote and to book a date.</div>
@@ -1861,7 +1867,7 @@ const PAMPHLETS: BannerDef[] = [
             <span className="text-[90px] leading-none">🎒</span>
           </div>
         </div>
-        <PamphletFooter h={206} />
+        <WallFooter h={228} k={0.9} tall email />
       </Frame>
     ),
   },
