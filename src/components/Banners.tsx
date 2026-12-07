@@ -544,7 +544,7 @@ function AttractionGrid({ size, gapX, gapY, labelSize, cols, cell }: { size: num
               <div className="grid place-items-center overflow-hidden rounded-full border-[6px] border-white bg-white shadow-xl" style={{ width: size, height: size }}>
                 <Art className="w-[125%] max-w-none" />
               </div>
-              <div className="mt-1.5 whitespace-pre-line text-center font-display leading-[1.05] text-white" style={{ fontSize: labelSize }}>
+              <div className="mt-1.5 whitespace-pre text-center font-display leading-[1.05] text-white" style={{ fontSize: labelSize }}>
                 {label}
               </div>
             </div>
@@ -613,27 +613,29 @@ const PRINT_BANNERS: BannerDef[] = [
         <Bunting top={0} count={32} />
 
         <div className="absolute flex items-stretch justify-between" style={{ left: 40, right: 40, top: 96, bottom: 192 }}>
-          {/* brand, attractions, opening date */}
-          <div className="flex flex-col items-center justify-between" style={{ width: 560 }}>
+          {/* brand, attractions */}
+          <div className="flex flex-col items-center justify-evenly" style={{ width: 550 }}>
             <div className="flex flex-col items-center">
               <KidsLogo jisi={108} />
               <div className="mt-1">
                 <LightTagline size={42} />
               </div>
             </div>
-            <AttractionGrid size={104} gapX={6} gapY={12} labelSize={20} cols={4} cell={132} />
-            <GrandOpeningRibbon size={27} />
+            <AttractionGrid size={116} gapX={4} gapY={14} labelSize={21} cols={4} cell={134} />
           </div>
 
           {/* prices and extras */}
-          <div className="flex flex-col items-stretch justify-evenly" style={{ width: 520 }}>
+          <div className="flex flex-col items-stretch justify-evenly" style={{ width: 550 }}>
             <div className="flex flex-col items-center">
+              <div className="mb-4">
+                <GrandOpeningRibbon size={24} />
+              </div>
               <div className="mb-3 rotate-[-2deg] rounded-full bg-sun px-6 py-1.5 font-display leading-tight text-ink shadow-xl" style={{ fontSize: 27 }}>
                 🎉 Opening offer prices
               </div>
               <div className="flex items-center" style={{ gap: 16 }}>
-                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={232} rotate={-6} />
-                <PriceBurst t={WEEKEND} color="#ffffff" size={232} rotate={5} />
+                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={205} rotate={-6} />
+                <PriceBurst t={WEEKEND} color="#ffffff" size={205} rotate={5} />
               </div>
             </div>
             <div className="flex flex-col" style={{ gap: 10 }}>
@@ -656,7 +658,7 @@ const PRINT_BANNERS: BannerDef[] = [
           </div>
 
           {/* parties */}
-          <div className="flex flex-col items-center justify-between" style={{ width: 520 }}>
+          <div className="flex flex-col items-center justify-evenly" style={{ width: 550 }}>
             <BirthdayBurst size={275} rotate={-4} />
             <div style={{ width: 290 }}>
               <PartyScene className="h-auto w-full" accent={CORAL} transparent />
@@ -686,7 +688,7 @@ const PRINT_BANNERS: BannerDef[] = [
             <LightTagline size={72} />
           </div>
           <div className="mt-7">
-            <Attractions size={146} gap={22} labelSize={26} />
+            <AttractionGrid size={124} gapX={4} gapY={0} labelSize={22} cols={8} cell={140} />
           </div>
         </div>
 
@@ -738,27 +740,29 @@ const PRINT_BANNERS: BannerDef[] = [
         <Bunting top={0} count={28} />
 
         <div className="absolute flex items-stretch justify-between" style={{ left: 30, right: 30, top: 92, bottom: 184 }}>
-          {/* brand, attractions, opening date */}
-          <div className="flex flex-col items-center justify-between" style={{ width: 460 }}>
+          {/* brand, attractions */}
+          <div className="flex flex-col items-center justify-evenly" style={{ width: 465 }}>
             <div className="flex flex-col items-center">
               <KidsLogo jisi={112} />
               <div className="mt-1">
                 <LightTagline size={44} />
               </div>
             </div>
-            <AttractionGrid size={108} gapX={8} gapY={10} labelSize={21} cols={3} cell={148} />
-            <GrandOpeningRibbon size={25} />
+            <AttractionGrid size={118} gapX={8} gapY={12} labelSize={21} cols={3} cell={148} />
           </div>
 
           {/* prices and extras */}
-          <div className="flex flex-col items-stretch justify-evenly" style={{ width: 470 }}>
+          <div className="flex flex-col items-stretch justify-evenly" style={{ width: 465 }}>
             <div className="flex flex-col items-center">
+              <div className="mb-4">
+                <GrandOpeningRibbon size={22} />
+              </div>
               <div className="mb-3 rotate-[-2deg] rounded-full bg-sun px-6 py-1.5 font-display leading-tight text-ink shadow-xl" style={{ fontSize: 27 }}>
                 🎉 Opening offer prices
               </div>
               <div className="flex items-center" style={{ gap: 14 }}>
-                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={225} rotate={-6} />
-                <PriceBurst t={WEEKEND} color="#ffffff" size={225} rotate={5} />
+                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={215} rotate={-6} />
+                <PriceBurst t={WEEKEND} color="#ffffff" size={215} rotate={5} />
               </div>
             </div>
             <div className="flex flex-col" style={{ gap: 12 }}>
@@ -781,7 +785,7 @@ const PRINT_BANNERS: BannerDef[] = [
           </div>
 
           {/* parties */}
-          <div className="flex flex-col items-center justify-between" style={{ width: 460 }}>
+          <div className="flex flex-col items-center justify-evenly" style={{ width: 465 }}>
             <BirthdayBurst size={290} rotate={-4} />
             <div style={{ width: 310 }}>
               <PartyScene className="h-auto w-full" accent={CORAL} transparent />
