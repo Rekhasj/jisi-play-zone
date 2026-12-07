@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 import type { BannerDef } from "./Banners";
 import { GiftBox, TeddyBear } from "./ShopArt";
+import { JiSiKids } from "./Kids";
 import { JiSiWordmark } from "./Wordmark";
 
 // A4 drawn at 1080 px wide: 1 mm = 1080 / 210 px.
@@ -259,8 +260,9 @@ function ShopSticker() {
 function ShopMini() {
   return (
     <div className="absolute inset-[3px] flex overflow-hidden rounded-[12px] bg-white" style={{ border: "3px solid var(--color-grape)", outline: CUT, outlineOffset: 1 }}>
-      <div className="grid shrink-0 place-items-center bg-sun-soft" style={{ width: mm(11) }}>
-        <TeddyBear className="w-[88%]" />
+      {/* our two kids, the faces of JiSi */}
+      <div className="grid shrink-0 place-items-center bg-sun-soft" style={{ width: mm(13) }}>
+        <JiSiKids hd height={60} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-between px-2 pb-1.5 pt-2">
         <ShopName size={22} />
