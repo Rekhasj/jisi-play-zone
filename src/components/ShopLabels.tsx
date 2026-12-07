@@ -221,16 +221,23 @@ function ShopName({ size, shop = "var(--color-cherry)", jisi = "var(--color-grap
 
 const SHOP_LINE = "Toys · Stationery · Gifts";
 
-function ShopSticker() {
+// kind: a Toys / Stationery version (border in that colour, its name under JiSi Store). Without it: the all-shop line.
+function ShopSticker({ kind }: { kind?: Kind }) {
   return (
-    <div className="flex h-full overflow-hidden rounded-[18px] bg-white" style={{ border: "5px solid var(--color-grape)", outline: CUT, outlineOffset: 4 }}>
+    <div className="flex h-full overflow-hidden rounded-[18px] bg-white" style={{ border: `5px solid ${kind?.color ?? "var(--color-grape)"}`, outline: CUT, outlineOffset: 4 }}>
       <div className="grid shrink-0 place-items-center bg-sun-soft" style={{ width: mm(22) }}>
         <JiSiKids hd height={100} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-between px-4 pb-3 pt-4">
         <div>
           <ShopName size={34} />
-          <div className="mt-1 text-[14px] font-bold text-ink/60">{SHOP_LINE}</div>
+          {kind ? (
+            <div className="mt-1.5 font-display text-[24px] leading-none" style={{ color: kind.text }}>
+              {kind.name}
+            </div>
+          ) : (
+            <div className="mt-1 text-[14px] font-bold text-ink/60">{SHOP_LINE}</div>
+          )}
         </div>
         <Rupee size={60} line={110} />
       </div>
@@ -240,16 +247,23 @@ function ShopSticker() {
 
 // Mini sticker for small toys and stationery: 38.1 × 21.2 mm, laid out like the common
 // ready-cut "65 labels per A4" sticker sheets (5 across, 13 down), so it can also be printed on those.
-function ShopMini() {
+function ShopMini({ kind }: { kind?: Kind }) {
   return (
-    <div className="absolute inset-[3px] flex overflow-hidden rounded-[12px] bg-white" style={{ border: "3px solid var(--color-grape)", outline: CUT, outlineOffset: 1 }}>
+    <div className="absolute inset-[3px] flex overflow-hidden rounded-[12px] bg-white" style={{ border: `3px solid ${kind?.color ?? "var(--color-grape)"}`, outline: CUT, outlineOffset: 1 }}>
       {/* our two kids, the faces of JiSi */}
       <div className="grid shrink-0 place-items-center bg-sun-soft" style={{ width: mm(13) }}>
         <JiSiKids hd height={60} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-between px-2 pb-1.5 pt-2">
-        <ShopName size={22} />
-        <Rupee size={34} line={70} />
+        <div>
+          <ShopName size={22} />
+          {kind && (
+            <div className="mt-0.5 font-display text-[15px] leading-none" style={{ color: kind.text }}>
+              {kind.name}
+            </div>
+          )}
+        </div>
+        <Rupee size={kind ? 30 : 34} line={70} />
       </div>
     </div>
   );
@@ -444,6 +458,10 @@ export const SINGLE_LABELS: SingleLabel[] = [
   ...SHELF.map((k) => one(`shelf-${k.key}`, `Shelf Label ${k.name} - 190x85mm`, 190, 85, () => <ShelfLabel kind={k} />)),
   one("store-sticker", "JiSi Store Price Sticker - 60x35mm", 60, 35, () => <ShopSticker />),
   one("store-mini", "JiSi Store MINI Price Sticker - 38x21mm", 38, 21, () => <ShopMini />),
+  ...KINDS.slice(0, 2).flatMap((k) => [
+    one(`store-mini-${k.key}`, `JiSi Store SMALL ${k.name} - 38x21mm`, 38, 21, () => <ShopMini kind={k} />),
+    one(`store-medium-${k.key}`, `JiSi Store MEDIUM ${k.name} - 60x35mm`, 60, 35, () => <ShopSticker kind={k} />),
+  ]),
   one("store-tag", "JiSi Store Hang Tag - 60x125mm", 60, 125, () => <ShopTag />),
   one("store-board", "JiSi Store Counter Board - 190x130mm", 190, 130, () => <ShopBoard />),
 ];
