@@ -1428,10 +1428,10 @@ const PAMPHLETS: BannerDef[] = [
           <div className="mt-9">
             <Attractions size={128} gap={18} labelSize={24} />
           </div>
-          <div className="mt-10 rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl">
+          <div className="mt-12 rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl">
             🎉 Opening offer prices
           </div>
-          <div className="mt-2 flex items-center gap-5">
+          <div className="mt-7 flex items-center gap-5">
             <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={230} rotate={-6} />
             <PriceBurst t={WEEKEND} color="#ffffff" size={230} rotate={5} />
             <div className="flex flex-col gap-3 text-left">
@@ -1444,8 +1444,8 @@ const PAMPHLETS: BannerDef[] = [
               </div>
             </div>
           </div>
-          <div className="mt-4 text-[26px] font-bold">Open all 7 days · 🧦 Socks compulsory</div>
-          <div className="mt-5 flex rotate-[-2deg] items-center gap-4 rounded-[40px] bg-cherry px-9 py-3 shadow-xl">
+          <div className="mt-7 text-[26px] font-bold">Open all 7 days · 🧦 Socks compulsory</div>
+          <div className="mt-8 flex rotate-[-2deg] items-center gap-4 rounded-[40px] bg-cherry px-9 py-3 shadow-xl">
             <span className="text-[50px] leading-none">🎉</span>
             <span className="text-left">
               <span className="block font-display text-[42px] leading-none text-white">
