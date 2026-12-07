@@ -429,7 +429,7 @@ const RidesFeature = ({ size }: { size?: number }) => (
   />
 );
 const MemberFeature = ({ size }: { size?: number }) => (
-  <Feature size={size} art={<Trophy className="w-[78%]" />} title="Membership available" sub={`Fun Pass · Super Pass · Daily Play Pass`} />
+  <Feature size={size} art={<Trophy className="w-[78%]" />} title="Membership available" sub={MEMBERSHIPS.map((m) => m.name).join(" · ")} />
 );
 
 function QrMini({ size, light = false }: { size: number; light?: boolean }) {

@@ -118,9 +118,19 @@ export type Membership = {
   art: "rocket" | "trophy" | "sun"; // cartoon at the top of the card
   tone: "brand" | "navy" | "coral"; // accent colour of the card
   popular?: boolean;
+  hidden?: boolean; // true = kept here but not shown anywhere (set to false to bring it back)
   perks: string[];
 };
-export const MEMBERSHIPS: Membership[] = [
+const ALL_MEMBERSHIPS: Membership[] = [
+  {
+    name: "Starter Pass",
+    hours: 5,
+    validity: "3 months",
+    price: 1000,
+    art: "sun",
+    tone: "coral",
+    perks: ["Use your hours any day, Mon – Sun", "Free socks on first visit"],
+  },
   {
     name: "Fun Pass",
     hours: 10,
@@ -147,13 +157,14 @@ export const MEMBERSHIPS: Membership[] = [
     price: 3000,
     art: "sun",
     tone: "coral",
+    hidden: true, // paused for now; may come back later
     perks: ["1 visit every day, 1 hour each", "For one child only (not shareable)", "Free socks on first visit"],
   },
 ];
+export const MEMBERSHIPS = ALL_MEMBERSHIPS.filter((m) => !m.hidden);
 
 export const MEMBERSHIP_NOTES = [
-  "Fun Pass & Super Pass: use your hours any day, Monday to Sunday",
-  "Daily Play Pass: one 1-hour visit a day, for one child only; not shareable",
+  "Every pass: use your hours any day, Monday to Sunday",
   "Free socks on your first visit with every plan",
   "Show your membership card or registered number at the counter",
   "Unused hours expire after the validity period",
