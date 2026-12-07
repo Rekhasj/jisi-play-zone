@@ -599,7 +599,7 @@ const PRINT_BANNERS: BannerDef[] = [
         <SunRays />
         <Bunting top={0} count={32} />
 
-        <div className="absolute flex items-stretch justify-between" style={{ left: 40, right: 40, top: 72, bottom: 170 }}>
+        <div className="absolute flex items-stretch justify-between" style={{ left: 40, right: 40, top: 96, bottom: 192 }}>
           {/* brand, attractions, opening date */}
           <div className="flex flex-col items-center justify-between" style={{ width: 560 }}>
             <div className="flex flex-col items-center">
@@ -608,7 +608,7 @@ const PRINT_BANNERS: BannerDef[] = [
                 <LightTagline size={42} />
               </div>
             </div>
-            <AttractionGrid size={112} gapX={44} gapY={14} labelSize={23} />
+            <AttractionGrid size={106} gapX={44} gapY={10} labelSize={23} />
             <GrandOpeningRibbon size={27} />
           </div>
 
@@ -644,8 +644,8 @@ const PRINT_BANNERS: BannerDef[] = [
 
           {/* parties */}
           <div className="flex flex-col items-center justify-between" style={{ width: 520 }}>
-            <BirthdayBurst size={300} rotate={-4} />
-            <div style={{ width: 330 }}>
+            <BirthdayBurst size={275} rotate={-4} />
+            <div style={{ width: 290 }}>
               <PartyScene className="h-auto w-full" accent={CORAL} transparent />
             </div>
             <OccasionsCard size={18} />
@@ -724,7 +724,7 @@ const PRINT_BANNERS: BannerDef[] = [
         <SunRays />
         <Bunting top={0} count={28} />
 
-        <div className="absolute flex items-stretch justify-between" style={{ left: 30, right: 30, top: 66, bottom: 162 }}>
+        <div className="absolute flex items-stretch justify-between" style={{ left: 30, right: 30, top: 92, bottom: 184 }}>
           {/* brand, attractions, opening date */}
           <div className="flex flex-col items-center justify-between" style={{ width: 460 }}>
             <div className="flex flex-col items-center">
@@ -733,7 +733,7 @@ const PRINT_BANNERS: BannerDef[] = [
                 <LightTagline size={44} />
               </div>
             </div>
-            <AttractionGrid size={124} gapX={34} gapY={14} labelSize={23} />
+            <AttractionGrid size={116} gapX={34} gapY={12} labelSize={23} />
             <GrandOpeningRibbon size={25} />
           </div>
 
@@ -769,8 +769,8 @@ const PRINT_BANNERS: BannerDef[] = [
 
           {/* parties */}
           <div className="flex flex-col items-center justify-between" style={{ width: 460 }}>
-            <BirthdayBurst size={310} rotate={-4} />
-            <div style={{ width: 340 }}>
+            <BirthdayBurst size={290} rotate={-4} />
+            <div style={{ width: 310 }}>
               <PartyScene className="h-auto w-full" accent={CORAL} transparent />
             </div>
             <OccasionsCard size={17} />
