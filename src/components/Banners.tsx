@@ -525,37 +525,37 @@ const PRINT_BANNERS: BannerDef[] = [
         <Bunting top={0} count={32} />
 
         {/* left: brand, attractions, prices + rides/membership/shop/snacks */}
-        <div className="absolute left-12 top-[70px]">
+        <div className="absolute left-12 top-[66px]">
           <div className="flex items-end gap-12">
-            <KidsLogo jisi={124} />
+            <KidsLogo jisi={112} />
             <div className="pb-2">
-              <StackTagline size={54} />
+              <StackTagline size={50} />
             </div>
           </div>
-          <div className="mt-5">
-            <Attractions size={124} gap={24} labelSize={24} />
+          <div className="mt-4">
+            <Attractions size={120} gap={34} labelSize={24} />
           </div>
-          <div className="mt-7 flex items-center gap-6">
+          <div className="mt-5 flex items-center gap-10">
             <div className="flex flex-col items-center">
-              <div className="z-10 -mb-3 rotate-[-3deg] rounded-full bg-sun px-5 py-1 font-display text-[24px] leading-tight text-ink shadow-xl">
+              <div className="mb-3 rotate-[-2deg] rounded-full bg-sun px-6 py-1.5 font-display text-[26px] leading-tight text-ink shadow-xl">
                 🎉 Opening offer prices
               </div>
-              <div className="flex items-center gap-4">
-                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={215} rotate={-6} />
-                <PriceBurst t={WEEKEND} color="#ffffff" size={215} rotate={5} />
+              <div className="flex items-center gap-5">
+                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={225} rotate={-6} />
+                <PriceBurst t={WEEKEND} color="#ffffff" size={225} rotate={5} />
               </div>
             </div>
-            <div className="flex flex-col gap-2.5">
-              <RidesFeature size={0.7} />
-              <MemberFeature size={0.7} />
-              <InfoPill size={23}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
-              <InfoPill size={23}>🍿 Snack corner · 🧦 Socks compulsory</InfoPill>
+            <div className="flex flex-col gap-3">
+              <RidesFeature size={0.78} />
+              <MemberFeature size={0.78} />
+              <InfoPill size={26}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
+              <InfoPill size={26}>🍿 Snack corner · 🧦 Socks compulsory</InfoPill>
             </div>
           </div>
         </div>
 
         {/* right: parties */}
-        <div className="absolute right-10 top-[66px] flex w-[540px] flex-col items-center">
+        <div className="absolute right-[80px] top-[66px] flex w-[540px] flex-col items-center">
           <BirthdayBurst size={320} rotate={-4} />
           <div className="-mt-3 w-[330px]">
             <PartyScene className="h-auto w-full" accent={CORAL} transparent />
@@ -591,7 +591,7 @@ const PRINT_BANNERS: BannerDef[] = [
         </div>
 
         <div className="absolute inset-x-0 top-[585px] flex flex-col items-center">
-          <div className="z-10 -mb-2 rotate-[-2deg] rounded-full bg-sun px-7 py-1.5 font-display text-[32px] leading-tight text-ink shadow-xl">
+          <div className="mb-4 rotate-[-2deg] rounded-full bg-sun px-7 py-1.5 font-display text-[32px] leading-tight text-ink shadow-xl">
             🎉 Opening offer prices
           </div>
           <div className="flex justify-center gap-10">
@@ -600,7 +600,7 @@ const PRINT_BANNERS: BannerDef[] = [
           </div>
         </div>
 
-        <div className="absolute inset-x-0 top-[935px] flex flex-col items-center gap-3">
+        <div className="absolute inset-x-0 top-[965px] flex flex-col items-center gap-3">
           <div className="flex justify-center gap-4">
             <RidesFeature size={0.74} />
             <MemberFeature size={0.74} />
@@ -611,7 +611,7 @@ const PRINT_BANNERS: BannerDef[] = [
           </div>
         </div>
 
-        <div className="absolute inset-x-8 top-[1150px] flex items-center justify-between">
+        <div className="absolute inset-x-8 top-[1170px] flex items-center justify-between">
           <BirthdayBurst size={330} rotate={-4} />
           <div className="flex w-[620px] flex-col items-center">
             <div className="w-[400px]">
@@ -637,7 +637,7 @@ const PRINT_BANNERS: BannerDef[] = [
         <Bunting top={0} count={28} />
 
         {/* left: brand, attractions, prices + rides/membership/shop/snacks */}
-        <div className="absolute left-10 top-[100px]">
+        <div className="absolute left-10 top-[86px]">
           <div className="flex items-end gap-10">
             <KidsLogo jisi={128} />
             <div className="pb-2">
@@ -647,9 +647,9 @@ const PRINT_BANNERS: BannerDef[] = [
           <div className="mt-6">
             <Attractions size={120} gap={18} labelSize={22} />
           </div>
-          <div className="mt-9 flex items-center gap-5">
+          <div className="mt-6 flex items-center gap-6">
             <div className="flex flex-col items-center">
-              <div className="z-10 -mb-3 rotate-[-3deg] rounded-full bg-sun px-5 py-1 font-display text-[24px] leading-tight text-ink shadow-xl">
+              <div className="mb-3 rotate-[-2deg] rounded-full bg-sun px-5 py-1 font-display text-[24px] leading-tight text-ink shadow-xl">
                 🎉 Opening offer prices
               </div>
               <div className="flex items-center gap-3">
