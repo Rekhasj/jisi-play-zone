@@ -272,22 +272,19 @@ export function Footer() {
             A bright, safe and soft indoor play world in Kuppam, made for little explorers and their families.
           </p>
           <div className="mt-5 flex gap-3">
-            {[
-              { href: BUSINESS.facebook, label: "Facebook", bg: "bg-[#1877f2]", icon: "f" },
-              { href: BUSINESS.instagram, label: "Instagram", bg: "bg-grape", icon: "◎" },
-              { href: BUSINESS.youtube, label: "YouTube", bg: "bg-[#ff0000]", icon: "▶" },
-            ].map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className={`grid h-12 w-12 place-items-center rounded-full border-2 border-white text-lg font-bold ${s.bg} active:scale-90`}
-              >
-                {s.icon}
-              </a>
-            ))}
+            <a
+              href={BUSINESS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="grid h-12 w-12 place-items-center rounded-full border-2 border-white bg-[linear-gradient(45deg,#fd9a3c,#e1306c_50%,#833ab4)] text-white active:scale-90"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4.2" />
+                <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
             <a
               href={whatsAppLink("Hi JiSi Play Zone!")}
               target="_blank"

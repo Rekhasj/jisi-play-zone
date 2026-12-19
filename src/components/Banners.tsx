@@ -38,6 +38,8 @@ export const SIZES = {
   stickerFrame: { w: 1200, h: 1050, label: "Wall sticker · photo frame · 4 × 3.5 ft" },
   stickerHeight: { w: 500, h: 1200, label: "Wall sticker · height chart · 2.5 × 6 ft (true scale)" },
   a5: { w: 1080, h: 1527, label: "Pamphlet · A5 (148 × 210 mm)" },
+  sunboard: { w: 1200, h: 1200, label: "Sunboard · 2 × 2 ft" },
+  standee: { w: 1000, h: 2000, label: "Welcome standee · 2 × 4 ft" },
   a4: { w: 1080, h: 1527, label: "Flyer · A4 (210 × 297 mm)" },
 } as const;
 type Size = keyof typeof SIZES;
@@ -1394,7 +1396,7 @@ const BOARD_STRIP: BannerDef[] = [
 ];
 
 // Counter cards (A5) with a big QR: Google review, Instagram and WhatsApp share this one design.
-// QR images are in /public: qr-review.svg, qr-instagram.svg (our profile), qr-whatsapp.svg (invite link of our offers group:
+// QR images are in /public: qr-review.svg, qr-instagram.svg (www.jisiplayzone.com/instagram, which forwards to our profile), qr-whatsapp.svg (invite link of our offers group:
 // https://chat.whatsapp.com/Lqow5vG3e7SDAUIzUR0fQc - resetting the link in WhatsApp breaks the printed cards).
 type ScanCardProps = { title: string; badge: ReactNode; line: ReactNode; qr: string; alt: string; last: string; note: string; foot: string };
 
@@ -1480,7 +1482,7 @@ const SCAN_CARDS: BannerDef[] = [
         alt="QR code for JiSi Play Zone on Instagram"
         last="Tap Follow"
         note="See our fun moments, parties and offers 💛"
-        foot="Tag us in your play zone photos!"
+        foot="📸 Click a photo & tag us on Instagram!"
       />
     ),
   },
@@ -1604,6 +1606,167 @@ const NOTICES: BannerDef[] = [
         <div className="absolute inset-x-0 bottom-0 flex h-[86px] items-center justify-center bg-ink font-display text-[34px] text-white">
           Thank you for keeping every child safe 💛
         </div>
+      </Frame>
+    ),
+  },
+];
+
+// Entrance welcome standee (2 x 4 ft board with a back stand). The kids stand on the ground at the bottom,
+// so children can take photos beside them.
+const WELCOME_STEPS = [
+  { icon: "📝", title: "Check in", text: "at the counter", color: "var(--color-cherry)" },
+  { icon: "🧦", title: "Shoes off, socks on", text: "socks are compulsory", color: "var(--color-tangerine)" },
+  { icon: "🎈", title: "Play & have fun!", text: "enjoy your play time", color: "var(--color-grape)" },
+];
+
+const WELCOME: BannerDef[] = [
+  {
+    id: "welcome-standee",
+    title: "Welcome standee for the entrance · 2 × 4 ft",
+    size: "standee",
+    render: () => (
+      <Frame size="standee" still className="bg-gradient-to-b from-[var(--color-sky-soft)] to-[#a7ecdf]">
+        <div className="absolute inset-x-0 top-0 h-[800px] bg-gradient-to-b from-grape to-[#14b8a6]">
+          <SunRays />
+          <Bunting top={0} count={19} />
+          <svg viewBox="0 0 1000 70" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-[70px] w-full" aria-hidden>
+            <path d="M0 35 C 170 0, 330 70, 500 35 S 830 0, 1000 35 V70 H0 Z" fill="var(--color-sky-soft)" />
+          </svg>
+        </div>
+
+        <div className="absolute inset-x-0 top-[96px] flex flex-col items-center text-center">
+          <div className="font-display text-[112px] leading-none text-white [text-shadow:0_6px_0_rgb(18_53_91/0.3)]">Welcome to</div>
+          <div className="mt-[78px] font-display text-[300px] leading-[0.8] text-sun [text-shadow:0_10px_0_rgb(18_53_91/0.35)]">
+            <JiSiWordmark />
+          </div>
+          <div className="mt-[-8px] pl-[0.2em] text-[78px] font-extrabold uppercase leading-none tracking-[0.2em] text-white">Play Zone</div>
+          <div className="mt-[20px]">
+            <LightTagline size={54} />
+          </div>
+        </div>
+
+        <div className="absolute inset-x-[70px] top-[812px] flex flex-col gap-[16px]">
+          {WELCOME_STEPS.map((x, i) => (
+            <div key={x.title} className="flex h-[126px] items-center gap-6 rounded-full bg-white pl-[18px] pr-10 shadow-lg">
+              <div className="grid h-[102px] w-[102px] shrink-0 place-items-center rounded-full font-display text-[68px] leading-none text-white" style={{ background: x.color }}>
+                {i + 1}
+              </div>
+              <div className="flex-1">
+                <div className="font-display text-[60px] leading-none text-ink">{x.title}</div>
+                <div className="mt-1 text-[34px] font-semibold leading-none text-ink/75">{x.text}</div>
+              </div>
+              <div className="text-[76px] leading-none">{x.icon}</div>
+            </div>
+          ))}
+        </div>
+
+        <Star className="absolute left-[70px] top-[1400px] h-[64px] w-[64px]" />
+        <Star className="absolute right-[64px] top-[1410px] h-[52px] w-[52px]" color="var(--color-cherry)" />
+        <Star className="absolute left-[60px] top-[1640px] h-[46px] w-[46px]" color="var(--color-tangerine)" />
+        <Star className="absolute right-[70px] top-[1630px] h-[60px] w-[60px]" />
+        <svg viewBox="0 0 1000 330" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[270px] w-full" aria-hidden>
+          <path d="M0 90 C 250 0, 420 20, 560 60 S 860 110, 1000 40 V330 H0 Z" fill="#5fd38a" />
+          <path d="M0 170 C 220 110, 480 110, 640 150 S 900 190, 1000 150 V330 H0 Z" fill="var(--color-grass)" />
+        </svg>
+        <div className="absolute inset-x-0 bottom-[64px] flex justify-center">
+          <JiSiKids hd height={550} />
+        </div>
+        <div className="absolute inset-x-0 top-[1262px] flex justify-center">
+          <div className="flex items-center gap-4 rounded-full bg-ink px-9 py-4 font-display text-[42px] leading-none text-white shadow-lg">
+            📸 Click a photo &amp; tag us <InstagramIcon size={48} /> <span className="text-sun">{PRINT_LINKS.insta}</span>
+          </div>
+        </div>
+      </Frame>
+    ),
+  },
+];
+
+/* ---------- sunboards for the building (2 x 2 ft, English only): steps, parking, entrance, shoes, welcome ---------- */
+
+// dir: degrees to turn the arrow from pointing up (90 = right, -90 = left).
+function BigArrow({ size, dir }: { size: number; dir: number }) {
+  return (
+    <svg viewBox="0 0 400 400" width={size} height={size} style={{ transform: `rotate(${dir}deg)` }} aria-hidden>
+      <path d="M200 20 L375 205 H275 V380 H125 V205 H25 Z" fill="var(--color-cherry)" stroke="var(--color-cherry)" strokeWidth="26" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ParkingSign({ size }: { size: number }) {
+  return (
+    <div className="grid shrink-0 place-items-center rounded-[22%] bg-[#1d4ed8] font-display leading-none text-white" style={{ width: size, height: size, fontSize: size * 0.86 }}>
+      <span style={{ transform: "translateY(4%)" }}>P</span>
+    </div>
+  );
+}
+
+type SignProps = { art: ReactNode; title: string; sub: string; foot: string; foot2: string };
+
+function Sign({ art, title, sub, foot, foot2 }: SignProps) {
+  return (
+    <Frame size="sunboard" still className={PRINT_BG}>
+      <SunRays />
+      <Bunting top={0} count={23} />
+      <div className="absolute inset-x-0 top-[112px] flex flex-col items-center text-center">
+        <KidsLogo jisi={190} />
+      </div>
+      <div className="absolute inset-x-[70px] top-[350px] flex h-[640px] flex-col items-center justify-evenly rounded-[60px] bg-white text-center shadow-2xl">
+        <div className="flex h-[300px] items-center justify-center gap-[70px]">{art}</div>
+        <div>
+          <div className="whitespace-nowrap font-display leading-none text-ink" style={{ fontSize: title.length > 11 ? 150 : 160 }}>{title}</div>
+          <div className="mt-[16px] whitespace-nowrap font-display text-[66px] leading-[1.1] text-grape">{sub}</div>
+        </div>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 flex h-[170px] flex-col items-center justify-center gap-4 whitespace-nowrap bg-ink text-center font-display leading-none text-white">
+        <div className="text-[52px] text-sun">{foot}</div>
+        <div className="text-[42px]">{foot2}</div>
+      </div>
+    </Frame>
+  );
+}
+
+const PLACE_FOOT = { foot: "Kids play area · Party hall · Toys & gifts", foot2: "Open all 7 days · 10 AM – 8 PM" };
+const PARKING_FOOT = { foot: "Please park neatly & leave space for others", foot2: `Need help? Call ${BUSINESS.phoneDisplay}` };
+
+const SIGNS: (SignProps & { id: string })[] = [
+  { id: "sign-steps", art: <BigArrow size={300} dir={90} />, title: "First Floor", sub: "Please take the steps", ...PLACE_FOOT },
+  { id: "sign-entrance", art: <BigArrow size={300} dir={90} />, title: "Entrance", sub: "This way to the fun!", ...PLACE_FOOT },
+  { id: "sign-parking-here", art: <ParkingSign size={290} />, title: "Parking Here", sub: "For JiSi Play Zone visitors", ...PARKING_FOOT },
+  { id: "sign-parking-right", art: <><ParkingSign size={280} /><BigArrow size={280} dir={90} /></>, title: "Parking", sub: "For JiSi Play Zone visitors", ...PARKING_FOOT },
+  { id: "sign-parking-left", art: <><BigArrow size={280} dir={-90} /><ParkingSign size={280} /></>, title: "Parking", sub: "For JiSi Play Zone visitors", ...PARKING_FOOT },
+  { id: "sign-shoes", art: <span className="-rotate-[32deg] text-[280px] leading-none">👟</span>, title: "Shoes Here", sub: "Shoes off, socks on 🧦", foot: "Socks are compulsory in the play area", foot2: "No socks? Buy them at the counter" },
+];
+
+const SIGN_BOARDS: BannerDef[] = [
+  ...SIGNS.map(({ id, ...x }): BannerDef => ({ id, title: `Sunboard · ${id.replace("sign-", "").replace("-", " ")} · 2 × 2 ft`, size: "sunboard", render: () => <Sign {...x} /> })),
+  {
+    id: "sign-welcome",
+    title: "Sunboard · welcome · 2 × 2 ft",
+    size: "sunboard",
+    render: () => (
+      <Frame size="sunboard" still className="bg-gradient-to-b from-grape to-[#14b8a6]">
+        <SunRays />
+        <Bunting top={0} count={23} />
+        <div className="absolute inset-x-0 top-[78px] flex flex-col items-center text-center">
+          <div className="font-display text-[108px] leading-none text-white [text-shadow:0_6px_0_rgb(18_53_91/0.3)]">Welcome to</div>
+          <div className="mt-[62px] font-display text-[250px] leading-[0.8] text-sun [text-shadow:0_10px_0_rgb(18_53_91/0.35)]">
+            <JiSiWordmark />
+          </div>
+          <div className="mt-[-4px] pl-[0.2em] text-[66px] font-extrabold uppercase leading-none tracking-[0.2em] text-white">Play Zone</div>
+          <div className="mt-[18px]">
+            <LightTagline size={52} />
+          </div>
+        </div>
+        <svg viewBox="0 0 1000 330" preserveAspectRatio="none" className="absolute inset-x-0 bottom-[110px] h-[210px] w-full" aria-hidden>
+          <path d="M0 90 C 250 0, 420 20, 560 60 S 860 110, 1000 40 V330 H0 Z" fill="#5fd38a" />
+          <path d="M0 170 C 220 110, 480 110, 640 150 S 900 190, 1000 150 V330 H0 Z" fill="var(--color-grass)" />
+        </svg>
+        <Star className="absolute left-[180px] top-[740px] h-[80px] w-[80px]" />
+        <Star className="absolute right-[190px] top-[750px] h-[64px] w-[64px]" color="var(--color-cherry)" />
+        <div className="absolute inset-x-0 bottom-[128px] flex justify-center">
+          <JiSiKids hd height={440} />
+        </div>
+        <div className="absolute inset-x-0 bottom-0 flex h-[110px] items-center justify-center bg-ink font-display text-[62px] leading-none text-sun">Let the fun begin! 🎈</div>
       </Frame>
     ),
   },
@@ -2177,6 +2340,8 @@ export const BANNERS: BannerDef[] = [
   ...PRINT_BANNERS,
   ...SCAN_CARDS,
   ...NOTICES,
+  ...WELCOME,
+  ...SIGN_BOARDS,
   ...BOARD_STRIP,
   ...VISITING_CARD,
   ...MEMBER_CARD,
