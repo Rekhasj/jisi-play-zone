@@ -115,7 +115,7 @@ export function FAQ() {
 const PURPOSES = [
   { label: "Play time", icon: "🛝" },
   ...BIRTHDAY_OPTIONS.map((p) => ({ label: `Party – ${p.name}`, icon: "🎂" })),
-  { label: "Membership", icon: "💳" },
+  // { label: "Membership", icon: "💳" }, // hidden for now
   { label: "Other question", icon: "💬" },
 ];
 

@@ -363,7 +363,8 @@ export function BridgeScene({ className = "" }: { className?: string }) {
 }
 
 /** Kid on a swing next to a hanging punching bag. */
-export function SwingScene({ className = "" }: { className?: string }) {
+// bag={false}: two kids on swings, no punching bag (used where punching bags has its own icon).
+export function SwingScene({ className = "", bag = true }: { className?: string; bag?: boolean }) {
   return (
     <svg viewBox="0 0 220 140" className={className} aria-hidden>
       <path d="M12 72 Q8 20 74 14 Q146 4 194 26 Q220 50 206 96 Q190 134 112 134 Q24 134 12 72 Z" fill="#fff6dc" />
@@ -384,13 +385,129 @@ export function SwingScene({ className = "" }: { className?: string }) {
         <path d="M71 76 L64 70 M89 76 L96 70" stroke={SKIN} strokeWidth="3.5" strokeLinecap="round" />
         <path d="M74 96 L68 112 M86 96 L92 112" stroke={SKIN} strokeWidth="3.5" strokeLinecap="round" />
       </g>
-      {/* punching bag */}
-      <path d="M152 29 V46" stroke={INK} strokeWidth="2.5" />
-      <rect x="138" y="44" width="28" height="58" rx="13" fill="var(--color-cherry)" />
-      <rect x="138" y="58" width="28" height="6" fill="var(--color-cherry-dark)" opacity=".6" />
-      <rect x="138" y="82" width="28" height="6" fill="var(--color-cherry-dark)" opacity=".6" />
-      <path d="M126 66 l-8 -2 M126 76 l-9 2" stroke="var(--color-sun-dark)" strokeWidth="2.5" strokeLinecap="round" />
+      {bag ? (
+        <>
+          {/* punching bag */}
+          <path d="M152 29 V46" stroke={INK} strokeWidth="2.5" />
+          <rect x="138" y="44" width="28" height="58" rx="13" fill="var(--color-cherry)" />
+          <rect x="138" y="58" width="28" height="6" fill="var(--color-cherry-dark)" opacity=".6" />
+          <rect x="138" y="82" width="28" height="6" fill="var(--color-cherry-dark)" opacity=".6" />
+          <path d="M126 66 l-8 -2 M126 76 l-9 2" stroke="var(--color-sun-dark)" strokeWidth="2.5" strokeLinecap="round" />
+        </>
+      ) : (
+        /* second swing with a girl, swinging the other way */
+        <g className="animate-wiggle" style={{ transformOrigin: "146px 28px", animationDirection: "reverse" }}>
+          <path d="M132 28 L126 92 M160 28 L166 92" stroke={INK} strokeWidth="2" />
+          <rect x="120" y="90" width="52" height="7" rx="3.5" fill="var(--color-sky)" />
+          <circle cx="146" cy="60" r="10" fill={SKIN} />
+          <path d="M136 58 Q146 46 156 58 Z" fill="#7c4a21" />
+          <circle cx="135" cy="57" r="3.5" fill="#7c4a21" />
+          <circle cx="157" cy="57" r="3.5" fill="#7c4a21" />
+          <circle cx="143" cy="61" r="1.4" fill={INK} />
+          <circle cx="149" cy="61" r="1.4" fill={INK} />
+          <path d="M143 66 Q146 68 149 66" stroke={INK} strokeWidth="1.4" fill="none" strokeLinecap="round" />
+          <path d="M137 72 Q146 68 155 72 L158 90 L134 90 Z" fill="var(--color-cherry)" />
+          <path d="M137 76 L130 70 M155 76 L162 70" stroke={SKIN} strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M140 96 L134 112 M152 96 L158 112" stroke={SKIN} strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+      )}
       <rect x="30" y="124" width="160" height="8" rx="4" fill="var(--color-brand-100)" />
+    </svg>
+  );
+}
+
+/** Swings without the punching bag, since punching bags has its own cartoon. */
+export function SwingsOnlyScene({ className = "" }: { className?: string }) {
+  return <SwingScene className={className} bag={false} />;
+}
+
+/** Punching bags: a kid in boxing gloves punching a hanging bag, with a second bag beside it. */
+export function PunchingBagScene({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 140" className={className} aria-hidden>
+      <path d="M12 72 Q8 20 74 14 Q146 4 194 26 Q220 50 206 96 Q190 134 112 134 Q24 134 12 72 Z" fill="#fff1ec" />
+      <rect x="24" y="18" width="172" height="9" rx="4.5" fill="var(--color-grape)" />
+      <rect x="186" y="22" width="9" height="108" rx="4" fill="var(--color-grape)" />
+      <g className="animate-wiggle" style={{ transformOrigin: "138px 26px" }}>
+        <path d="M138 26 V40" stroke={INK} strokeWidth="2.5" />
+        <rect x="120" y="38" width="36" height="72" rx="17" fill="var(--color-cherry)" />
+        <rect x="120" y="54" width="36" height="7" fill="var(--color-cherry-dark)" opacity=".6" />
+        <rect x="120" y="86" width="36" height="7" fill="var(--color-cherry-dark)" opacity=".6" />
+        <ellipse cx="130" cy="50" rx="4" ry="8" fill="#fff" opacity=".35" />
+      </g>
+      <path d="M172 26 V44" stroke={INK} strokeWidth="2" />
+      <rect x="164" y="42" width="16" height="36" rx="8" fill="var(--color-sky)" />
+      <rect x="164" y="54" width="16" height="4" fill="var(--color-grape)" opacity=".35" />
+      <path d="M112 62 l-8 -4 M110 72 h-10 M112 82 l-8 4" stroke="var(--color-sun-dark)" strokeWidth="3" strokeLinecap="round" />
+      <g className="animate-bob">
+        <circle cx="66" cy="56" r="12" fill={SKIN} />
+        <path d="M54 53 Q66 38 78 53 Z" fill={INK} />
+        <rect x="54" y="48" width="24" height="4" rx="2" fill="var(--color-sky)" />
+        <circle cx="62" cy="57" r="1.6" fill={INK} />
+        <circle cx="70" cy="57" r="1.6" fill={INK} />
+        <path d="M62 62 Q66 65 70 62" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        <path d="M54 70 Q66 64 78 70 L78 96 L54 96 Z" fill="var(--color-sun)" />
+        <path d="M76 74 L96 70" stroke={SKIN} strokeWidth="4.5" strokeLinecap="round" />
+        <circle cx="102" cy="69" r="8" fill="var(--color-cherry-dark)" />
+        <circle cx="99" cy="66" r="2.5" fill="#fff" opacity=".4" />
+        <path d="M58 76 L64 66" stroke={SKIN} strokeWidth="4.5" strokeLinecap="round" />
+        <circle cx="66" cy="66" r="6.5" fill="var(--color-cherry-dark)" />
+        <path d="M58 96 L54 116 M74 96 L80 116" stroke="var(--color-grape)" strokeWidth="5" strokeLinecap="round" />
+      </g>
+      <rect x="30" y="124" width="160" height="8" rx="4" fill="var(--color-brand-100)" />
+    </svg>
+  );
+}
+
+/** Caterpillar: a big soft-play caterpillar with a kid riding on its back, plus a few toys ("& many more"). */
+export function CaterpillarScene({ className = "" }: { className?: string }) {
+  const segs: [number, number, string][] = [
+    [52, 96, "#34c78a"],
+    [78, 90, "var(--color-sun)"],
+    [104, 94, "#34c78a"],
+    [130, 90, "var(--color-sun)"],
+  ];
+  return (
+    <svg viewBox="0 0 220 140" className={className} aria-hidden>
+      <path d="M12 72 Q8 20 74 14 Q146 4 194 26 Q220 50 206 96 Q190 134 112 134 Q24 134 12 72 Z" fill="#effbe9" />
+      {/* body segments with little feet */}
+      {segs.map(([x, y, c], i) => (
+        <g key={i}>
+          <path d={`M${x - 6} ${y + 18} v8 M${x + 6} ${y + 18} v8`} stroke="var(--color-grass-dark)" strokeWidth="4" strokeLinecap="round" />
+          <circle cx={x} cy={y} r="20" fill={c} />
+          <circle cx={x - 6} cy={y - 8} r="5" fill="#fff" opacity=".35" />
+        </g>
+      ))}
+      {/* head */}
+      <circle cx="160" cy="78" r="24" fill="#34c78a" />
+      <path d="M150 56 Q144 40 136 36 M170 56 Q176 40 184 36" stroke="var(--color-grass-dark)" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <circle cx="136" cy="36" r="4.5" fill="var(--color-cherry)" />
+      <circle cx="184" cy="36" r="4.5" fill="var(--color-cherry)" />
+      <circle cx="152" cy="76" r="4" fill="#fff" />
+      <circle cx="168" cy="76" r="4" fill="#fff" />
+      <circle cx="153" cy="77" r="2" fill={INK} />
+      <circle cx="169" cy="77" r="2" fill={INK} />
+      <path d="M151 88 Q160 96 169 88" stroke={INK} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      <circle cx="146" cy="86" r="3.5" fill="var(--color-cherry)" opacity=".45" />
+      <circle cx="174" cy="86" r="3.5" fill="var(--color-cherry)" opacity=".45" />
+      {/* kid riding */}
+      <g className="animate-bob">
+        <circle cx="90" cy="44" r="10" fill={SKIN} />
+        <path d="M80 42 Q90 30 100 42 Z" fill={INK} />
+        <circle cx="87" cy="45" r="1.4" fill={INK} />
+        <circle cx="93" cy="45" r="1.4" fill={INK} />
+        <path d="M87 49 Q90 52 93 49" stroke={INK} strokeWidth="1.4" fill="none" strokeLinecap="round" />
+        <path d="M82 56 Q90 52 98 56 L98 72 L82 72 Z" fill="var(--color-sky)" />
+        <path d="M82 58 L72 46 M98 58 L108 46" stroke={SKIN} strokeWidth="3.5" strokeLinecap="round" />
+      </g>
+      {/* "and more" toys */}
+      <g className="animate-float">
+        <circle cx="34" cy="44" r="7" fill="var(--color-cherry)" />
+        <rect x="186" y="104" width="14" height="14" rx="3" fill="var(--color-sky)" />
+        <path d="M193 104 v14 M186 111 h14" stroke="#fff" strokeWidth="1.5" />
+        <path d="M44 24 l2 5 5 1 -4 3 1 5 -4 -3 -4 3 1 -5 -4 -3 5 -1 Z" fill="var(--color-sun)" />
+      </g>
+      <rect x="22" y="124" width="176" height="6" rx="3" fill="var(--color-brand-100)" />
     </svg>
   );
 }
@@ -441,6 +558,63 @@ export function RolePlayScene({ className = "" }: { className?: string }) {
   );
 }
 
+/** School trip: a yellow school bus full of waving kids arriving at the play zone. */
+export function SchoolTripScene({ className = "" }: { className?: string }) {
+  const kids: [number, string][] = [
+    [52, INK],
+    [80, "#7c4a21"],
+    [108, INK],
+    [136, "#7c4a21"],
+  ];
+  return (
+    <svg viewBox="0 0 220 140" className={className} aria-hidden>
+      <path d="M14 74 Q8 22 72 14 Q150 4 196 30 Q220 54 204 98 Q186 136 110 134 Q22 134 14 74 Z" fill="var(--color-sun-soft)" />
+      {/* bunting */}
+      <path d="M30 22 Q110 40 190 22" stroke="var(--color-grape)" strokeWidth="1.5" fill="none" />
+      {[46, 70, 94, 118, 142, 166].map((x, i) => (
+        <path key={x} d={`M${x - 6} ${26 + (i === 0 || i === 5 ? 0 : 3)} L${x + 6} ${26 + (i === 0 || i === 5 ? 0 : 3)} L${x} ${38 + (i === 0 || i === 5 ? 0 : 3)} Z`} fill={COLORS[i % COLORS.length]} />
+      ))}
+      <g className="animate-bob">
+        {/* bus body */}
+        <rect x="30" y="50" width="160" height="58" rx="12" fill="var(--color-sun)" />
+        <path d="M172 50 H178 Q190 50 190 62 V96 H172 Z" fill="var(--color-sun-dark)" />
+        <rect x="30" y="92" width="160" height="6" fill="var(--color-cherry)" />
+        {/* windows with kids */}
+        {kids.map(([x, hair], i) => (
+          <g key={x}>
+            <rect x={x - 12} y="58" width="24" height="24" rx="4" fill="var(--color-sky-soft)" />
+            <circle cx={x} cy="72" r="7" fill={SKIN} />
+            <path d={`M${x - 7} 70 Q${x} 60 ${x + 7} 70 Z`} fill={hair} />
+            <circle cx={x - 2.5} cy="72" r="1.1" fill={INK} />
+            <circle cx={x + 2.5} cy="72" r="1.1" fill={INK} />
+            <path d={`M${x - 2.5} 75.5 Q${x} 77.5 ${x + 2.5} 75.5`} stroke={INK} strokeWidth="1.1" fill="none" strokeLinecap="round" />
+            {i % 2 === 0 && <path d={`M${x + 7} 78 L${x + 10} 66`} stroke={SKIN} strokeWidth="3" strokeLinecap="round" />}
+          </g>
+        ))}
+        {/* driver window and door */}
+        <rect x="156" y="58" width="22" height="24" rx="4" fill="var(--color-sky-soft)" />
+        <rect x="160" y="84" width="4" height="6" rx="1" fill="var(--color-grape)" />
+        <circle cx="186" cy="88" r="3" fill="#fff" />
+        <text x="96" y="105" textAnchor="middle" fontSize="7" fontWeight="800" fill={INK} fontFamily="system-ui">
+          SCHOOL TRIP
+        </text>
+      </g>
+      {/* wheels */}
+      {[62, 156].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="110" r="11" fill={INK} />
+          <circle cx={x} cy="110" r="4.5" fill="#cbd5e1" />
+        </g>
+      ))}
+      <rect x="14" y="121" width="192" height="4" rx="2" fill="var(--color-brand-100)" />
+      <g className="animate-float">
+        <circle cx="200" cy="44" r="7" fill="var(--color-cherry)" />
+        <path d="M200 51 Q203 60 199 68" stroke="var(--color-grape)" strokeWidth="1" fill="none" />
+      </g>
+    </svg>
+  );
+}
+
 /** Balloon arch decoration over a party backdrop. */
 export function BalloonArchScene({ className = "", accent = "var(--color-sky)" }: { className?: string; accent?: string }) {
   const arch: [number, number, string][] = [];
@@ -486,7 +660,10 @@ export const SCENES = {
   tunnel: TunnelSlideScene,
   foampit: FoamPitScene,
   bridge: BridgeScene,
-  swing: SwingScene,
+  swing: SwingsOnlyScene,
+  punchingbag: PunchingBagScene,
+  caterpillar: CaterpillarScene,
   roleplay: RolePlayScene,
+  schooltrip: SchoolTripScene,
 } as const;
 export type SceneKey = keyof typeof SCENES;

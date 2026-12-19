@@ -95,7 +95,7 @@ export default function Header() {
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
             <Logo light />
             <nav className="hidden items-center gap-4 lg:flex">
-              {NAV_LINKS.slice(1, 8).map((l) => (
+              {NAV_LINKS.filter((l) => l.href !== "#home" && l.href !== "#book").map((l) => (
                 <a key={l.href} href={l.href} className="font-semibold text-white/90 transition hover:text-sun">
                   {l.label}
                 </a>

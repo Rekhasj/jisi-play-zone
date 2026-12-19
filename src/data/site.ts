@@ -38,12 +38,12 @@ export const NAV_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About Us" },
   { href: "#attractions", label: "Attractions" },
-  { href: "#membership", label: "Membership" },
+  // { href: "#membership", label: "Membership" }, // hidden for now
   { href: "#pricing", label: "Pricing" },
   { href: "#birthday", label: "Parties" },
   { href: "#shop", label: "Shop" },
   { href: "#gallery", label: "Gallery" },
-  { href: "#testimonials", label: "Testimonials" },
+  // { href: "#testimonials", label: "Testimonials" }, // hidden until after the opening
   { href: "#book", label: "Contact Us" },
 ];
 
@@ -87,8 +87,12 @@ export const ATTRACTIONS: {
   { emoji: "🌀", name: "Spiral Slide", text: "Twist and whoosh down the big spiral slide.", scene: "tunnel" },
   { emoji: "🟨", name: "Foam Pit", text: "Jump into a pit full of soft foam cubes.", scene: "foampit" },
   { emoji: "🌉", name: "Bridges & Tunnel", text: "Cross the V-bridge and suspension bridge, then crawl through the tunnel.", scene: "bridge" },
-  { emoji: "🥊", name: "Swings & Punching Bags", text: "Swing high and punch away on the play platforms.", scene: "swing" },
-  { emoji: "🍳", name: "Role Play: Kitchen & Hospital", text: "Cook pretend meals and play doctor in our mini kitchen and hospital.", scene: "roleplay" },
+  { emoji: "🎠", name: "Swings", text: "Swing high and feel the breeze with your friends.", scene: "swing" },
+  { emoji: "🥊", name: "Punching Bags", text: "Punch, push and burn off all that energy on soft hanging bags.", scene: "punchingbag" },
+  { emoji: "🐛", name: "Caterpillar", text: "Climb and play on our big, friendly caterpillar.", scene: "caterpillar" },
+  // Role Play is hidden for now: remove the "//" below to show it on the website again.
+  // { emoji: "🍳", name: "Role Play: Kitchen & Hospital", text: "Cook pretend meals and play doctor in our mini kitchen and hospital.", scene: "roleplay" },
+  { emoji: "🚌", name: "School & Group Trips", text: "Bring your class for a fun, safe morning of play. Special group prices for schools.", scene: "schooltrip" },
 ];
 
 // Play time prices (per child, per session).
