@@ -83,7 +83,7 @@ export const ATTRACTIONS: {
   { emoji: "🛝", name: "Giant Slides", text: "Twisty and wave slides into the ball pit.", scene: "slide" },
   { emoji: "🤸", name: "Trampoline", text: "Bounce high in a fully netted trampoline.", scene: "trampoline" },
   { emoji: "🧗", name: "Soft Climbing", text: "Padded climbing wall and rope nets.", scene: "climb" },
-  { emoji: "🏖️", name: "Sandpit", text: "Dig, build sandcastles and play with buckets & spades.", scene: "sandpit" },
+  { emoji: "🏖️", name: "Sandpit", text: "Scoop, pour and dig in natural ragi grains with buckets & spades.", scene: "sandpit" },
   { emoji: "🌀", name: "Spiral Slide", text: "Twist and whoosh down the big spiral slide.", scene: "tunnel" },
   { emoji: "🟨", name: "Foam Pit", text: "Jump into a pit full of soft foam cubes.", scene: "foampit" },
   { emoji: "🌉", name: "Bridges & Tunnel", text: "Cross the V-bridge and suspension bridge, then crawl through the tunnel.", scene: "bridge" },

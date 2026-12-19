@@ -1393,59 +1393,221 @@ const BOARD_STRIP: BannerDef[] = [
   },
 ];
 
-// Counter card (A5): "Scan & rate us on Google" with the review QR (/public/qr-review.svg).
-const REVIEW_CARD: BannerDef[] = [
+// Counter cards (A5) with a big QR: Google review, Instagram and WhatsApp share this one design.
+// QR images are in /public: qr-review.svg, qr-instagram.svg (our profile), qr-whatsapp.svg (invite link of our offers group:
+// https://chat.whatsapp.com/Lqow5vG3e7SDAUIzUR0fQc - resetting the link in WhatsApp breaks the printed cards).
+type ScanCardProps = { title: string; badge: ReactNode; line: ReactNode; qr: string; alt: string; last: string; note: string; foot: string };
+
+function ScanCard({ title, badge, line, qr, alt, last, note, foot }: ScanCardProps) {
+  return (
+    <Frame size="a5" still className="bg-gradient-to-b from-[var(--color-sky-soft)] via-[var(--color-lilac)] to-[var(--color-sun-soft)]">
+      <div className="absolute inset-0 bg-confetti opacity-40" />
+      {/* teal top with logo */}
+      <div className="absolute inset-x-0 top-0 h-[430px] bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky)]">
+        <Bunting top={0} count={20} />
+        <div className="absolute inset-x-0 top-[110px] flex flex-col items-center">
+          <KidsLogo jisi={130} />
+          <div className="mt-4">
+            <LightTagline size={44} />
+          </div>
+        </div>
+        <svg viewBox="0 0 1080 60" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-[60px] w-full" aria-hidden>
+          <path d="M0 30 C 180 0, 360 60, 540 30 S 900 0, 1080 30 V60 H0 Z" fill="var(--color-sky-soft)" />
+        </svg>
+      </div>
+
+      <div className="absolute inset-x-0 top-[470px] flex flex-col items-center text-center">
+        <div className="font-display text-[68px] leading-none text-ink">{title}</div>
+        <div className="mt-4 flex h-[64px] items-center justify-center">{badge}</div>
+        <div className="mt-6 font-display text-[50px] leading-tight text-grape">
+          {line}
+        </div>
+
+        <div className="mt-8 rounded-[44px] border-[8px] border-grape bg-white p-7 shadow-xl">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={qr} alt={alt} style={{ width: 420, height: 420 }} />
+        </div>
+
+        <div className="mt-8 flex items-center gap-4 text-[30px] font-bold text-ink/80">
+          <span>📷 Open camera</span>
+          <span className="text-grape">→</span>
+          <span>Scan</span>
+          <span className="text-grape">→</span>
+          <span>{last}</span>
+        </div>
+        <div className="mt-5 text-[30px] font-semibold text-ink/70">{note}</div>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 flex h-[86px] items-center justify-center bg-grape font-display text-[34px] text-white">
+        {foot}
+      </div>
+    </Frame>
+  );
+}
+
+const SCAN_CARDS: BannerDef[] = [
   {
     id: "review-card",
     title: "Counter card · Google review · A5",
     size: "a5",
     render: () => (
-      <Frame size="a5" still className="bg-gradient-to-b from-[var(--color-sky-soft)] via-[var(--color-lilac)] to-[var(--color-sun-soft)]">
-        <div className="absolute inset-0 bg-confetti opacity-40" />
-        {/* teal top with logo */}
-        <div className="absolute inset-x-0 top-0 h-[430px] bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky)]">
+      <ScanCard
+        title="Had fun today?"
+        badge={<span className="text-[64px] leading-none tracking-[0.12em] text-sun [text-shadow:0_3px_0_rgb(18_53_91/0.2)]">★★★★★</span>}
+        line={<>Scan &amp; rate us on <span className="text-cherry">Google</span></>}
+        qr="/qr-review.svg"
+        alt="QR code to rate JiSi Play Zone on Google"
+        last="Tap ⭐"
+        note="It takes less than a minute. Thank you! 💛"
+        foot="Your review helps other parents find us"
+      />
+    ),
+  },
+  {
+    id: "instagram-card",
+    title: "Counter card · Instagram · A5",
+    size: "a5",
+    render: () => (
+      <ScanCard
+        title="Join the fun!"
+        badge={
+          <span className="flex items-center gap-4 font-display text-[44px] leading-none text-ink">
+            <InstagramIcon size={64} /> {PRINT_LINKS.insta}
+          </span>
+        }
+        line={<>Scan &amp; follow us on <span className="text-cherry">Instagram</span></>}
+        qr="/qr-instagram.svg"
+        alt="QR code for JiSi Play Zone on Instagram"
+        last="Tap Follow"
+        note="See our fun moments, parties and offers 💛"
+        foot="Tag us in your play zone photos!"
+      />
+    ),
+  },
+  {
+    id: "whatsapp-card",
+    title: "Counter card · WhatsApp · A5",
+    size: "a5",
+    render: () => (
+      <ScanCard
+        title="Want our best offers?"
+        badge={
+          <span className="flex items-center gap-4 font-display text-[44px] leading-none text-ink">
+            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-[#25d366] text-white">
+              <WhatsAppIcon className="h-10 w-10" />
+            </span>
+            {BUSINESS.phoneDisplay}
+          </span>
+        }
+        line={<>Scan &amp; join our <span className="text-cherry">WhatsApp group</span> for offers</>}
+        qr="/qr-whatsapp.svg"
+        alt="QR code to join the JiSi Play Zone WhatsApp offers group"
+        last="Tap Join"
+        note="Be the first to hear about offers and events 💛"
+        foot="Offers · Parties · Bookings · Questions"
+      />
+    ),
+  },
+];
+
+
+// Wall notice (A3, also fine at A4): rules for parents, kids and school groups. Keep in step with RULES in data/site.ts.
+const NOTICE = {
+  must: [
+    { icon: "🧦", title: "Socks compulsory", text: "For every child. Bring your own or buy at the counter." },
+    { icon: "👶", title: "Diaper compulsory", text: "For kids under 3. Diapers available at the counter." },
+  ],
+  parents: [
+    ["👀", "Stay with kids under 3 at all times"],
+    ["🏖️", "Watch little ones at the sandpit"],
+    ["👟", "No shoes in the play area"],
+    ["🍿", "No food or drinks in the play area"],
+    ["🤒", "Unwell? Please visit another day"],
+    ["💍", "Remove sharp items and jewellery"],
+    ["🎒", "Please look after your belongings"],
+  ],
+  kids: [
+    ["🤝", "Be kind: no pushing or rough play"],
+    ["🛝", "One at a time on the slides"],
+    ["⬇️", "Slide sitting down, feet first"],
+    ["🏖️", "Keep the ragi inside the sandpit"],
+    ["🚫", "No ragi in mouth, nose or ears"],
+    ["🧸", "Use the toys gently and share"],
+    ["🙋", "Need help? Tell our staff"],
+  ],
+  school: [
+    ["👩‍🏫", "Teachers stay with their students"],
+    ["🧦", "Socks for every student"],
+    ["📅", "Book your date in advance"],
+    ["🚶", "Enter and leave in a line"],
+  ],
+};
+
+function NoticeList({ title, color, items, cols = 1 }: { title: string; color: string; items: string[][]; cols?: 1 | 2 }) {
+  return (
+    <div className="min-w-0 flex-1 overflow-hidden rounded-[36px] bg-white shadow-lg">
+      <div className="px-7 py-3 font-display text-[36px] leading-none text-white" style={{ background: color }}>
+        {title}
+      </div>
+      <ul className={`grid gap-x-6 gap-y-5 px-5 py-6 ${cols === 2 ? "grid-cols-2" : ""}`}>
+        {items.map(([icon, text]) => (
+          <li key={text} className="flex items-center gap-3 text-[25px] font-semibold leading-tight text-ink">
+            <span className="w-9 shrink-0 text-center text-[30px] leading-none">{icon}</span>
+            {text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const NOTICES: BannerDef[] = [
+  {
+    id: "notice-rules",
+    title: "Wall notice · rules for parents, kids and school groups · A3",
+    size: "a4",
+    render: () => (
+      <Frame size="a4" still className="bg-gradient-to-b from-[var(--color-sky-soft)] via-[var(--color-lilac)] to-[var(--color-sun-soft)]">
+        <div className="absolute inset-x-0 top-0 h-[336px] bg-gradient-to-b from-grape to-[#14b8a6]">
+          <SunRays />
           <Bunting top={0} count={20} />
-          <div className="absolute inset-x-0 top-[110px] flex flex-col items-center">
-            <KidsLogo jisi={130} />
-            <div className="mt-4">
-              <LightTagline size={44} />
+          <div className="absolute inset-x-0 top-[92px] flex flex-col items-center">
+            <KidsLogo jisi={104} />
+            <div className="mt-5 font-display text-[66px] leading-none text-white [text-shadow:0_4px_0_rgb(18_53_91/0.3)]">
+              Please read before you <span className="text-sun">play!</span>
             </div>
           </div>
-          <svg viewBox="0 0 1080 60" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-[60px] w-full" aria-hidden>
-            <path d="M0 30 C 180 0, 360 60, 540 30 S 900 0, 1080 30 V60 H0 Z" fill="var(--color-sky-soft)" />
-          </svg>
         </div>
 
-        <div className="absolute inset-x-0 top-[470px] flex flex-col items-center text-center">
-          <div className="font-display text-[68px] leading-none text-ink">Had fun today?</div>
-          <div className="mt-4 text-[64px] leading-none tracking-[0.12em] text-sun [text-shadow:0_3px_0_rgb(18_53_91/0.2)]">★★★★★</div>
-          <div className="mt-6 font-display text-[50px] leading-tight text-grape">
-            Scan &amp; rate us on <span className="text-cherry">Google</span>
+        <div className="absolute inset-x-[48px] bottom-[86px] top-[336px] flex flex-col justify-evenly">
+          <div className="flex gap-6">
+            {NOTICE.must.map((m) => (
+              <div key={m.title} className="flex min-w-0 flex-1 items-center gap-3 rounded-[36px] border-[6px] border-cherry bg-white px-4 py-6 shadow-lg">
+                <span className="w-[92px] shrink-0 text-center text-[68px] leading-none">{m.icon}</span>
+                <div className="min-w-0">
+                  <div className="whitespace-nowrap font-display text-[37px] leading-none text-[color:var(--color-cherry-dark)]">{m.title}</div>
+                  <div className="mt-2 text-[23px] font-semibold leading-snug text-ink">{m.text}</div>
+                </div>
+              </div>
+            ))}
           </div>
-
-          <div className="mt-8 rounded-[44px] border-[8px] border-grape bg-white p-7 shadow-xl">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/qr-review.svg" alt="QR code to rate JiSi Play Zone on Google" style={{ width: 420, height: 420 }} />
+          <div className="flex gap-6">
+            <NoticeList title="👨‍👩‍👧 Parents" color="var(--color-grape)" items={NOTICE.parents} />
+            <NoticeList title="🧒 Kids" color="#c2410c" items={NOTICE.kids} />
           </div>
-
-          <div className="mt-8 flex items-center gap-4 text-[30px] font-bold text-ink/80">
-            <span>📷 Open camera</span>
-            <span className="text-grape">→</span>
-            <span>Scan</span>
-            <span className="text-grape">→</span>
-            <span>Tap ⭐</span>
+          <div className="flex">
+            <NoticeList title="🚌 School groups & students" color="#12355b" items={NOTICE.school} cols={2} />
           </div>
-          <div className="mt-5 text-[30px] font-semibold text-ink/70">It takes less than a minute. Thank you! 💛</div>
+          <div className="text-center font-display text-[34px] leading-none text-grape">Play zone for kids aged 1–12 years</div>
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 flex h-[86px] items-center justify-center bg-grape font-display text-[34px] text-white">
-          Your review helps other parents find us
+        <div className="absolute inset-x-0 bottom-0 flex h-[86px] items-center justify-center bg-ink font-display text-[34px] text-white">
+          Thank you for keeping every child safe 💛
         </div>
       </Frame>
     ),
   },
 ];
-
 
 /* ---------- opening announcement pieces ---------- */
 
@@ -2013,7 +2175,8 @@ export const BANNERS: BannerDef[] = [
   },
   ...PAMPHLETS,
   ...PRINT_BANNERS,
-  ...REVIEW_CARD,
+  ...SCAN_CARDS,
+  ...NOTICES,
   ...BOARD_STRIP,
   ...VISITING_CARD,
   ...MEMBER_CARD,
