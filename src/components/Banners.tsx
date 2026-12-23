@@ -2,11 +2,9 @@
 // Every banner is drawn at its real pixel size (1080 wide) so it can be saved as an image.
 import type { ReactNode } from "react";
 import { BIRTHDAY_ADDONS, BIRTHDAY_OPTIONS, BUSINESS, MEMBERSHIPS, PRICING } from "@/data/site";
-import { PartyCake, Rocket, SlideScene, SunFace, TrampolineScene, Trophy } from "./Illustrations";
+import { Rocket, SlideScene, SunFace, TrampolineScene, Trophy } from "./Illustrations";
 import { BallPitScene, BridgeScene, CaterpillarScene, ClimbScene, HeroScene, PartyScene, PunchingBagScene, SandpitScene, SwingsOnlyScene } from "./Scenes";
 import { JiSiKids } from "./Kids";
-import { SHOP_LABELS } from "./ShopLabels";
-import { FloorSticker, HeightChartSticker, PhotoFrameSticker, WingsSticker } from "./WallStickers";
 import { JiSiWordmark, KidsWordmark, PlayShopCelebrate } from "./Wordmark";
 import { Bike, Car, Cloud, Mascot, Star, WhatsAppIcon } from "./ui";
 
@@ -24,22 +22,14 @@ export const SIZES = {
   post: { w: 1080, h: 1080, label: "Instagram post · 1080 × 1080" },
   story: { w: 1080, h: 1920, label: "WhatsApp status / story · 1080 × 1920" },
   flex: { w: 1800, h: 900, label: "Print flex banner · 6 × 3 ft" },
-  poster: { w: 1200, h: 1800, label: "Print poster · 2 × 3 ft" },
   posterWide: { w: 1500, h: 1000, label: "Print poster · 3 × 2 ft (landscape)" },
-  nameBoard: { w: 1600, h: 800, label: "Name board · 8 × 4 ft" },
-  wallBoard: { w: 2000, h: 800, label: "Wall banner · 10 × 4 ft" },
   card: { w: 1050, h: 600, label: "Visiting card · 3.5 × 2 in" },
   memberCard: { w: 1070, h: 675, label: "Membership card · 85.6 × 54 mm (PVC card size)" },
-  strip: { w: 2520, h: 180, label: "Name board · bottom strip · 7 ft × 6 in" },
-  ledSquare: { w: 900, h: 900, label: "Standing LED board · 3 × 3 ft" },
   logo: { w: 1000, h: 1000, label: "Logo · square" },
-  stickerWings: { w: 1200, h: 1092, label: "Wall sticker · balloon wings · 6 × 5.46 ft" },
-  stickerFloor: { w: 600, h: 600, label: "Floor sticker · 2 ft round" },
-  stickerFrame: { w: 1200, h: 1050, label: "Wall sticker · photo frame · 4 × 3.5 ft" },
-  stickerHeight: { w: 500, h: 1200, label: "Wall sticker · height chart · 2.5 × 6 ft (true scale)" },
   a5: { w: 1080, h: 1527, label: "Pamphlet · A5 (148 × 210 mm)" },
   sunboard: { w: 1200, h: 1200, label: "Sunboard · 2 × 2 ft" },
-  standee: { w: 1000, h: 2000, label: "Welcome standee · 2 × 4 ft" },
+  billPage: { w: 1480, h: 2100, label: "Bill book page · A5 (148 × 210 mm)" },
+  selfieFrame: { w: 1200, h: 1000, label: "Selfie frame · 3 × 2.5 ft (window cut out)" },
   a4: { w: 1080, h: 1527, label: "Flyer · A4 (210 × 297 mm)" },
 } as const;
 type Size = keyof typeof SIZES;
@@ -68,6 +58,7 @@ function NameLogo({
   shadow = "",
   hideName = false,
   top = 0,
+  word = "Play Zone",
 }: {
   jisi: number;
   name?: string;
@@ -75,6 +66,7 @@ function NameLogo({
   shadow?: string;
   hideName?: boolean;
   top?: number; // room above for the balloons on the i's
+  word?: string; // the small spaced word under JiSi ("Play Zone", or "Store" for the shop)
 }) {
   return (
     <div className="flex items-end" style={{ gap: jisi * 0.07, paddingTop: top }}>
@@ -84,9 +76,18 @@ function NameLogo({
         <div className={`font-display ${name} ${shadow}`} style={{ fontSize: jisi, lineHeight: 0.8 }}>
           {hideName ? <KidsWordmark /> : <JiSiWordmark />}
         </div>
-        <div className={`font-extrabold uppercase ${zone}`} style={{ fontSize: jisi * 0.27, letterSpacing: "0.2em", marginTop: jisi * 0.05 }}>
-          Play Zone
-        </div>
+        {word === "Play Zone" ? (
+          <div className={`font-extrabold uppercase ${zone}`} style={{ fontSize: jisi * 0.27, letterSpacing: "0.2em", marginTop: jisi * 0.05 }}>
+            {word}
+          </div>
+        ) : (
+          // another word: spread its letters under the whole of JiSi, so it is as wide as PLAY ZONE (long words get smaller letters to fit)
+          <div className={`flex justify-between font-extrabold uppercase ${zone}`} style={{ fontSize: jisi * 0.27 * Math.min(1, 10.5 / word.length), marginTop: jisi * 0.05, paddingLeft: jisi * 0.04, paddingRight: jisi * 0.04 }}>
+            {word.split("").map((ch, i) => (
+              <span key={i}>{ch}</span>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -332,23 +333,6 @@ const ICONS = [
   { label: "Caterpillar\n& many more", Art: CaterpillarScene },
 ];
 
-function Attractions({ size, gap, labelSize }: { size: number; gap: number; labelSize: number }) {
-  return (
-    <div className="flex" style={{ gap }}>
-      {ICONS.map(({ label, Art }) => (
-        <div key={label} className="flex flex-col items-center">
-          <div className="grid place-items-center overflow-hidden rounded-full border-[6px] border-white bg-white shadow-xl" style={{ width: size, height: size }}>
-            <Art className="w-[125%] max-w-none" />
-          </div>
-          <div className="mt-2 whitespace-pre text-center font-display leading-none text-white" style={{ fontSize: labelSize }}>
-            {label}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function PriceBurst({ t, color, size, rotate, te = false }: { t: typeof WEEKDAY; color: string; size: number; rotate: number; te?: boolean }) {
   const k = size / 320;
   return (
@@ -524,7 +508,7 @@ function WallFooter({ h, k = 1, tall = false, email = false, te = false }: { h: 
   );
 }
 
-// "Grand Opening · 27th December" as a wide ribbon.
+// "Grand Opening · 30th December" as a wide ribbon.
 function GrandOpeningRibbon({ size, te = false }: { size: number; te?: boolean }) {
   return (
     <div
@@ -572,38 +556,9 @@ function AttractionGrid({ size, gapX, gapY, labelSize, cols, cell, te = false }:
 }
 
 // Opening day (change here if the date moves).
-const OPENING_DATE = { day: "27th", month: "December" };
+const OPENING_DATE = { day: "30th", month: "December" };
 
-const OPENING_DATE_TE = { day: "27", month: "డిసెంబర్" };
-
-function OpeningDateBadge({ size, className = "", te = false }: { size: number; className?: string; te?: boolean }) {
-  return (
-    <div
-      className={`grid rotate-[8deg] place-items-center rounded-full bg-sun text-center text-ink shadow-xl ${className}`}
-      style={{ width: size, height: size, border: `${size * 0.045}px dashed #ffffff`, outline: `${size * 0.035}px solid var(--color-sun)` }}
-    >
-      {te ? (
-        <div className="font-display" style={{ lineHeight: 1.25 }}>
-          <div style={{ fontSize: size * 0.1 }}>🎉 ఘన</div>
-          <div style={{ fontSize: size * 0.1 }}>ప్రారంభోత్సవం</div>
-          <div className="text-cherry" style={{ fontSize: size * 0.3, lineHeight: 1 }}>
-            {OPENING_DATE_TE.day}
-          </div>
-          <div style={{ fontSize: size * 0.11 }}>{OPENING_DATE_TE.month}</div>
-        </div>
-      ) : (
-        <div className="font-display leading-[0.95]">
-          <div style={{ fontSize: size * 0.12 }}>🎉 Grand</div>
-          <div style={{ fontSize: size * 0.12 }}>Opening</div>
-          <div className="text-cherry" style={{ fontSize: size * 0.3, lineHeight: 1 }}>
-            {OPENING_DATE.day}
-          </div>
-          <div style={{ fontSize: size * 0.13 }}>{OPENING_DATE.month}</div>
-        </div>
-      )}
-    </div>
-  );
-}
+const OPENING_DATE_TE = { day: "30", month: "డిసెంబర్" };
 
 function InfoPill({ children, size, tight = false }: { children: ReactNode; size: number; tight?: boolean }) {
   return (
@@ -700,133 +655,6 @@ function PosterWide({ te = false }: { te?: boolean }) {
 
 const PRINT_BANNERS: BannerDef[] = [
   {
-    id: "print-flex",
-    title: "Combined · print flex banner",
-    size: "flex",
-    render: () => (
-      <Frame size="flex" still className={PRINT_BG}>
-        <SunRays />
-        <Bunting top={0} count={32} />
-
-        <div className="absolute flex items-stretch justify-between" style={{ left: 40, right: 40, top: 96, bottom: 192 }}>
-          {/* brand, attractions */}
-          <div className="flex flex-col items-center justify-evenly" style={{ width: 550 }}>
-            <div className="flex flex-col items-center">
-              <KidsLogo jisi={108} />
-              <div className="mt-1">
-                <LightTagline size={42} />
-              </div>
-            </div>
-            <AttractionGrid size={104} gapX={6} gapY={8} labelSize={20} cols={3} cell={150} />
-          </div>
-
-          {/* prices and extras */}
-          <div className="flex flex-col items-stretch justify-evenly" style={{ width: 550 }}>
-            <div className="flex flex-col items-center">
-              <div className="mb-4">
-                <GrandOpeningRibbon size={24} />
-              </div>
-              <div className="mb-3 rotate-[-2deg] rounded-full bg-cherry px-6 py-1.5 font-display leading-tight text-white shadow-xl" style={{ fontSize: 27 }}>
-                🎉 Opening offer prices
-              </div>
-              <div className="flex items-center" style={{ gap: 16 }}>
-                <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={205} rotate={-6} />
-                <PriceBurst t={WEEKEND} color="#ffffff" size={205} rotate={5} />
-              </div>
-            </div>
-            <div className="flex flex-col" style={{ gap: 10 }}>
-              <RidesFeature size={0.72} />
-              {SHOW_MEMBERSHIP && <MemberFeature size={0.72} />}
-              <InfoPill size={23}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
-              <div className="flex" style={{ gap: 10 }}>
-                <div className="flex-1">
-                  <InfoPill size={22} tight>
-                    🍿 Snack corner
-                  </InfoPill>
-                </div>
-                <div className="flex-1">
-                  <InfoPill size={22} tight>
-                    🧦 Socks compulsory
-                  </InfoPill>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* parties */}
-          <div className="flex flex-col items-center justify-evenly" style={{ width: 550 }}>
-            <BirthdayBurst size={275} rotate={-4} />
-            <div style={{ width: 290 }}>
-              <PartyScene className="h-auto w-full" accent={CORAL} transparent />
-            </div>
-            <OccasionsCard size={18} />
-          </div>
-        </div>
-
-        <WallFooter h={160} k={1.00} />
-      </Frame>
-    ),
-  },
-  {
-    id: "print-poster",
-    title: "Combined · print poster",
-    size: "poster",
-    render: () => (
-      <Frame size="poster" still className={PRINT_BG}>
-        <SunRays />
-        <Bunting top={0} count={22} />
-        <Cloud className="absolute left-6 top-[150px] w-32 opacity-90" color="#ffffff" />
-        <OpeningDateBadge size={200} className="absolute right-8 top-[95px]" />
-
-        <div className="absolute inset-x-0 top-[80px] flex flex-col items-center text-center">
-          <KidsLogo jisi={128} />
-          <div className="mt-3">
-            <LightTagline size={62} />
-          </div>
-          <div className="mt-5">
-            <AttractionGrid size={122} gapX={16} gapY={12} labelSize={24} cols={5} cell={180} />
-          </div>
-        </div>
-
-        <div className="absolute inset-x-0 top-[722px] flex flex-col items-center">
-          <div className="mb-4 rotate-[-2deg] rounded-full bg-cherry px-7 py-1.5 font-display text-[32px] leading-tight text-white shadow-xl">
-            🎉 Opening offer prices
-          </div>
-          <div className="flex justify-center gap-10">
-            <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={262} rotate={-6} />
-            <PriceBurst t={WEEKEND} color="#ffffff" size={262} rotate={5} />
-          </div>
-        </div>
-
-        <div className="absolute inset-x-0 top-[1050px] flex flex-col items-center gap-2.5">
-          <div className="flex justify-center gap-4">
-            <RidesFeature size={0.74} />
-            {SHOW_MEMBERSHIP && <MemberFeature size={0.74} />}
-          </div>
-          <div className="flex justify-center gap-4">
-            <InfoPill size={24}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
-            <InfoPill size={24}>🍿 Snack corner</InfoPill>
-          </div>
-          <InfoPill size={24}>🧦 Socks compulsory for kids</InfoPill>
-        </div>
-
-        <div className="absolute inset-x-8 top-[1258px] flex items-center justify-between">
-          <BirthdayBurst size={300} rotate={-4} />
-          <div className="flex w-[620px] flex-col items-center">
-            <div className="w-[290px]">
-              <PartyScene className="h-auto w-full" accent={CORAL} transparent />
-            </div>
-            <div className="-mt-1">
-              <OccasionsCard size={19} />
-            </div>
-          </div>
-        </div>
-
-        <WallFooter h={215} k={0.9} tall />
-      </Frame>
-    ),
-  },
-  {
     id: "print-poster-wide",
     title: "Combined · print poster, landscape",
     size: "posterWide",
@@ -840,7 +668,7 @@ const PRINT_BANNERS: BannerDef[] = [
   },
 ];
 
-/* ---------- shop signs for the building (first-floor play zone): white icon board, round-logo blade ---------- */
+/* ---------- play · shop · celebrate line for light backgrounds ---------- */
 
 function Tagline({ size }: { size: number }) {
   return (
@@ -882,224 +710,6 @@ function LogoStars({ color }: { color: string }) {
     </>
   );
 }
-
-// Three flat toy blocks for the name board.
-function ToyCubes({ w }: { w: number }) {
-  return (
-    <svg viewBox="0 0 100 92" style={{ width: w }} aria-hidden>
-      <rect x="2" y="48" width="44" height="42" rx="6" fill="#ec4899" />
-      <rect x="52" y="48" width="44" height="42" rx="6" fill="#facc15" />
-      <rect x="27" y="2" width="44" height="42" rx="6" fill="#1ab6c9" />
-    </svg>
-  );
-}
-
-function PhoneIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <path
-        fill="currentColor"
-        d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"
-      />
-    </svg>
-  );
-}
-
-// Thick "raised letter" look for the 3D board: stacked shadows make the extrusion, then a soft drop shadow.
-const raised = (depth: number, side: string, blur = "rgb(18 53 91 / 0.3)") =>
-  [...Array.from({ length: depth }, (_, i) => `0 ${i + 1}px 0 ${side}`), `0 ${depth + 8}px ${depth + 10}px ${blur}`].join(", ");
-
-// Glossy raised letters: the extruded copy underneath, a shiny gradient copy on top.
-function GlossyText({ children, size, color, light, dark, depth }: { children: ReactNode; size: number; color: string; light: string; dark: string; depth: number }) {
-  return (
-    <div className="relative whitespace-nowrap font-display" style={{ fontSize: size, lineHeight: 0.9 }}>
-      <div style={{ color, textShadow: raised(depth, dark) }}>{children}</div>
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{ background: `linear-gradient(180deg, #ffffffcc 0%, ${light} 22%, ${color} 55%, ${color} 100%)`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
-
-const CYAN = "#1ab6c9";
-const PINK = "#ec1c7f";
-
-const NAME_BOARD: BannerDef[] = [
-  {
-    id: "name-board",
-    title: "Name board · 3D · 8 × 4 ft",
-    size: "nameBoard",
-    render: () => {
-      // short fan of dashes either side of the name: three cyan, one pink
-      const rays: [number, string][] = [
-        [-38, CYAN],
-        [-12, CYAN],
-        [14, CYAN],
-        [38, PINK],
-      ];
-      return (
-        <Frame size="nameBoard" still className="bg-gradient-to-b from-white via-white to-[#f1fafb]">
-          {[
-            ["left-[50px] top-[440px] w-14", CYAN],
-            ["left-[330px] top-[600px] w-12", CYAN],
-            ["left-[420px] top-[40px] w-9", PINK],
-            ["right-[60px] top-[60px] w-14", CYAN],
-            ["right-[50px] top-[400px] w-12", PINK],
-            ["right-[400px] top-[610px] w-9", PINK],
-          ].map(([c, color]) => (
-            <div key={c} className={`absolute ${c}`}>
-              <Star className="w-full" color={color} />
-            </div>
-          ))}
-
-          <div className="absolute bottom-[170px] left-[40px]">
-            <ToyCubes w={120} />
-          </div>
-          <div className="absolute bottom-[170px] right-[30px]">
-            <Car className="w-[170px] -scale-x-100" color={CYAN} />
-          </div>
-
-          {/* same layout as the logo: the sister and brother beside the raised name, feet level with the bottom of PLAY ZONE */}
-          <div className="absolute inset-x-0 top-[50px] flex items-end justify-center gap-6">
-            <JiSiKids hd className="mb-3" height={360} />
-            <div className="flex flex-col items-center">
-              <div className="relative">
-                {rays.map(([a, c]) => (
-                  <span
-                    key={a}
-                    className="absolute left-[-120px] top-[46%] h-[22px] w-[80px] rounded-full"
-                    style={{ background: c, boxShadow: "0 5px 0 rgb(18 53 91 / 0.25)", transform: `translateY(-50%) rotate(${-a}deg)`, transformOrigin: "150% 50%" }}
-                  />
-                ))}
-                {rays.map(([a, c]) => (
-                  <span
-                    key={`r${a}`}
-                    className="absolute right-[-120px] top-[46%] h-[22px] w-[80px] rounded-full"
-                    style={{ background: c, boxShadow: "0 5px 0 rgb(18 53 91 / 0.25)", transform: `translateY(-50%) rotate(${a}deg)`, transformOrigin: "-50% 50%" }}
-                  />
-                ))}
-                <GlossyText size={340} color={CYAN} light="#7fe0ec" dark="#0e8193" depth={16}>
-                  JiSi
-                </GlossyText>
-              </div>
-              <div className="-mt-2">
-                <GlossyText size={164} color={PINK} light="#ff7ab8" dark="#a3105a" depth={11}>
-                  PLAY ZONE
-                </GlossyText>
-              </div>
-            </div>
-          </div>
-
-          {/* wavy cyan strip */}
-          <svg viewBox="0 0 1600 190" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[190px] w-full" aria-hidden>
-            <path d="M0 50 C 200 10, 420 70, 640 44 S 1100 20, 1300 46 S 1520 60, 1600 30 V190 H0 Z" fill="#0e8193" />
-            <path d="M0 62 C 200 22, 420 82, 640 56 S 1100 32, 1300 58 S 1520 72, 1600 42 V190 H0 Z" fill={CYAN} />
-          </svg>
-          <div className="absolute inset-x-0 bottom-[22px] flex items-center justify-center gap-10 text-white">
-            <div className="flex items-center gap-6 font-display text-[66px] leading-none [text-shadow:0_4px_0_rgb(14_100_115/0.7)]">
-              <span>Play</span>
-              <Star className="w-11" />
-              <span>Shop</span>
-              <Star className="w-11" />
-              <span>Celebrate</span>
-            </div>
-            <span className="h-[70px] w-[4px] rounded-full bg-white/80" />
-            <div className="flex items-center gap-4">
-              <span className="grid h-[76px] w-[76px] place-items-center rounded-full bg-white text-[#0e8193]">
-                <PhoneIcon className="h-[60%] w-[60%]" />
-              </span>
-              <span className="font-display text-[66px] leading-none [text-shadow:0_4px_0_rgb(14_100_115/0.7)]">{BUSINESS.phoneDisplay.replace("+91 ", "")}</span>
-            </div>
-          </div>
-        </Frame>
-      );
-    },
-  },
-];
-
-// 10 × 4 ft wall banner in the website's look: teal sky, kids + JiSi + balloon mascot, attractions and the playground.
-const WALL_BOARD: BannerDef[] = [
-  {
-    id: "wall-board",
-    title: "Wall banner · 10 × 4 ft",
-    size: "wallBoard",
-    render: () => (
-      <Frame size="wallBoard" still className="bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
-        <div className="absolute inset-0 bg-confetti opacity-50" />
-        <Bunting top={0} count={40} />
-        <Star className="absolute left-[60px] top-[96px] w-12" />
-        <Star className="absolute left-[1000px] top-[300px] w-10" />
-        <Star className="absolute left-[1050px] top-[120px] w-10" color="var(--color-cherry)" />
-
-        {/* left: logo, tagline, attractions */}
-        <div className="absolute left-[70px] top-[128px] flex w-[1000px] flex-col items-center text-center">
-          <NameLogo jisi={190} shadow="[text-shadow:0_7px_0_rgb(18_53_91/0.35)]" />
-          <div className="mt-5">
-            <LightTagline size={60} />
-          </div>
-          <div className="mt-6">
-            <Attractions size={100} gap={12} labelSize={22} />
-          </div>
-        </div>
-
-        {/* right: what's inside */}
-        <div className="absolute right-[60px] top-[78px] flex w-[800px] flex-col gap-2.5">
-          <Feature size={0.94} art={<Car className="w-[90%]" color="var(--color-cherry)" />} title={<>Car, bike &amp; scooty rides</>} />
-          <Feature size={0.94} art={<span className="text-[50px] leading-none">🧸</span>} title={<>Toys, stationery &amp; gifts</>} />
-          <Feature size={0.94} art={<PartyCake className="w-[70%]" />} title={<>Parties &amp; celebrations</>} />
-          <Feature size={0.94} art={<span className="text-[50px] leading-none">🍿</span>} title={<>Snack corner</>} />
-        </div>
-
-        {/* playground on the road */}
-        <div className="absolute bottom-[136px] right-0 h-[150px] w-[900px] opacity-95">
-          <HeroScene className="absolute inset-0 h-full w-full" />
-        </div>
-        <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
-        <div className="absolute bottom-[130px] left-[1040px]">
-          <Car className="w-36 -scale-x-100" color="var(--color-sun)" balloons />
-        </div>
-        <ContactBar text="Call or WhatsApp" place="address" insta />
-      </Frame>
-    ),
-  },
-];
-
-const LED_BOARD: BannerDef[] = [
-  {
-    // square version of the standing board: same content, no empty space
-    id: "led-board-3x3",
-    title: "Standing LED board · 3 × 3 ft",
-    size: "ledSquare",
-    render: () => (
-      <Frame size="ledSquare" still className="bg-white">
-        <div className="absolute inset-0 flex flex-col">
-          <div className="flex flex-1 flex-col items-center justify-center pt-3">
-            {/* same layout as the website logo */}
-            <NameLogo jisi={215} top={60} name="text-grape" zone="text-cherry" />
-            <div className="mt-4">
-              <Tagline size={44} />
-            </div>
-            <div className="mt-5 rounded-full bg-cherry px-8 py-2.5 font-display text-[40px] leading-none text-white">Open 10 AM – 8 PM</div>
-          </div>
-          <div className="h-[12px] bg-cherry" />
-          <div className="flex h-[205px] flex-col items-center justify-center bg-grape text-white">
-            <div className="font-display text-[72px] leading-none text-sun">First Floor ↑</div>
-            <div className="mt-5 flex items-center gap-4">
-              <span className="grid h-[70px] w-[70px] place-items-center rounded-full bg-white text-grape">
-                <PhoneIcon className="h-[58%] w-[58%]" />
-              </span>
-              <span className="font-display text-[64px] leading-none">{BUSINESS.phoneDisplay.replace("+91 ", "")}</span>
-            </div>
-          </div>
-        </div>
-      </Frame>
-    ),
-  },
-];
 
 // Round teal badge with a white line icon — one style for every contact row on the visiting card.
 const BADGE_ICONS = {
@@ -1333,68 +943,6 @@ const MEMBER_CARD: BannerDef[] = [
   },
 ];
 
-// Bottom line of the 3D name board as ONE frame (one shape to cut): tagline · hours · phone.
-// Board colours: teal #0D9488, coral #FF7A59, soft yellow #FFD166, navy #12355B, cloud white #F0FDFA.
-const STRIP = { teal: "#0D9488", yellow: "#FFD166", navy: "#12355B", white: "#F0FDFA" };
-
-function ClockIcon({ size, color }: { size: number; color: string }) {
-  return (
-    <svg viewBox="0 0 24 24" style={{ width: size, height: size }} fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" aria-hidden>
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="M12 6.5V12l3.6 2.2" />
-    </svg>
-  );
-}
-
-// Text inside the strip (same for both shapes).
-function StripContent() {
-  return (
-    <div className="flex items-center justify-center font-display" style={{ gap: 46, color: STRIP.white }}>
-      <div className="flex items-center leading-none" style={{ gap: 26, fontSize: 78 }}>
-        <span>Play</span>
-        <Star className="w-[52px]" color={STRIP.yellow} />
-        <span>Shop</span>
-        <Star className="w-[52px]" color={STRIP.yellow} />
-        <span>Celebrate</span>
-      </div>
-      <span style={{ width: 5, height: 88, borderRadius: 3, background: STRIP.white }} />
-      <div className="flex items-center leading-none" style={{ gap: 18, fontSize: 78 }}>
-        <ClockIcon size={70} color={STRIP.yellow} />
-        <span>10 AM to 8 PM</span>
-      </div>
-      <span style={{ width: 5, height: 88, borderRadius: 3, background: STRIP.white }} />
-      <div className="flex items-center leading-none" style={{ gap: 18, fontSize: 78 }}>
-        <span style={{ color: STRIP.yellow, width: 70, height: 70 }} className="grid place-items-center">
-          <PhoneIcon className="h-full w-full" />
-        </span>
-        <span>{BUSINESS.phoneDisplay.replace("+91 ", "")}</span>
-      </div>
-    </div>
-  );
-}
-
-// PDF page = exactly the frame; keep background colours when printing.
-const STRIP_PAGE = `@page { size: ${SIZES.strip.w}px ${SIZES.strip.h}px; margin: 0 } html, body { margin: 0; background: transparent } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }`;
-
-const BOARD_STRIP: BannerDef[] = [
-  {
-    // A: pill shape with a thin white ring (one piece, round ends)
-    id: "board-strip",
-    title: "Name board · bottom strip · pill (one frame)",
-    size: "strip",
-    render: () => (
-      <Frame size="strip" still className="bg-transparent">
-        <style>{STRIP_PAGE}</style>
-        <div className="absolute inset-0 rounded-full" style={{ background: STRIP.teal }} />
-        <div className="absolute inset-[12px] rounded-full" style={{ border: `5px solid ${STRIP.white}` }} />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <StripContent />
-        </div>
-      </Frame>
-    ),
-  },
-];
-
 // Counter cards (A5) with a big QR: Google review, Instagram and WhatsApp share this one design.
 // QR images are in /public: qr-review.svg, qr-instagram.svg (www.jisiplayzone.com/instagram, which forwards to our profile), qr-whatsapp.svg (invite link of our offers group:
 // https://chat.whatsapp.com/Lqow5vG3e7SDAUIzUR0fQc - resetting the link in WhatsApp breaks the printed cards).
@@ -1512,7 +1060,6 @@ const SCAN_CARDS: BannerDef[] = [
   },
 ];
 
-
 // Wall notice (A3, also fine at A4): rules for parents, kids and school groups. Keep in step with RULES in data/site.ts.
 const NOTICE = {
   must: [
@@ -1611,77 +1158,7 @@ const NOTICES: BannerDef[] = [
   },
 ];
 
-// Entrance welcome standee (2 x 4 ft board with a back stand). The kids stand on the ground at the bottom,
-// so children can take photos beside them.
-const WELCOME_STEPS = [
-  { icon: "📝", title: "Check in", text: "at the counter", color: "var(--color-cherry)" },
-  { icon: "🧦", title: "Shoes off, socks on", text: "socks are compulsory", color: "var(--color-tangerine)" },
-  { icon: "🎈", title: "Play & have fun!", text: "enjoy your play time", color: "var(--color-grape)" },
-];
-
-const WELCOME: BannerDef[] = [
-  {
-    id: "welcome-standee",
-    title: "Welcome standee for the entrance · 2 × 4 ft",
-    size: "standee",
-    render: () => (
-      <Frame size="standee" still className="bg-gradient-to-b from-[var(--color-sky-soft)] to-[#a7ecdf]">
-        <div className="absolute inset-x-0 top-0 h-[800px] bg-gradient-to-b from-grape to-[#14b8a6]">
-          <SunRays />
-          <Bunting top={0} count={19} />
-          <svg viewBox="0 0 1000 70" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-[70px] w-full" aria-hidden>
-            <path d="M0 35 C 170 0, 330 70, 500 35 S 830 0, 1000 35 V70 H0 Z" fill="var(--color-sky-soft)" />
-          </svg>
-        </div>
-
-        <div className="absolute inset-x-0 top-[96px] flex flex-col items-center text-center">
-          <div className="font-display text-[112px] leading-none text-white [text-shadow:0_6px_0_rgb(18_53_91/0.3)]">Welcome to</div>
-          <div className="mt-[78px] font-display text-[300px] leading-[0.8] text-sun [text-shadow:0_10px_0_rgb(18_53_91/0.35)]">
-            <JiSiWordmark />
-          </div>
-          <div className="mt-[-8px] pl-[0.2em] text-[78px] font-extrabold uppercase leading-none tracking-[0.2em] text-white">Play Zone</div>
-          <div className="mt-[20px]">
-            <LightTagline size={54} />
-          </div>
-        </div>
-
-        <div className="absolute inset-x-[70px] top-[812px] flex flex-col gap-[16px]">
-          {WELCOME_STEPS.map((x, i) => (
-            <div key={x.title} className="flex h-[126px] items-center gap-6 rounded-full bg-white pl-[18px] pr-10 shadow-lg">
-              <div className="grid h-[102px] w-[102px] shrink-0 place-items-center rounded-full font-display text-[68px] leading-none text-white" style={{ background: x.color }}>
-                {i + 1}
-              </div>
-              <div className="flex-1">
-                <div className="font-display text-[60px] leading-none text-ink">{x.title}</div>
-                <div className="mt-1 text-[34px] font-semibold leading-none text-ink/75">{x.text}</div>
-              </div>
-              <div className="text-[76px] leading-none">{x.icon}</div>
-            </div>
-          ))}
-        </div>
-
-        <Star className="absolute left-[70px] top-[1400px] h-[64px] w-[64px]" />
-        <Star className="absolute right-[64px] top-[1410px] h-[52px] w-[52px]" color="var(--color-cherry)" />
-        <Star className="absolute left-[60px] top-[1640px] h-[46px] w-[46px]" color="var(--color-tangerine)" />
-        <Star className="absolute right-[70px] top-[1630px] h-[60px] w-[60px]" />
-        <svg viewBox="0 0 1000 330" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[270px] w-full" aria-hidden>
-          <path d="M0 90 C 250 0, 420 20, 560 60 S 860 110, 1000 40 V330 H0 Z" fill="#5fd38a" />
-          <path d="M0 170 C 220 110, 480 110, 640 150 S 900 190, 1000 150 V330 H0 Z" fill="var(--color-grass)" />
-        </svg>
-        <div className="absolute inset-x-0 bottom-[64px] flex justify-center">
-          <JiSiKids hd height={550} />
-        </div>
-        <div className="absolute inset-x-0 top-[1262px] flex justify-center">
-          <div className="flex items-center gap-4 rounded-full bg-ink px-9 py-4 font-display text-[42px] leading-none text-white shadow-lg">
-            📸 Click a photo &amp; tag us <InstagramIcon size={48} /> <span className="text-sun">{PRINT_LINKS.insta}</span>
-          </div>
-        </div>
-      </Frame>
-    ),
-  },
-];
-
-/* ---------- sunboards for the building (2 x 2 ft, English only): steps, parking, entrance, shoes, welcome ---------- */
+/* ---------- sunboards for the building (2 x 2 ft, English only): steps, parking, shoes, welcome ---------- */
 
 // dir: degrees to turn the arrow from pointing up (90 = right, -90 = left).
 function BigArrow({ size, dir }: { size: number; dir: number }) {
@@ -1725,15 +1202,13 @@ function Sign({ art, title, sub, foot, foot2 }: SignProps) {
   );
 }
 
-const PLACE_FOOT = { foot: "Kids play area · Party hall · Toys & gifts", foot2: "Open all 7 days · 10 AM – 8 PM" };
+const PLACE_FOOT = { foot: "Play · Shop · Celebrate", foot2: "Open all 7 days · 10 AM – 8 PM" };
 const PARKING_FOOT = { foot: "Please park neatly & leave space for others", foot2: `Need help? Call ${BUSINESS.phoneDisplay}` };
 
 const SIGNS: (SignProps & { id: string })[] = [
   { id: "sign-steps", art: <BigArrow size={300} dir={90} />, title: "First Floor", sub: "Please take the steps", ...PLACE_FOOT },
-  { id: "sign-entrance", art: <BigArrow size={300} dir={90} />, title: "Entrance", sub: "This way to the fun!", ...PLACE_FOOT },
   { id: "sign-parking-here", art: <ParkingSign size={290} />, title: "Parking Here", sub: "For JiSi Play Zone visitors", ...PARKING_FOOT },
   { id: "sign-parking-right", art: <><ParkingSign size={280} /><BigArrow size={280} dir={90} /></>, title: "Parking", sub: "For JiSi Play Zone visitors", ...PARKING_FOOT },
-  { id: "sign-parking-left", art: <><BigArrow size={280} dir={-90} /><ParkingSign size={280} /></>, title: "Parking", sub: "For JiSi Play Zone visitors", ...PARKING_FOOT },
   { id: "sign-shoes", art: <span className="-rotate-[32deg] text-[280px] leading-none">👟</span>, title: "Shoes Here", sub: "Shoes off, socks on 🧦", foot: "Socks are compulsory in the play area", foot2: "No socks? Buy them at the counter" },
 ];
 
@@ -1747,7 +1222,7 @@ const SIGN_BOARDS: BannerDef[] = [
       <Frame size="sunboard" still className="bg-gradient-to-b from-grape to-[#14b8a6]">
         <SunRays />
         <Bunting top={0} count={23} />
-        <div className="absolute inset-x-0 top-[78px] flex flex-col items-center text-center">
+        <div className="absolute inset-x-0 top-[62px] flex flex-col items-center text-center">
           <div className="font-display text-[108px] leading-none text-white [text-shadow:0_6px_0_rgb(18_53_91/0.3)]">Welcome to</div>
           <div className="mt-[62px] font-display text-[250px] leading-[0.8] text-sun [text-shadow:0_10px_0_rgb(18_53_91/0.35)]">
             <JiSiWordmark />
@@ -1757,25 +1232,287 @@ const SIGN_BOARDS: BannerDef[] = [
             <LightTagline size={52} />
           </div>
         </div>
-        <svg viewBox="0 0 1000 330" preserveAspectRatio="none" className="absolute inset-x-0 bottom-[110px] h-[210px] w-full" aria-hidden>
+        <svg viewBox="0 0 1000 330" preserveAspectRatio="none" className="absolute inset-x-0 bottom-[250px] h-[190px] w-full" aria-hidden>
           <path d="M0 90 C 250 0, 420 20, 560 60 S 860 110, 1000 40 V330 H0 Z" fill="#5fd38a" />
           <path d="M0 170 C 220 110, 480 110, 640 150 S 900 190, 1000 150 V330 H0 Z" fill="var(--color-grass)" />
         </svg>
-        <Star className="absolute left-[180px] top-[740px] h-[80px] w-[80px]" />
-        <Star className="absolute right-[190px] top-[750px] h-[64px] w-[64px]" color="var(--color-cherry)" />
-        <div className="absolute inset-x-0 bottom-[128px] flex justify-center">
-          <JiSiKids hd height={440} />
+        <Star className="absolute left-[200px] top-[680px] h-[74px] w-[74px]" />
+        <Star className="absolute right-[210px] top-[690px] h-[60px] w-[60px]" color="var(--color-cherry)" />
+        <div className="absolute inset-x-0 bottom-[266px] flex justify-center">
+          <JiSiKids hd height={320} />
         </div>
-        <div className="absolute inset-x-0 bottom-0 flex h-[110px] items-center justify-center bg-ink font-display text-[62px] leading-none text-sun">Let the fun begin! 🎈</div>
+        {/* bottom: welcome line, then how to reach us */}
+        <div className="absolute inset-x-0 bottom-0 flex h-[250px] flex-col items-center justify-center gap-[22px] bg-ink text-white">
+          <div className="font-display text-[58px] leading-none text-sun">Let the fun begin! 🎈</div>
+          <div className="flex items-center gap-8 text-[36px] font-bold leading-none">
+            <span className="flex items-center gap-3">
+              <span className="grid h-[46px] w-[46px] place-items-center rounded-full bg-[#25d366]"><WhatsAppIcon className="h-7 w-7" /></span>
+              {BUSINESS.phoneDisplay}
+            </span>
+            <span className="flex items-center gap-3">
+              <InstagramIcon size={44} />
+              {PRINT_LINKS.insta}
+            </span>
+          </div>
+          <div className="flex items-center gap-6 text-[34px] font-bold leading-none">
+            <span className="text-sun">{PRINT_LINKS.web}</span>
+            <span className="text-white/50">·</span>
+            <span>Open all 7 days · 10 AM – 8 PM</span>
+          </div>
+        </div>
       </Frame>
     ),
   },
 ];
 
-/* ---------- opening announcement pieces ---------- */
+/* ---------- selfie photo frame (3 x 2.5 ft, window cut out; 400 px = 1 ft) ---------- */
 
-// Change these two lines when the opening date and exact address are fixed.
-const OPENING = { when: "Opening Soon!", where: `First Floor · ${BUSINESS.city}` };
+// 400 px = 1 ft. Frame 3 x 2.5 ft, window 2.4 x 1.6 ft: room for 2-3 kids standing close, head and shoulders.
+// The grey area with the dashed line is cut out by the printer, so nothing in it is printed for real.
+// Outer box includes the 10 px white ring; the grey cut area inside it is exactly 960 x 640 px = 2.4 x 1.6 ft.
+const SELFIE_WINDOW = { left: 110, top: 146, w: 980, h: 660 };
+
+const SELFIE: BannerDef[] = [
+  {
+    id: "selfie-frame",
+    title: "Selfie photo frame · 3 × 2.5 ft",
+    size: "selfieFrame",
+    render: () => {
+      const W = SELFIE_WINDOW;
+      return (
+        <Frame size="selfieFrame" still className={PRINT_BG}>
+          <SunRays />
+          <Bunting top={0} count={22} />
+          <div className="absolute inset-0 bg-confetti opacity-30" />
+          <div className="absolute inset-x-0 top-[64px] text-center font-display text-[64px] leading-none text-white [text-shadow:0_4px_0_rgb(18_53_91/0.35)]">
+            Fun Time at <span className="text-sun">JiSi Play Zone!</span> 🎈
+          </div>
+
+          {/* side decorations */}
+          <Star className="absolute left-[24px] top-[230px] h-[58px] w-[58px]" />
+          <Star className="absolute left-[34px] top-[440px] h-[42px] w-[42px]" color="var(--color-cherry)" />
+          <Star className="absolute left-[24px] top-[620px] h-[54px] w-[54px]" color="var(--color-sky-soft)" />
+          <Star className="absolute right-[28px] top-[250px] h-[48px] w-[48px]" color="var(--color-cherry)" />
+          <Star className="absolute right-[22px] top-[450px] h-[60px] w-[60px]" />
+          <Star className="absolute right-[36px] top-[650px] h-[40px] w-[40px]" color="var(--color-sky-soft)" />
+
+          {/* the cut-out window (printer cuts along the dashed line) */}
+          <div
+            className="absolute grid place-items-center rounded-[48px] border-[10px] border-white bg-[#e5e7eb] shadow-[0_0_0_10px_rgb(255_209_102)]"
+            style={{ left: W.left, top: W.top, width: W.w, height: W.h }}
+          >
+            <div className="absolute inset-0 rounded-[38px] border-[4px] border-dashed border-[#ec008c]" />
+            <div className="text-center font-sans font-bold leading-tight text-[#6b7280]">
+              <div className="text-[52px]">✂ CUT OUT THIS AREA</div>
+              <div className="mt-3 text-[30px]">Cut along the pink dashed line · window 2.4 ft × 1.6 ft</div>
+            </div>
+          </div>
+
+          {/* bottom: logo left, tagline + Instagram right */}
+          <div className="absolute inset-x-[90px] bottom-[26px] flex items-end justify-between">
+            <KidsLogo jisi={110} />
+            <div className="mb-[4px] flex flex-col items-end gap-4">
+              <LightTagline size={44} />
+              <div className="flex items-center gap-3 rounded-full bg-ink px-6 py-[10px] font-display text-[38px] leading-none text-white">
+                <InstagramIcon size={42} /> Tag us <span className="text-sun">{PRINT_LINKS.insta}</span>
+              </div>
+            </div>
+          </div>
+        </Frame>
+      );
+    },
+  },
+];
+
+/* ---------- bill book pages: JiSi Store and JiSi Celebrations (A5, 148 x 210 mm, 10 px = 1 mm). Not GST registered: plain bills, no tax lines ---------- */
+
+// Lines under the items: label, row height, highlighted (the total).
+const BILL_SUMS: [string, number, boolean][] = [
+  ["Total ₹", 84, true],
+  ["Advance paid", 64, false],
+  ["Balance ₹", 70, false],
+];
+
+function WriteLine({ label, className = "" }: { label: string; className?: string }) {
+  return (
+    <div className={`flex items-end gap-3 ${className}`}>
+      <span className="shrink-0 text-[26px] font-bold text-ink">{label}</span>
+      <span className="mb-[6px] flex-1 border-b-[2px] border-dotted border-ink/60" />
+    </div>
+  );
+}
+
+function TickBox({ label }: { label: string }) {
+  return (
+    <span className="flex items-center gap-2 text-[26px] font-bold text-ink">
+      <span className="inline-block h-[30px] w-[30px] rounded-[6px] border-[3px] border-ink/70" />
+      {label}
+    </span>
+  );
+}
+
+// Table columns: heading and width in px (null = takes the rest). The last column holds the money.
+type BillCol = [string, number | null];
+const STORE_COLS: BillCol[] = [["No.", 84], ["Particulars", null], ["Qty", 140], ["Rate", 200], ["Amount ₹", 260]];
+
+type BillProps = {
+  cols?: BillCol[];
+  word: string; // under JiSi: "Store" or "Celebrations"
+  tagline: [string, string, string];
+  details?: ReactNode; // extra write-in lines under Name and Phone
+  rows: number;
+  rowH?: number;
+  signer: string;
+  thanks: string;
+};
+
+function BillPage({ cols = STORE_COLS, word, tagline, details, rows, rowH = 88, signer, thanks }: BillProps) {
+  return (
+    <Frame size="billPage" still className="bg-white">
+      {/* header */}
+      <div className="absolute inset-x-0 top-0 h-[330px] overflow-hidden bg-gradient-to-b from-grape to-[#14b8a6]">
+        <div className="absolute inset-x-0 top-0 flex justify-center gap-[6px]">
+          {Array.from({ length: 31 }).map((_, i) => (
+            <span key={i} className={`shrink-0 [clip-path:polygon(0_0,100%_0,50%_100%)] ${BUNTING[i % 5]}`} style={{ width: 42, height: 40 }} />
+          ))}
+        </div>
+        <div className="absolute inset-x-0 top-[50px] flex flex-col items-center text-center">
+          <NameLogo jisi={104} word={word} shadow="[text-shadow:0_6px_0_rgb(18_53_91/0.35)]" />
+          <div className="mt-[12px] font-display text-[36px] leading-none [text-shadow:0_3px_0_rgb(18_53_91/0.25)]">
+            <span className="text-white">{tagline[0]}</span>
+            <span className="text-white/60"> · </span>
+            <span className="text-cherry">{tagline[1]}</span>
+            <span className="text-white/60"> · </span>
+            <span className="text-sun">{tagline[2]}</span>
+          </div>
+          <div className="mt-[14px] text-[25px] font-semibold leading-snug text-white">
+            First Floor, Sri Krishna Traders Building, Nethaji Rd,
+            <br />
+            beside Bheema Restaurant, Kuppam – 517425
+          </div>
+        </div>
+      </div>
+      <div className="absolute inset-x-0 top-[330px] flex h-[54px] items-center justify-center gap-10 bg-ink text-[29px] font-bold text-white">
+        <span className="flex items-center gap-2">
+          <span className="grid h-[34px] w-[34px] place-items-center rounded-full bg-[#25d366] text-white"><WhatsAppIcon className="h-5 w-5" /></span>
+          {BUSINESS.phoneDisplay}
+        </span>
+        <span className="flex items-center gap-2">
+          <InstagramIcon size={30} />
+          {PRINT_LINKS.insta}
+        </span>
+        <span className="text-sun">{PRINT_LINKS.web}</span>
+      </div>
+
+      <div className="absolute inset-x-[60px] top-[408px] flex flex-col">
+        {/* bill number and date */}
+        <div className="flex items-end justify-between gap-6">
+          <div className="flex items-end gap-3">
+            <span className="rounded-full bg-cherry px-6 py-[7px] font-display text-[32px] leading-none text-white">BILL No.</span>
+            <span className="mb-[6px] w-[300px] border-b-[2px] border-dotted border-ink/60" />
+          </div>
+          <WriteLine label="Date:" className="w-[460px]" />
+        </div>
+        <WriteLine label="Name:" className="mt-[24px]" />
+        <WriteLine label="Phone:" className="mt-[24px]" />
+        {details}
+
+        {/* items table */}
+        <table className="mt-[26px] w-full table-fixed border-collapse text-[24px] text-ink">
+          <colgroup>
+            {cols.map(([h, w]) => (
+              <col key={h} style={w ? { width: w } : undefined} />
+            ))}
+          </colgroup>
+          <thead>
+            <tr className="bg-grape text-white">
+              {cols.map(([h]) => (
+                <th key={h} className="border-[2px] border-grape py-[10px] text-center font-display text-[25px] font-normal leading-none">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: rows }).map((_, i) => (
+              <tr key={i} style={{ height: rowH }}>
+                <td className="border-[2px] border-ink/35 text-center font-bold text-ink/45">{i + 1}</td>
+                {cols.slice(1).map(([h]) => (
+                  <td key={h} className="border-[2px] border-ink/35" />
+                ))}
+              </tr>
+            ))}
+            {BILL_SUMS.map(([label, h, main]) => (
+              <tr key={label} style={{ height: h }}>
+                <td
+                  colSpan={cols.length - 1}
+                  className={`border-[2px] border-ink/35 pr-5 text-right font-display leading-none text-ink ${main ? "bg-[var(--color-sun-soft)] text-[34px]" : "text-[26px]"}`}
+                >
+                  {label}
+                </td>
+                <td className={main ? "border-[3px] border-ink bg-white" : "border-[2px] border-ink/35"} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <WriteLine label="Rupees in words:" className="mt-[24px]" />
+        <div className="mt-[22px] flex items-center gap-7">
+          <span className="text-[26px] font-bold text-ink">Paid by:</span>
+          <TickBox label="Cash" />
+          <TickBox label="UPI" />
+          <TickBox label="Card" />
+        </div>
+        <div className="mt-[70px] flex items-end justify-between">
+          <div className="w-[400px] border-t-[2px] border-ink/60 pt-2 text-center text-[22px] font-semibold text-ink/70">Customer signature</div>
+          <div className="w-[400px] border-t-[2px] border-ink/60 pt-2 text-center text-[22px] font-bold text-ink">{signer}</div>
+        </div>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-[104px] text-center text-[23px] font-bold text-ink/75">
+        🕙 Open all 7 days · 10 AM – 8 PM
+      </div>
+      <div className="absolute inset-x-0 bottom-0 flex h-[86px] items-center justify-center bg-grape font-display text-[32px] leading-none text-white">
+        {thanks}
+      </div>
+    </Frame>
+  );
+}
+
+const BILL_BOOK: BannerDef[] = [
+  {
+    id: "bill-page",
+    title: "JiSi Store bill book page · A5",
+    size: "billPage",
+    render: () => (
+      <BillPage word="Store" tagline={["Toys", "Stationery", "Gifts"]} rows={9} signer="For JiSi Store" thanks="Thank you! Visit again 💛" />
+    ),
+  },
+  {
+    id: "bill-celebrations",
+    title: "JiSi Celebrations bill book page · A5",
+    size: "billPage",
+    render: () => (
+      <BillPage
+        word="Celebrations"
+        cols={[["No.", 84], ["Party details", null], ["Price ₹", 340]]}
+        tagline={["Parties", "Decoration", "Celebrations"]}
+        rows={6}
+        rowH={100}
+        signer="For JiSi Celebrations"
+        thanks="Thank you! Happy celebrations 🎉"
+        details={
+          <>
+            <WriteLine label="Event:" className="mt-[24px]" />
+            <div className="mt-[24px] flex gap-8">
+              <WriteLine label="Event date:" className="flex-[1.3]" />
+              <WriteLine label="Time:" className="flex-1" />
+            </div>
+            <WriteLine label="No. of guests:" className="mt-[24px] w-[56%]" />
+          </>
+        }
+      />
+    ),
+  },
+];
 
 function LightTagline({ size, te = false }: { size: number; te?: boolean }) {
   const [a, b, c] = te ? PAMPHLET_TEXT.te.tagline : PAMPHLET_TEXT.en.tagline;
@@ -1786,64 +1523,6 @@ function LightTagline({ size, te = false }: { size: number; te?: boolean }) {
       <span className="text-cherry">{b}</span>
       <span className="text-white/60"> · </span>
       <span className="text-sun">{c}</span>
-    </div>
-  );
-}
-
-function OfferIcons({ tile, label }: { tile: number; label: number }) {
-  const items: [string, ReactNode, ReactNode][] = [
-    ["bg-white", <SlideScene key="s" className="w-[150%] max-w-none" />, <>Soft<br />Play</>],
-    ["bg-cherry", <Car key="c" className="w-[78%]" color="#ffffff" />, <>Ride-on<br />Cars</>],
-    ["bg-sun", <span key="t" style={{ fontSize: tile * 0.5, lineHeight: 1 }}>🧸</span>, <>Toys, Stationery<br />&amp; Gifts</>],
-    ["bg-white", <PartyCake key="p" className="w-[70%]" />, <>Parties &amp;<br />Events</>],
-  ];
-  return (
-    <div className="flex justify-center" style={{ gap: tile * 0.35 }}>
-      {items.map(([bg, art, text], i) => (
-        <div key={i} className="flex flex-col items-center">
-          <div
-            className={`grid place-items-center overflow-hidden rounded-full ${bg} shadow-xl`}
-            style={{ width: tile, height: tile, border: `${tile * 0.05}px solid #fff` }}
-          >
-            {art}
-          </div>
-          <div className="mt-2 text-center font-display leading-[1.02] text-white [text-shadow:0_2px_8px_rgb(15_118_110/0.6)]" style={{ fontSize: label }}>
-            {text}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// Survey for everyone (Google Form). QR in /public/qr-survey.svg points to https://forms.gle/jiejcRve7CuJjSju5
-function SurveyQr({ qr, text = qr * 0.24 }: { qr: number; text?: number }) {
-  return (
-    <div className="flex items-center rounded-3xl bg-white text-left shadow-xl" style={{ gap: qr * 0.14, padding: qr * 0.1 }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/qr-survey.svg" alt="QR code for our survey" style={{ width: qr, height: qr }} />
-      <div className="font-display leading-[1.05] text-ink" style={{ fontSize: text, paddingRight: text * 0.5 }}>
-        <span className="text-cherry">Tell us what</span>
-        <br />
-        you&apos;d love!
-      </div>
-    </div>
-  );
-}
-
-// Opening banners: city only (no street address, no prices; the age is on the round badge).
-function CityPill({ size }: { size: number }) {
-  return (
-    <div className="rotate-[-2deg] rounded-full bg-sun font-display text-ink shadow-xl" style={{ fontSize: size, padding: `${size * 0.22}px ${size * 0.7}px` }}>
-      📍 {BUSINESS.city}
-    </div>
-  );
-}
-
-function TrustLine({ size }: { size: number }) {
-  return (
-    <div className="rounded-full bg-ink/75 font-bold text-white" style={{ fontSize: size, padding: `${size * 0.3}px ${size * 0.9}px` }}>
-      ✅ Safe · Soft · Clean · CCTV · Seating for parents
     </div>
   );
 }
@@ -1864,32 +1543,6 @@ function InfoSticker({ top, bottom, size = 150, className = "" }: { top: string;
     </div>
   );
 }
-
-// Small confetti specks in the bunting colours, for the empty side spaces.
-// Each item: [left px, top px, kind (0 dot, 1 strip), colour index, rotation].
-type Speck = [number, number, 0 | 1, number, number];
-function Specks({ items }: { items: Speck[] }) {
-  return (
-    <>
-      {items.map(([x, y, kind, c, r], i) => (
-        <span
-          key={i}
-          className={`absolute ${BUNTING[c % BUNTING.length]} ${kind ? "rounded-sm" : "rounded-full"} opacity-80`}
-          style={{ left: x, top: y, width: kind ? 9 : 13, height: kind ? 22 : 13, transform: `rotate(${r}deg)` }}
-        />
-      ))}
-    </>
-  );
-}
-
-const POST_SPECKS: Speck[] = [
-  [70, 470, 1, 0, 20], [190, 520, 0, 1, 0], [120, 660, 1, 3, -30], [215, 740, 0, 4, 0], [60, 780, 0, 0, 0],
-  [880, 545, 0, 4, 0], [1000, 580, 1, 1, 35], [870, 690, 1, 0, -20], [1010, 760, 0, 3, 0], [930, 800, 0, 1, 0],
-];
-const STORY_SPECKS: Speck[] = [
-  [70, 1010, 1, 0, 20], [130, 1150, 0, 1, 0], [60, 1270, 1, 3, -30], [150, 1360, 0, 4, 0], [120, 840, 0, 0, 0],
-  [960, 870, 0, 4, 0], [1010, 1010, 1, 1, 35], [940, 1160, 0, 0, 0], [1015, 1290, 1, 3, -20], [930, 1380, 0, 1, 0],
-];
 
 /* ---------- print pamphlets: parents (A5, 2 sides) and school trips (A4) ---------- */
 
@@ -2042,7 +1695,8 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
       <SunRays />
       <Bunting top={0} count={20} />
       <Cloud className="absolute left-4 top-[250px] w-32 opacity-80" color="#ffffff" />
-      <OpeningDateBadge size={210} te={te} className="absolute right-7 top-[100px]" />
+      {/* no opening date here, so the pamphlet can be reused after the opening */}
+      <Cloud className="absolute right-6 top-[130px] w-32 opacity-80" color="#ffffff" />
       <div className="absolute inset-x-0 top-[98px] flex flex-col items-center text-center text-white">
         <KidsLogo jisi={172} />
         <div className={`${te ? "mt-5" : "mt-2"} font-display leading-none [text-shadow:0_3px_0_rgb(18_53_91/0.25)]`} style={{ fontSize: te ? 50 : 54 }}>
@@ -2053,7 +1707,7 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
           <span className="text-sun">{t.tagline[2]}</span>
         </div>
         {/* 8 attractions in 2 rows of 4 */}
-        <div className={`${te ? "mt-5" : "mt-7"} grid grid-cols-4`} style={{ columnGap: 30, rowGap: te ? 6 : 8 }}>
+        <div className={`${te ? "mt-5" : "mt-7"} grid grid-cols-4`} style={{ columnGap: 30, rowGap: te ? 16 : 8 }}>
           {ICONS.map(({ label, Art }, i) => (
             <div key={label} className="flex w-[160px] flex-col items-center">
               <div className="grid h-[102px] w-[102px] place-items-center overflow-hidden rounded-full border-[6px] border-white bg-white shadow-xl">
@@ -2065,7 +1719,7 @@ function PamphletSide({ lang }: { lang: "en" | "te" }) {
             </div>
           ))}
         </div>
-        <div className={`${te ? "mt-6" : "mt-7"} rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl`}>
+        <div className={`${te ? "mt-3" : "mt-7"} rotate-[-2deg] rounded-full bg-sun px-8 py-2 font-display text-[36px] leading-tight text-ink shadow-xl`}>
           {t.offer}
         </div>
         <div className={`${te ? "mt-5" : "mt-6"} flex items-center gap-5`}>
@@ -2214,54 +1868,6 @@ const PAMPHLETS: BannerDef[] = [
 
 export const BANNERS: BannerDef[] = [
   {
-    // photo spot: kids stand between the wings
-    id: "sticker-wings",
-    title: "Wall sticker · balloon wings",
-    size: "stickerWings",
-    render: () => (
-      <Frame size="stickerWings" still className="bg-transparent">
-        <style>{`html,body{background:transparent!important} @page { size: ${SIZES.stickerWings.w}px ${SIZES.stickerWings.h}px; margin: 0 } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }`}</style>
-        <WingsSticker />
-      </Frame>
-    ),
-  },
-  {
-    // goes on the floor in front of the wings
-    id: "sticker-floor",
-    title: "Floor sticker · Stand here & fly",
-    size: "stickerFloor",
-    render: () => (
-      <Frame size="stickerFloor" still className="bg-transparent">
-        <style>{`html,body{background:transparent!important} @page { size: ${SIZES.stickerFloor.w}px ${SIZES.stickerFloor.h}px; margin: 0 } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }`}</style>
-        <FloorSticker />
-      </Frame>
-    ),
-  },
-  {
-    // photo frame: middle is cut out, kids stand inside it
-    id: "sticker-frame",
-    title: "Wall sticker · My Happy Day photo frame",
-    size: "stickerFrame",
-    render: () => (
-      <Frame size="stickerFrame" still className="bg-transparent">
-        <style>{`html,body{background:transparent!important} @page { size: ${SIZES.stickerFrame.w}px ${SIZES.stickerFrame.h}px; margin: 0 } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }`}</style>
-        <PhotoFrameSticker />
-      </Frame>
-    ),
-  },
-  {
-    // true scale: 1 ft = 200 px; stick the bottom edge on the floor
-    id: "sticker-height",
-    title: "Wall sticker · giraffe height chart",
-    size: "stickerHeight",
-    render: () => (
-      <Frame size="stickerHeight" still className="bg-transparent">
-        <style>{`html,body{background:transparent!important} @page { size: ${SIZES.stickerHeight.w}px ${SIZES.stickerHeight.h}px; margin: 0 } * { -webkit-print-color-adjust: exact; print-color-adjust: exact }`}</style>
-        <HeightChartSticker />
-      </Frame>
-    ),
-  },
-  {
     // WhatsApp / Instagram / Google profile picture: the apps crop it to a circle, so everything sits inside the middle circle
     id: "logo-round",
     title: "Logo · round (profile picture)",
@@ -2340,222 +1946,11 @@ export const BANNERS: BannerDef[] = [
   ...PRINT_BANNERS,
   ...SCAN_CARDS,
   ...NOTICES,
-  ...WELCOME,
   ...SIGN_BOARDS,
-  ...BOARD_STRIP,
+  ...SELFIE,
+  ...BILL_BOOK,
   ...VISITING_CARD,
   ...MEMBER_CARD,
-  ...LED_BOARD,
-  ...WALL_BOARD,
-  ...NAME_BOARD,
-  ...SHOP_LABELS,
-  {
-    id: "opening-flex",
-    title: "Opening Soon · print flex banner",
-    size: "flex",
-    render: () => (
-      <Frame size="flex" still className="bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
-        <div className="absolute inset-0 bg-confetti opacity-50" />
-        <Bunting top={0} count={32} />
-        <Cloud className="absolute left-[40px] top-[470px] w-40 opacity-80" color="#ffffff" />
-        <Cloud className="absolute left-[1000px] top-[90px] w-36 opacity-70" color="#ffffff" />
-        <Star className="absolute left-[1060px] top-[520px] w-12" />
-        <Star className="absolute left-[80px] top-[120px] w-10" />
-
-        {/* left: name, tagline, headline, city */}
-        <div className="absolute left-[60px] top-[80px] flex w-[1000px] flex-col items-center text-center text-white">
-          <KidsLogo jisi={150} hideName />
-          <div className="mt-3">
-            <LightTagline size={56} />
-          </div>
-          <h1 className="mt-3 font-display text-[150px] leading-[0.9] [text-shadow:0_6px_24px_rgb(15_118_110/0.55)]">{OPENING.when}</h1>
-          <div className="mt-5">
-            <CityPill size={50} />
-          </div>
-        </div>
-
-        {/* right: what's coming + survey */}
-        <div className="absolute right-[40px] top-[180px] flex w-[680px] flex-col items-center gap-5">
-          <OfferIcons tile={128} label={30} />
-          <SurveyQr qr={240} text={46} />
-        </div>
-
-        <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
-        <div className="absolute bottom-[130px] left-[60px]">
-          <Car className="w-40 -scale-x-100" color="var(--color-cherry)" balloons />
-        </div>
-        <div className="absolute bottom-[130px] left-[560px]">
-          <Car className="w-32" color="var(--color-sun)" />
-        </div>
-        <ContactBar text="WhatsApp for opening offers" place="none" />
-      </Frame>
-    ),
-  },
-  {
-    id: "opening-poster",
-    title: "Opening Soon · print poster",
-    size: "poster",
-    render: () => (
-      <Frame size="poster" still className="bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
-        <div className="absolute inset-0 bg-confetti opacity-50" />
-        <Bunting top={0} count={22} />
-        <Cloud className="absolute left-6 top-[470px] w-40 opacity-80" color="#ffffff" />
-        <Cloud className="absolute right-6 top-[640px] w-36 opacity-70" color="#ffffff" />
-        <Star className="absolute left-16 top-[760px] w-12" />
-        <Star className="absolute right-20 top-[860px] w-10" />
-
-        <div className="relative flex flex-col items-center pt-[140px] text-center text-white">
-          <KidsLogo jisi={180} hideName />
-          <div className="mt-5">
-            <LightTagline size={64} />
-          </div>
-          <h1 className="mt-5 font-display text-[150px] leading-[0.9] [text-shadow:0_6px_24px_rgb(15_118_110/0.55)]">{OPENING.when}</h1>
-          <div className="mt-8">
-            <CityPill size={56} />
-          </div>
-          <div className="mt-10">
-            <OfferIcons tile={180} label={40} />
-          </div>
-          <div className="mt-8">
-            <SurveyQr qr={300} text={54} />
-          </div>
-        </div>
-
-        {/* playground fills the space above the road (frozen for print) */}
-        <div className="absolute inset-x-0 bottom-[136px] h-[230px]">
-          <HeroScene className="absolute inset-0 h-full w-full" />
-        </div>
-        <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
-        <ContactBar text="WhatsApp for opening offers" place="none" />
-      </Frame>
-    ),
-  },
-  {
-    id: "opening-poster-wide",
-    title: "Opening Soon · print poster, landscape",
-    size: "posterWide",
-    render: () => (
-      <Frame size="posterWide" still className="bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
-        <div className="absolute inset-0 bg-confetti opacity-50" />
-        <Bunting top={0} count={28} />
-        <Cloud className="absolute left-[1240px] top-[540px] w-28 opacity-80" color="#ffffff" />
-        <Star className="absolute left-[60px] top-[110px] w-10" />
-        <Star className="absolute left-[900px] top-[560px] w-9" />
-
-        {/* left: name, tagline, headline, city */}
-        <div className="absolute left-[40px] top-[120px] flex w-[860px] flex-col items-center text-center text-white">
-          <KidsLogo jisi={130} hideName />
-          <div className="mt-3">
-            <LightTagline size={50} />
-          </div>
-          <h1 className="mt-4 whitespace-nowrap font-display text-[116px] leading-[0.9] [text-shadow:0_6px_24px_rgb(15_118_110/0.55)]">{OPENING.when}</h1>
-          <div className="mt-6">
-            <CityPill size={46} />
-          </div>
-        </div>
-
-        {/* right: what's coming + survey */}
-        <div className="absolute right-[30px] top-[110px] flex w-[580px] flex-col items-center gap-6">
-          <OfferIcons tile={118} label={27} />
-          <SurveyQr qr={225} text={42} />
-        </div>
-
-        {/* playground on the road (frozen for print) */}
-        <div className="absolute bottom-[136px] left-[300px] right-0 h-[220px]">
-          <HeroScene className="absolute inset-0 h-full w-full" />
-        </div>
-        <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
-        <div className="absolute bottom-[130px] left-[60px]">
-          <Car className="w-36 -scale-x-100" color="var(--color-cherry)" balloons />
-        </div>
-        <ContactBar text="WhatsApp for opening offers" place="none" />
-      </Frame>
-    ),
-  },
-  {
-    id: "opening-post",
-    title: "Opening Soon · Instagram post",
-    size: "post",
-    render: () => (
-      <Frame size="post" className="ig-anim bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
-        <div className="absolute inset-0 bg-confetti opacity-50" />
-        <Bunting top={0} count={20} />
-        <Cloud className="absolute left-6 top-[300px] w-36 opacity-80" color="#ffffff" />
-        <Cloud className="absolute right-6 top-[420px] w-32 opacity-70" color="#ffffff" />
-        <Star className="absolute left-16 top-[560px] w-12" />
-        <Star className="absolute right-20 top-[620px] w-9" />
-        <Specks items={POST_SPECKS} />
-        <div className="relative flex flex-col items-center pt-[124px] text-center text-white">
-          <KidsLogo jisi={156} hideName />
-          <div className="mt-4">
-            <LightTagline size={50} />
-          </div>
-          <h1 className="mt-4 font-display text-[112px] leading-[0.9] [text-shadow:0_6px_24px_rgb(15_118_110/0.55)]">{OPENING.when}</h1>
-          <div className="mt-6">
-            <CityPill size={42} />
-          </div>
-          <div className="mt-6">
-            <OfferIcons tile={108} label={26} />
-          </div>
-        </div>
-        <div className="absolute inset-x-0 bottom-[120px] h-[16px] bg-[repeating-linear-gradient(90deg,#ffffff_0_40px,var(--color-grape)_40px_80px)] opacity-80" />
-        {/* cars drive across the road, bonnet first (the Car art faces left, so the right-going car is mirrored), passing behind the survey card */}
-        <div className="ig-drive-back absolute bottom-[130px] left-0">
-          <Car className="w-28 animate-bob [animation-delay:-1s]" color="var(--color-sun)" />
-        </div>
-        <div className="ig-drive absolute bottom-[130px] left-0">
-          <Car className="w-32 -scale-x-100 animate-bob" color="var(--color-cherry)" balloons />
-        </div>
-        <div className="absolute inset-x-0 bottom-[128px] flex justify-center">
-          <SurveyQr qr={124} />
-        </div>
-        <ContactBar text="WhatsApp for opening offers" place="none" />
-      </Frame>
-    ),
-  },
-  {
-    id: "opening-story",
-    title: "Opening Soon · WhatsApp status / Instagram story",
-    size: "story",
-    render: () => (
-      <Frame size="story" className="bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
-        <div className="absolute inset-0 bg-confetti opacity-50" />
-        <Bunting top={0} count={20} />
-        <Cloud className="absolute left-8 top-[520px] w-44 opacity-80" color="#ffffff" />
-        <Cloud className="absolute right-8 top-[700px] w-40 opacity-70" color="#ffffff" />
-        <Star className="absolute left-20 top-[900px] w-14" />
-        <Star className="absolute right-16 top-[1080px] w-10" />
-        <Specks items={STORY_SPECKS} />
-        <div className="relative z-10 flex flex-col items-center pt-[160px] text-center text-white">
-          <KidsLogo jisi={176} hideName />
-          <div className="mt-6">
-            <LightTagline size={64} />
-          </div>
-          <h1 className="mt-8 font-display text-[164px] leading-[0.88] [text-shadow:0_6px_24px_rgb(15_118_110/0.55)]">
-            Opening
-            <br />
-            Soon!
-          </h1>
-          <div className="mt-7">
-            <CityPill size={50} />
-          </div>
-          <div className="mt-8">
-            <OfferIcons tile={144} label={34} />
-          </div>
-          <div className="mt-10">
-            <TrustLine size={28} />
-          </div>
-          <div className="mt-10">
-            <SurveyQr qr={210} />
-          </div>
-        </div>
-        <div className="absolute inset-x-0 bottom-[120px] h-[300px]">
-          <HeroScene className="absolute inset-0 h-full w-full" />
-        </div>
-        <ContactBar text="WhatsApp for opening offers" place="none" />
-      </Frame>
-    ),
-  },
   {
     id: "tickets-post",
     title: "Play Time Tickets · Instagram post",
