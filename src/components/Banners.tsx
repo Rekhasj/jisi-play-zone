@@ -5,6 +5,7 @@ import { BIRTHDAY_ADDONS, BIRTHDAY_OPTIONS, BUSINESS, MEMBERSHIPS, PRICING } fro
 import { Rocket, SlideScene, SunFace, TrampolineScene, Trophy } from "./Illustrations";
 import { BallPitScene, BridgeScene, CaterpillarScene, ClimbScene, HeroScene, PartyScene, PunchingBagScene, SandpitScene, SwingsOnlyScene } from "./Scenes";
 import { JiSiKids } from "./Kids";
+import { SelfieFrame } from "./SelfieFrame";
 import { JiSiWordmark, KidsWordmark, PlayShopCelebrate } from "./Wordmark";
 import { Bike, Car, Cloud, Mascot, Star, WhatsAppIcon } from "./ui";
 
@@ -1265,62 +1266,23 @@ const SIGN_BOARDS: BannerDef[] = [
   },
 ];
 
-/* ---------- selfie photo frame (3 x 2.5 ft, window cut out; 400 px = 1 ft) ---------- */
-
-// 400 px = 1 ft. Frame 3 x 2.5 ft, window 2.4 x 1.6 ft: room for 2-3 kids standing close, head and shoulders.
-// The grey area with the dashed line is cut out by the printer, so nothing in it is printed for real.
-// Outer box includes the 10 px white ring; the grey cut area inside it is exactly 960 x 640 px = 2.4 x 1.6 ft.
-const SELFIE_WINDOW = { left: 110, top: 146, w: 980, h: 660 };
+/* ---------- selfie photo frame (3 x 2.5 ft, shaped board, window cut out): drawn in SelfieFrame.tsx ---------- */
 
 const SELFIE: BannerDef[] = [
   {
     id: "selfie-frame",
     title: "Selfie photo frame · 3 × 2.5 ft",
     size: "selfieFrame",
-    render: () => {
-      const W = SELFIE_WINDOW;
-      return (
-        <Frame size="selfieFrame" still className={PRINT_BG}>
-          <SunRays />
-          <Bunting top={0} count={22} />
-          <div className="absolute inset-0 bg-confetti opacity-30" />
-          <div className="absolute inset-x-0 top-[64px] text-center font-display text-[64px] leading-none text-white [text-shadow:0_4px_0_rgb(18_53_91/0.35)]">
-            Fun Time at <span className="text-sun">JiSi Play Zone!</span> 🎈
+    render: () => (
+      <Frame size="selfieFrame" still>
+        <SelfieFrame>
+          <LightTagline size={45} />
+          <div className="flex items-center gap-[12px] whitespace-nowrap rounded-full bg-ink px-[22px] py-[11px] font-display text-[36px] leading-none text-white">
+            <InstagramIcon size={42} /> Tag us <span className="text-sun">{PRINT_LINKS.insta}</span>
           </div>
-
-          {/* side decorations */}
-          <Star className="absolute left-[24px] top-[230px] h-[58px] w-[58px]" />
-          <Star className="absolute left-[34px] top-[440px] h-[42px] w-[42px]" color="var(--color-cherry)" />
-          <Star className="absolute left-[24px] top-[620px] h-[54px] w-[54px]" color="var(--color-sky-soft)" />
-          <Star className="absolute right-[28px] top-[250px] h-[48px] w-[48px]" color="var(--color-cherry)" />
-          <Star className="absolute right-[22px] top-[450px] h-[60px] w-[60px]" />
-          <Star className="absolute right-[36px] top-[650px] h-[40px] w-[40px]" color="var(--color-sky-soft)" />
-
-          {/* the cut-out window (printer cuts along the dashed line) */}
-          <div
-            className="absolute grid place-items-center rounded-[48px] border-[10px] border-white bg-[#e5e7eb] shadow-[0_0_0_10px_rgb(255_209_102)]"
-            style={{ left: W.left, top: W.top, width: W.w, height: W.h }}
-          >
-            <div className="absolute inset-0 rounded-[38px] border-[4px] border-dashed border-[#ec008c]" />
-            <div className="text-center font-sans font-bold leading-tight text-[#6b7280]">
-              <div className="text-[52px]">✂ CUT OUT THIS AREA</div>
-              <div className="mt-3 text-[30px]">Cut along the pink dashed line · window 2.4 ft × 1.6 ft</div>
-            </div>
-          </div>
-
-          {/* bottom: logo left, tagline + Instagram right */}
-          <div className="absolute inset-x-[90px] bottom-[26px] flex items-end justify-between">
-            <KidsLogo jisi={110} />
-            <div className="mb-[4px] flex flex-col items-end gap-4">
-              <LightTagline size={44} />
-              <div className="flex items-center gap-3 rounded-full bg-ink px-6 py-[10px] font-display text-[38px] leading-none text-white">
-                <InstagramIcon size={42} /> Tag us <span className="text-sun">{PRINT_LINKS.insta}</span>
-              </div>
-            </div>
-          </div>
-        </Frame>
-      );
-    },
+        </SelfieFrame>
+      </Frame>
+    ),
   },
 ];
 
