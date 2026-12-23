@@ -4,8 +4,10 @@ import type { ReactNode } from "react";
 import { BIRTHDAY_ADDONS, BIRTHDAY_OPTIONS, BUSINESS, MEMBERSHIPS, PRICING } from "@/data/site";
 import { Rocket, SlideScene, SunFace, TrampolineScene, Trophy } from "./Illustrations";
 import { BallPitScene, BridgeScene, CaterpillarScene, ClimbScene, HeroScene, PartyScene, PunchingBagScene, SandpitScene, SwingsOnlyScene } from "./Scenes";
+import { BirthdayPoster } from "./BirthdayPoster";
 import { JiSiKids } from "./Kids";
 import { SelfieFrame } from "./SelfieFrame";
+import { ShutterDesign, ShutterGuide } from "./ShutterDesign";
 import { JiSiWordmark, KidsWordmark, PlayShopCelebrate } from "./Wordmark";
 import { Bike, Car, Cloud, Mascot, Star, WhatsAppIcon } from "./ui";
 
@@ -30,6 +32,8 @@ export const SIZES = {
   a5: { w: 1080, h: 1527, label: "Pamphlet · A5 (148 × 210 mm)" },
   sunboard: { w: 1200, h: 1200, label: "Sunboard · 2 × 2 ft" },
   billPage: { w: 1480, h: 2100, label: "Bill book page · A5 (148 × 210 mm)" },
+  shutter: { w: 1500, h: 1000, label: "Shutter painting · 15 × 10 ft" },
+  shutterGuide: { w: 1587, h: 1123, label: "Painter's guide · A3" },
   selfieFrame: { w: 1200, h: 1000, label: "Selfie frame · 3 × 2.5 ft (window cut out)" },
   a4: { w: 1080, h: 1527, label: "Flyer · A4 (210 × 297 mm)" },
 } as const;
@@ -1286,6 +1290,35 @@ const SELFIE: BannerDef[] = [
   },
 ];
 
+/* ---------- rolling shutter painting (15 x 10 ft): drawn in ShutterDesign.tsx ---------- */
+
+const SHUTTER_TEXT = { phone: BUSINESS.phoneDisplay, hours: "Open all 7 days · 10 AM – 8 PM" };
+const SHUTTER: BannerDef[] = [
+  { id: "shutter", title: "Shutter painting, round logo · 15 × 10 ft", size: "shutter", render: () => <Frame size="shutter" still><ShutterDesign {...SHUTTER_TEXT} /></Frame> },
+  { id: "shutter-guide", title: "Shutter painter's guide · A3", size: "shutterGuide", render: () => <Frame size="shutterGuide" still><ShutterGuide {...SHUTTER_TEXT} /></Frame> },
+];
+
+/* ---------- birthday poster for the pin board (A4, one sheet per child): drawn in BirthdayPoster.tsx ---------- */
+
+const BIRTHDAY_POSTER: BannerDef[] = [
+  {
+    id: "birthday-poster",
+    title: "Birthday poster for the pin board · A4, holds a 4 × 6 in photo",
+    size: "a4",
+    render: () => (
+      <Frame size="a4" still className={PRINT_BG}>
+        <SunRays />
+        <BirthdayPoster phone={BUSINESS.phoneDisplay}>
+          <Bunting top={0} count={20} />
+          <div className="absolute inset-x-0 top-[74px] flex justify-center">
+            <KidsLogo jisi={92} />
+          </div>
+        </BirthdayPoster>
+      </Frame>
+    ),
+  },
+];
+
 /* ---------- bill book pages: JiSi Store and JiSi Celebrations (A5, 148 x 210 mm, 10 px = 1 mm). Not GST registered: plain bills, no tax lines ---------- */
 
 // Lines under the items: label, row height, highlighted (the total).
@@ -1910,6 +1943,8 @@ export const BANNERS: BannerDef[] = [
   ...NOTICES,
   ...SIGN_BOARDS,
   ...SELFIE,
+  ...BIRTHDAY_POSTER,
+  ...SHUTTER,
   ...BILL_BOOK,
   ...VISITING_CARD,
   ...MEMBER_CARD,

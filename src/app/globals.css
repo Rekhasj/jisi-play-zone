@@ -225,23 +225,6 @@ h1, h2, h3, h4, .font-display {
   animation: none !important;
 }
 
-/* Instagram post (opening-post): only the cars move, like the website's road. Text, logo, badge, icons and confetti stay still. */
-.ig-anim :not(.ig-drive, .ig-drive-back, .ig-drive *, .ig-drive-back *) { animation: none !important; }
-/* Every timing divides 8 s, so a recording loops cleanly. */
-.ig-anim .ig-drive { animation: ig-drive 8s linear infinite; }
-.ig-anim .ig-drive-back { animation: ig-drive-back 8s linear infinite -7.8125s; }
-.ig-anim .animate-bob { animation-duration: 2s; }
-/* the cars drive bonnet first, so their wheels turn the other way from the website road */
-.ig-anim .wheel { animation-duration: 0.5s; animation-direction: reverse; }
-@keyframes ig-drive {
-  from { transform: translateX(-180px); }
-  to { transform: translateX(1100px); }
-}
-@keyframes ig-drive-back {
-  from { transform: translateX(1100px); }
-  to { transform: translateX(-180px); }
-}
-
 /* Telugu print pieces: Latin letters, numbers and the logo stay in the usual fonts,
    Telugu letters fall back to the Telugu Baloo (the usual fonts have no Telugu letters). */
 .lang-te {
