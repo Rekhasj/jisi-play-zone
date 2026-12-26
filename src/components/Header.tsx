@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BUSINESS, NAV_LINKS, PARTY_AREA_OFFER, telLink } from "@/data/site";
+import { BUSINESS, NAV_LINKS, OPENING_DAY, PARTY_AREA_OFFER, isBeforeOpening, telLink } from "@/data/site";
 import { rupee } from "./ui";
 import { JiSiKids } from "./Kids";
 import { JiSiWordmark } from "./Wordmark";
@@ -36,16 +36,20 @@ export function Logo({ light }: { light?: boolean }) {
   );
 }
 
+const OPEN_DAYS = "🕚 Open all 7 days";
 const RIBBON = [
   "🧦 Please remember to bring your socks!",
   `🎉 Party hall + decoration for every celebration from ${rupee(PARTY_AREA_OFFER.price)}`,
-  "🕚 Open all 7 days",
+  OPEN_DAYS,
   "🚗 Car, bike & scooty rides: ₹50 for 2 rounds",
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Until the opening day the ribbon shows the date instead of "Open all 7 days".
+  const [beforeOpening, setBeforeOpening] = useState(false);
+  useEffect(() => setBeforeOpening(isBeforeOpening()), []);
 
   // Phones: open WhatsApp, Google Maps and review links from this tab, so coming back shows the website
   // (a new tab came back as a blank screen on iPhone). Computers keep the new tab for WhatsApp Web.
@@ -83,7 +87,7 @@ export default function Header() {
         <div className="overflow-hidden bg-grape-dark py-1.5 text-sm font-semibold text-white">
           <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
             {[...RIBBON, ...RIBBON].map((t, i) => (
-              <span key={i}>{t}</span>
+              <span key={i}>{beforeOpening && t === OPEN_DAYS ? `🎉 Opening ${OPENING_DAY.label}` : t}</span>
             ))}
           </div>
         </div>

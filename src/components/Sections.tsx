@@ -63,7 +63,7 @@ export function About() {
             bounce and make new friends while parents relax nearby.
           </p>
           <p className="mt-3 text-lg text-ink/80">
-            Celebrate birthdays, baby showers, naming ceremonies and family get-togethers here: the party hall and decoration for you, the play zone for the kids, all in one place.
+            Celebrate birthdays, baby showers, naming ceremonies, anniversaries and family get-togethers here: the party hall and decoration for you, the play zone for the kids, all in one place.
           </p>
           <ul className="mt-5 grid grid-cols-2 gap-2.5">
             {[
@@ -243,9 +243,9 @@ export function Pricing() {
           <ul data-reveal="left" className="sticker-sm space-y-2 rounded-3xl bg-white p-5 font-medium">
             <li className="font-display text-xl text-ink">Good to know</li>
             {PRICING.notes.map((n) => (
-              <li key={n} className="flex gap-2 text-sm">
-                <span>🧦</span>
-                {n}
+              <li key={n.text} className="flex gap-2 text-sm">
+                <span>{n.icon}</span>
+                {n.text}
               </li>
             ))}
           </ul>

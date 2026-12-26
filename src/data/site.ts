@@ -57,7 +57,7 @@ export const HERO_SLIDES = [
   },
   {
     title: "Parties Made Easy",
-    text: "Birthdays, baby showers, naming ceremonies & family get-togethers. Kids play while you celebrate!",
+    text: "Birthdays, baby showers, naming ceremonies, anniversaries & family get-togethers. Kids play while you celebrate!",
   },
   {
     title: "Safe, Clean, Soft & Fun",
@@ -108,9 +108,9 @@ export const PRICING = {
     { id: "weekend", days: "Sat & Sun", price: 300, art: "trampoline" },
   ],
   notes: [
-    "Socks are compulsory — bring your own or buy them at the counter",
-    "Kids under 3 must wear a diaper. Diapers available at the counter",
-    "Toddlers (1–3 yrs) get 20% off on weekdays",
+    { icon: "🧦", text: "Socks are compulsory — bring your own or buy them at the counter" },
+    { icon: "👶", text: "Kids under 3 must wear a diaper. Diapers available at the counter" },
+    { icon: "🏷️", text: "Toddlers (1–3 yrs) get 20% off on weekdays" },
   ],
 };
 
@@ -234,13 +234,15 @@ export const BIRTHDAY_POLICY = [
   "Cake, snacks and other add-ons are quoted separately — message or call us",
 ];
 
-// Shop at the counter: toys, books and gifts.
+// Shop at the counter: toys, books, stationery, gifts and snacks.
 export const SHOP_ITEMS: { name: string; text: string; art: ShopArtKey; bg: string }[] = [
   { name: "Toys", text: "Soft toys, puzzles & fun little games", art: "teddy", bg: "bg-sun-soft" },
   { name: "Books", text: "Story, colouring & activity books", art: "books", bg: "bg-sky-soft" },
-  { name: "Birthday gifts", text: "Lovely gifts for the birthday child", art: "gift", bg: "bg-pink-soft" },
-  { name: "Return gifts", text: "Gift bags for every little guest", art: "returnGifts", bg: "bg-lilac" },
+  { name: "Stationery", text: "Pens, pencils, colours & more", art: "stationery", bg: "bg-pink-soft" },
+  { name: "Birthday gifts", text: "Lovely gifts for the birthday child", art: "gift", bg: "bg-lilac" },
+  { name: "Return gifts", text: "Gift bags for every little guest", art: "returnGifts", bg: "bg-pink-soft" },
   { name: "Party supplies", text: "Balloons, caps, poppers & candles", art: "party", bg: "bg-sun-soft" },
+  { name: "Snacks", text: "Tasty treats at our snack corner", art: "snacks", bg: "bg-lilac" },
   { name: "Kids socks", text: "Socks are compulsory for kids in the play area", art: "socks", bg: "bg-sky-soft" },
 ];
 
@@ -266,7 +268,7 @@ export const FAQS = [
   { q: "What age group is the play zone for?", a: "Children aged 1 to 12 years. Kids under 3 must wear a diaper and be accompanied by a parent or guardian." },
   { q: "Are socks compulsory?", a: "Yes, socks are compulsory for kids inside the play area, for hygiene and safety. Bring your own or buy them at the counter." },
   { q: "Can we bring outside food?", a: "Outside food is not allowed. Snacks are available at our snack corner, outside the play area. For parties, you may bring your own cake." },
-  { q: "Can I book the party hall for a baby shower, naming ceremony or a family function?", a: "Yes! The party hall is for every celebration: birthdays, baby showers, naming ceremonies, family get-togethers and more. The kids can enjoy the play zone while you celebrate." },
+  { q: "Can I book the party hall for a baby shower, naming ceremony or a family function?", a: "Yes! The party hall is for every celebration: birthdays, baby showers, naming ceremonies, anniversaries, family get-togethers and more. The kids can enjoy the play zone while you celebrate." },
   { q: "How do I book a party?", a: "Fill the booking form or WhatsApp us. A 50% advance confirms your date and time." },
   { q: "Do I need to book play time in advance?", a: "Yes, advance booking is compulsory. Book your date and time slot on WhatsApp or call us before you come." },
 ];

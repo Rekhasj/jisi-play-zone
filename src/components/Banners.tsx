@@ -413,7 +413,8 @@ const RidesFeature = ({ size, te = false }: { size?: number; te?: boolean }) => 
     sub={te ? PAMPHLET_TEXT.te.ridesSub : "Car, bike or scooty"}
   />
 );
-// Membership is hidden on the posters and pamphlets for now: set this to true to show the "Membership available" box again.
+// Membership is hidden for now. Set this to true to bring back everything about it on the /banners page: the "Membership available"
+// box on posters and pamphlets, the membership card, the Instagram post and the part in the story. (The website itself: see page.tsx.)
 const SHOW_MEMBERSHIP = false;
 
 const MemberFeature = ({ size }: { size?: number }) => (
@@ -1069,59 +1070,23 @@ const SCAN_CARDS: BannerDef[] = [
 ];
 
 // Wall notice (A3, also fine at A4): rules for parents, kids and school groups. Keep in step with RULES in data/site.ts.
-const NOTICE = {
-  must: [
-    { icon: "🧦", title: "Socks compulsory", text: "For every child. Bring your own or buy at the counter." },
-    { icon: "👶", title: "Diaper compulsory", text: "For kids under 3. Diapers available at the counter." },
-  ],
-  parents: [
-    ["👀", "Stay with kids under 3 at all times"],
-    ["🏖️", "Watch little ones at the sandpit"],
-    ["👟", "No shoes in the play area"],
-    ["🍿", "No food or drinks in the play area"],
-    ["🤒", "Unwell? Please visit another day"],
-    ["💍", "Remove sharp items and jewellery"],
-    ["🎒", "Please look after your belongings"],
-  ],
-  kids: [
-    ["🤝", "Be kind: no pushing or rough play"],
-    ["🛝", "One at a time on the slides"],
-    ["⬇️", "Slide sitting down, feet first"],
-    ["🏖️", "Keep the ragi inside the sandpit"],
-    ["🚫", "No ragi in mouth, nose or ears"],
-    ["🧸", "Use the toys gently and share"],
-    ["🙋", "Need help? Tell our staff"],
-  ],
-  school: [
-    ["👩‍🏫", "Teachers stay with their students"],
-    ["🧦", "Socks for every student"],
-    ["📅", "Book your date in advance"],
-    ["🚶", "Enter and leave in a line"],
-  ],
-};
-
-function NoticeList({ title, color, items, cols = 1 }: { title: string; color: string; items: string[][]; cols?: 1 | 2 }) {
-  return (
-    <div className="min-w-0 flex-1 overflow-hidden rounded-[36px] bg-white shadow-lg">
-      <div className="px-7 py-3 font-display text-[36px] leading-none text-white" style={{ background: color }}>
-        {title}
-      </div>
-      <ul className={`grid gap-x-6 gap-y-5 px-5 py-6 ${cols === 2 ? "grid-cols-2" : ""}`}>
-        {items.map(([icon, text]) => (
-          <li key={text} className="flex items-center gap-3 text-[25px] font-semibold leading-tight text-ink">
-            <span className="w-9 shrink-0 text-center text-[30px] leading-none">{icon}</span>
-            {text}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+// The 7 play zone rules from the website (RULES in site.ts), plus slide and ragi safety. Short and big, so parents read them all.
+const NOTICE = [
+  ["🧦", "Socks compulsory"],
+  ["👶", "Diapers compulsory for kids under 3"],
+  ["👟", "No shoes in play area"],
+  ["👀", "Adult supervision for kids under 3"],
+  ["🍿", "No food or drinks inside play area"],
+  ["🤝", "No pushing or rough play"],
+  ["🛝", "Slide one at a time, feet first"],
+  ["🚫", "No ragi in mouth, nose or ears"],
+  ["🤒", "Kids unwell? Please visit another day"],
+];
 
 const NOTICES: BannerDef[] = [
   {
     id: "notice-rules",
-    title: "Wall notice · rules for parents, kids and school groups · A3",
+    title: "Wall notice · 9 simple rules · A3 and A4",
     size: "a4",
     render: () => (
       <Frame size="a4" still className="bg-gradient-to-b from-[var(--color-sky-soft)] via-[var(--color-lilac)] to-[var(--color-sun-soft)]">
@@ -1136,26 +1101,14 @@ const NOTICES: BannerDef[] = [
           </div>
         </div>
 
-        <div className="absolute inset-x-[48px] bottom-[86px] top-[336px] flex flex-col justify-evenly">
-          <div className="flex gap-6">
-            {NOTICE.must.map((m) => (
-              <div key={m.title} className="flex min-w-0 flex-1 items-center gap-3 rounded-[36px] border-[6px] border-cherry bg-white px-4 py-6 shadow-lg">
-                <span className="w-[92px] shrink-0 text-center text-[68px] leading-none">{m.icon}</span>
-                <div className="min-w-0">
-                  <div className="whitespace-nowrap font-display text-[37px] leading-none text-[color:var(--color-cherry-dark)]">{m.title}</div>
-                  <div className="mt-2 text-[23px] font-semibold leading-snug text-ink">{m.text}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="flex gap-6">
-            <NoticeList title="👨‍👩‍👧 Parents" color="var(--color-grape)" items={NOTICE.parents} />
-            <NoticeList title="🧒 Kids" color="#c2410c" items={NOTICE.kids} />
-          </div>
-          <div className="flex">
-            <NoticeList title="🚌 School groups & students" color="#12355b" items={NOTICE.school} cols={2} />
-          </div>
-          <div className="text-center font-display text-[34px] leading-none text-grape">Play zone for kids aged 1–12 years</div>
+        <div className="absolute inset-x-[36px] bottom-[86px] top-[336px] flex flex-col justify-evenly">
+          {NOTICE.map(([icon, text]) => (
+            <div key={text} className="flex h-[95px] items-center gap-6 rounded-[32px] bg-white px-7 shadow-lg">
+              <span className="w-[76px] shrink-0 text-center text-[58px] leading-none">{icon}</span>
+              <span className="whitespace-nowrap pt-2 font-display text-[48px] leading-none text-ink">{text}</span>
+            </div>
+          ))}
+          <div className="text-center font-display text-[34px] leading-none text-grape">For kids aged 1–12 · Socks &amp; diapers at the counter</div>
         </div>
 
         <div className="absolute inset-x-0 bottom-0 flex h-[86px] items-center justify-center bg-ink font-display text-[34px] text-white">
@@ -1887,6 +1840,32 @@ const PAMPHLETS: BannerDef[] = [
 
 /* ---------- the banners ---------- */
 
+const MEMBERSHIP_POST: BannerDef[] = [
+  {
+    id: "membership-post",
+    title: "Membership Cards · Instagram post",
+    size: "post",
+    render: () => (
+      <Frame size="post" className="bg-grape">
+        <div className="absolute inset-0 bg-confetti opacity-30" />
+        <Star className="absolute right-16 top-16 w-14" />
+        <div className="relative px-12 pt-12 text-white">
+          <Brand light scale={0.9} />
+          <h1 className="mt-6 font-display text-[100px] leading-[0.95]">
+            Play More, <span className="text-sun">Pay Less!</span>
+          </h1>
+          <p className="mt-2 text-[34px] font-semibold text-white/90">Membership cards · use any day, Monday to Sunday</p>
+          <div className="mt-12">
+            <MemberCards />
+          </div>
+          <p className="mt-8 text-center text-[30px] font-bold text-sun">🧦 Free socks on your first visit with every card</p>
+        </div>
+        <ContactBar text="Get your card on WhatsApp" />
+      </Frame>
+    ),
+  },
+];
+
 export const BANNERS: BannerDef[] = [
   {
     // WhatsApp / Instagram / Google profile picture: the apps crop it to a circle, so everything sits inside the middle circle
@@ -1974,7 +1953,7 @@ export const BANNERS: BannerDef[] = [
   ...SHUTTER,
   ...BILL_BOOK,
   ...VISITING_CARD,
-  ...MEMBER_CARD,
+  ...(SHOW_MEMBERSHIP ? MEMBER_CARD : []),
   {
     id: "tickets-post",
     title: "Play Time Tickets · Instagram post",
@@ -2004,29 +1983,7 @@ export const BANNERS: BannerDef[] = [
       </Frame>
     ),
   },
-  {
-    id: "membership-post",
-    title: "Membership Cards · Instagram post",
-    size: "post",
-    render: () => (
-      <Frame size="post" className="bg-grape">
-        <div className="absolute inset-0 bg-confetti opacity-30" />
-        <Star className="absolute right-16 top-16 w-14" />
-        <div className="relative px-12 pt-12 text-white">
-          <Brand light scale={0.9} />
-          <h1 className="mt-6 font-display text-[100px] leading-[0.95]">
-            Play More, <span className="text-sun">Pay Less!</span>
-          </h1>
-          <p className="mt-2 text-[34px] font-semibold text-white/90">Membership cards · use any day, Monday to Sunday</p>
-          <div className="mt-12">
-            <MemberCards />
-          </div>
-          <p className="mt-8 text-center text-[30px] font-bold text-sun">🧦 Free socks on your first visit with every card</p>
-        </div>
-        <ContactBar text="Get your card on WhatsApp" />
-      </Frame>
-    ),
-  },
+  ...(SHOW_MEMBERSHIP ? MEMBERSHIP_POST : []),
   {
     id: "birthday-post",
     title: `Party at ${inr(BASIC.price)} · Instagram post`,
@@ -2104,7 +2061,7 @@ export const BANNERS: BannerDef[] = [
       <Frame size="story" className="bg-gradient-to-b from-grape via-[var(--color-sky)] to-[var(--color-sky-soft)]">
         <div className="absolute inset-0 bg-confetti opacity-40" />
         <Bunting top={0} count={20} />
-        <div className="relative px-12 pt-24">
+        <div className={SHOW_MEMBERSHIP ? "relative px-12 pt-24" : "absolute inset-x-0 bottom-[120px] top-[70px] flex flex-col justify-evenly px-12"}>
           <div className="flex items-center justify-between">
             <Brand light scale={1.05} />
             <span className="rotate-3 rounded-full bg-sun px-7 py-2 font-display text-[36px] text-ink shadow-lg">Open all 7 days</span>
@@ -2115,16 +2072,20 @@ export const BANNERS: BannerDef[] = [
 
           <h2 className="mt-4 font-display text-[48px] text-white">🎟️ Play time tickets</h2>
           <div className="mt-2">
-            <TicketCards compact />
+            <TicketCards compact={SHOW_MEMBERSHIP} />
           </div>
           <div className="mt-6">
             <RidesStrip />
           </div>
 
-          <h2 className="mt-5 font-display text-[48px] text-ink">💳 Membership cards</h2>
-          <div className="mt-8">
-            <MemberCards compact />
-          </div>
+          {SHOW_MEMBERSHIP && (
+            <>
+              <h2 className="mt-5 font-display text-[48px] text-ink">💳 Membership cards</h2>
+              <div className="mt-8">
+                <MemberCards compact />
+              </div>
+            </>
+          )}
 
           <div className="sticker mt-5 flex items-center gap-5 rounded-[44px] bg-pink-soft px-7 py-3">
             <PartyScene className="w-52 shrink-0" accent="var(--color-grape)" />

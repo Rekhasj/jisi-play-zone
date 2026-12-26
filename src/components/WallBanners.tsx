@@ -3,11 +3,8 @@
 // Few words and big letters, so they can be read from the road. No prices or dates, so they stay correct for years.
 import type { ReactNode } from "react";
 import { PartyScene } from "./Scenes";
-import { GiftBox, PartyKit, ReturnGifts, TeddyBear } from "./ShopArt";
+import { GiftBox, PartyKit, PencilCup, Popcorn, ReturnGifts, TeddyBear } from "./ShopArt";
 import { Star, WhatsAppIcon } from "./ui";
-
-const INK = "var(--color-ink)";
-const S = { stroke: INK, strokeWidth: 2.5, strokeLinejoin: "round" as const };
 
 type Contact = { phone: string; web: string; insta: string; instaIcon: ReactNode };
 
@@ -103,37 +100,6 @@ export function PartyWall({ logo, contact }: { logo: ReactNode; contact: Contact
 
       <Footer h={158} k={1.15} contact={contact} label="Book your party: call or WhatsApp" place={["First Floor, Sri Krishna Traders Building", "Nethaji Road, beside Bheema Restaurant, Kuppam"]} />
     </div>
-  );
-}
-
-function PencilCup({ className = "" }: { className?: string }) {
-  const pencil = (x: number, top: number, tilt: number, color: string) => (
-    <g transform={`rotate(${tilt} ${x + 7} 70)`}>
-      <rect x={x} y={top + 16} width="14" height="60" fill={color} {...S} />
-      <path d={`M${x} ${top + 16} L${x + 7} ${top} L${x + 14} ${top + 16} Z`} fill="#f3d1a8" {...S} />
-      <path d={`M${x + 4.6} ${top + 5.5} L${x + 7} ${top} L${x + 9.4} ${top + 5.5} Z`} fill={INK} />
-    </g>
-  );
-  return (
-    <svg viewBox="0 0 120 120" className={className} aria-hidden>
-      {pencil(34, 16, -14, "var(--color-cherry)")}
-      {pencil(72, 16, 14, "var(--color-grass)")}
-      {pencil(53, 6, 0, "var(--color-sun)")}
-      <path d="M26 60 H94 L88 110 H32 Z" fill="var(--color-sky)" {...S} />
-      <path d="M28 74 H92 L90.6 86 H29.4 Z" fill="#fff" {...S} />
-    </svg>
-  );
-}
-
-function Popcorn({ className = "" }: { className?: string }) {
-  const puffs = [[36, 40, 12], [54, 28, 13], [74, 30, 13], [88, 42, 11], [46, 46, 12], [64, 42, 13], [80, 50, 11]];
-  return (
-    <svg viewBox="0 0 120 120" className={className} aria-hidden>
-      {puffs.map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="#fff3c4" {...S} />)}
-      <path d="M24 54 H98 L88 112 H34 Z" fill="#fff" {...S} />
-      <path d="M36.500 54 H49 L51.500 112 H43 Z M73 54 H85.500 L79 112 H70.500 Z M57 54 H65 L63.500 112 H58.500 Z" fill="var(--color-cherry)" />
-      <path d="M24 54 H98 L88 112 H34 Z" fill="none" {...S} />
-    </svg>
   );
 }
 
