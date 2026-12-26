@@ -8,6 +8,7 @@ import { BirthdayPoster } from "./BirthdayPoster";
 import { JiSiKids } from "./Kids";
 import { SelfieFrame } from "./SelfieFrame";
 import { ShutterDesign, ShutterGuide } from "./ShutterDesign";
+import { PartyWall, ShopWall } from "./WallBanners";
 import { JiSiWordmark, KidsWordmark, PlayShopCelebrate } from "./Wordmark";
 import { Bike, Car, Cloud, Mascot, Star, WhatsAppIcon } from "./ui";
 
@@ -25,6 +26,8 @@ export const SIZES = {
   post: { w: 1080, h: 1080, label: "Instagram post · 1080 × 1080" },
   story: { w: 1080, h: 1920, label: "WhatsApp status / story · 1080 × 1920" },
   flex: { w: 1800, h: 900, label: "Print flex banner · 6 × 3 ft" },
+  partyWall: { w: 3000, h: 800, label: "Party flex banner · 15 × 4 ft" },
+  shopWall: { w: 1800, h: 1200, label: "Shop flex banner · 6 × 4 ft" },
   posterWide: { w: 1500, h: 1000, label: "Print poster · 3 × 2 ft (landscape)" },
   card: { w: 1050, h: 600, label: "Visiting card · 3.5 × 2 in" },
   memberCard: { w: 1070, h: 675, label: "Membership card · 85.6 × 54 mm (PVC card size)" },
@@ -1300,6 +1303,29 @@ const SHUTTER: BannerDef[] = [
 
 /* ---------- birthday poster for the pin board (A4, one sheet per child): drawn in BirthdayPoster.tsx ---------- */
 
+const wallContact = (icon: number) => ({ phone: BUSINESS.phoneDisplay, web: PRINT_LINKS.web, insta: PRINT_LINKS.insta, instaIcon: <InstagramIcon size={icon} /> });
+const WALL_FLEX: BannerDef[] = [
+  {
+    id: "party-wall",
+    title: "Parties · flex banner 15 × 4 ft",
+    size: "partyWall",
+    render: () => (
+      <Frame size="partyWall" still>
+        <PartyWall logo={<NameLogo jisi={208} top={60} name="text-grape" zone="text-cherry-dark" />} contact={wallContact(53)} />
+      </Frame>
+    ),
+  },
+  {
+    id: "shop-wall",
+    title: "Toys, stationery, gifts & snacks · flex banner 6 × 4 ft",
+    size: "shopWall",
+    render: () => (
+      <Frame size="shopWall" still>
+        <ShopWall logo={<NameLogo jisi={200} top={46} name="text-sun" zone="text-white" word="Store" />} contact={wallContact(40)} />
+      </Frame>
+    ),
+  },
+];
 const BIRTHDAY_POSTER: BannerDef[] = [
   {
     id: "birthday-poster",
@@ -1943,6 +1969,7 @@ export const BANNERS: BannerDef[] = [
   ...NOTICES,
   ...SIGN_BOARDS,
   ...SELFIE,
+  ...WALL_FLEX,
   ...BIRTHDAY_POSTER,
   ...SHUTTER,
   ...BILL_BOOK,
