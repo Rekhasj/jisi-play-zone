@@ -14,7 +14,7 @@ export const BUSINESS = {
   mapPin: "12.742548,78.344961", // exact spot of the play zone (lat,lng), for the map on the website
   mapsLink: "https://maps.app.goo.gl/bL9P8qUKbcWVVngG9", // our Google Business Profile on Maps; also in /public/qr-location.svg
   reviewLink: "https://g.page/r/CQOecpqcDqHQEBM/review", // "write a Google review" page
-  instagram: "https://www.instagram.com/kidsplayzone_kuppam/", // change here when the username becomes jisiplayzone; the printed QR (/instagram) follows it
+  instagram: "https://www.instagram.com/jisiplayzone/", // the printed QR (/instagram) forwards here, so change it if the username ever changes
 };
 
 export const telLink = `tel:+${BUSINESS.phone}`;
