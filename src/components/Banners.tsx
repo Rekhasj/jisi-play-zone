@@ -1835,7 +1835,7 @@ const PAMPHLETS: BannerDef[] = [
             <div>
               <div className="font-display text-[40px] leading-none text-grape">Good to know</div>
               <ul className="mt-2 space-y-1 text-[24px] font-semibold text-ink">
-                <li>🕚 Weekday mornings, 11 am – 3 pm</li>
+                <li>🕚 Weekdays, 11 am – 3 pm</li>
                 <li>👧 Groups of 20–40 children</li>
                 <li>📅 Book your date in advance</li>
                 <li>🧦 Socks compulsory for children</li>
