@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { BIRTHDAY_OPTIONS, BUSINESS, FAQS, NAV_LINKS, OPENING_HOURS, TESTIMONIALS, telLink, whatsAppLink } from "@/data/site";
+import { BIRTHDAY_OPTIONS, BUSINESS, FAQS, NAV_LINKS, OPENING_DAY, OPENING_HOURS, TESTIMONIALS, isBeforeOpening, telLink, whatsAppLink } from "@/data/site";
 import { Logo } from "./Header";
 import { PlayShopCelebrate } from "./Wordmark";
 import { fmtTime } from "./Hero";
@@ -234,7 +234,12 @@ const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 
 export function Footer() {
   const [todayIdx, setTodayIdx] = useState(-1);
-  useEffect(() => setTodayIdx(new Date().getDay()), []);
+  const [beforeOpening, setBeforeOpening] = useState(false);
+  useEffect(() => {
+    // Before the opening day, show the date instead of highlighting today's hours.
+    if (isBeforeOpening()) setBeforeOpening(true);
+    else setTodayIdx(new Date().getDay());
+  }, []);
 
   return (
     <footer id="contact" className="relative bg-grape-dark text-white">
@@ -299,6 +304,9 @@ export function Footer() {
 
         <div>
           <h3 className="text-2xl text-sun">Opening Hours</h3>
+          {beforeOpening && (
+            <p className="mt-3 rounded-xl bg-sun px-3 py-1.5 text-sm font-bold text-ink">🎉 Opening {OPENING_DAY.label}</p>
+          )}
           <ul className="mt-3 space-y-1">
             {[1, 2, 3, 4, 5, 6, 0].map((d) => (
               <li

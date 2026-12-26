@@ -21,6 +21,11 @@ export const telLink = `tel:+${BUSINESS.phone}`;
 export const whatsAppLink = (message: string) =>
   `https://wa.me/${BUSINESS.phone}?text=${encodeURIComponent(message)}`;
 
+// Grand opening day. Until then the site shows "Opening 30 December" instead of "Open now";
+// from that day on, the normal opening hours take over by themselves.
+export const OPENING_DAY = { date: "2026-12-30", label: "30 December" };
+export const isBeforeOpening = (now = new Date()) => now < new Date(`${OPENING_DAY.date}T00:00:00`);
+
 // 0 = Sunday ... 6 = Saturday. Times in 24h "HH:MM".
 export const OPENING_HOURS: Record<number, { open: string; close: string }> = {
   0: { open: "10:00", close: "20:00" },

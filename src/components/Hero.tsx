@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BUSINESS, HERO_SLIDES, OPENING_HOURS, PARTY_AREA_OFFER, PRICING, whatsAppLink } from "@/data/site";
+import { BUSINESS, HERO_SLIDES, OPENING_DAY, OPENING_HOURS, PARTY_AREA_OFFER, PRICING, isBeforeOpening, whatsAppLink } from "@/data/site";
 import { HeroScene } from "./Scenes";
 import { PlayShopCelebrate } from "./Wordmark";
 import { Mascot, Road, Star, rupee } from "./ui";
@@ -16,6 +16,10 @@ function useOpenStatus() {
   useEffect(() => {
     const update = () => {
       const now = new Date();
+      if (isBeforeOpening(now)) {
+        setStatus({ open: false, text: `Opening ${OPENING_DAY.label}` });
+        return;
+      }
       const today = OPENING_HOURS[now.getDay()];
       const mins = now.getHours() * 60 + now.getMinutes();
       const toMin = (t: string) => {
@@ -44,8 +48,12 @@ export default function Hero() {
   const count = HERO_SLIDES.length;
   const [todayHours, setTodayHours] = useState("");
   useEffect(() => {
+    if (isBeforeOpening()) {
+      setTodayHours(`Opening ${OPENING_DAY.label}`);
+      return;
+    }
     const t = OPENING_HOURS[new Date().getDay()];
-    setTodayHours(`${fmtTime(t.open)}–${fmtTime(t.close)}`);
+    setTodayHours(`Today ${fmtTime(t.open)}–${fmtTime(t.close)}`);
   }, []);
 
   // Rotate the headline every few seconds.
@@ -134,7 +142,7 @@ export default function Hero() {
       {/* Quick-info bar: the things parents ask first */}
       <div className="relative z-10 mx-4 mt-5 grid grid-cols-2 gap-3 sm:mx-auto sm:max-w-5xl sm:grid-cols-4">
         {[
-          { icon: "⏰", bg: "bg-sun-soft", title: todayHours ? `Today ${todayHours}` : "Open all 7 days", sub: "Open all 7 days", href: "#contact" },
+          { icon: "⏰", bg: "bg-sun-soft", title: todayHours || "Open all 7 days", sub: "Open all 7 days", href: "#contact" },
           { icon: "🎟️", bg: "bg-lilac", title: `From ${rupee(PRICING.tickets[0].price)}`, sub: `per child · ${PRICING.session}`, href: "#pricing" },
           { icon: "🎂", bg: "bg-pink-soft", title: "Parties & celebrations", sub: `from just ${rupee(PARTY_AREA_OFFER.price)}`, href: "#birthday" },
           { icon: "📍", bg: "bg-sky-soft", title: BUSINESS.city, sub: "Get directions →", href: BUSINESS.mapsLink, external: true },
