@@ -270,7 +270,7 @@ export const FAQS = [
   { q: "Can we bring outside food?", a: "Outside food is not allowed. Snacks are available at our snack corner, outside the play area. For parties, you may bring your own cake." },
   { q: "Can I book the party hall for a baby shower, naming ceremony or a family function?", a: "Yes! The party hall is for every celebration: birthdays, baby showers, naming ceremonies, anniversaries, family get-togethers and more. The kids can enjoy the play zone while you celebrate." },
   { q: "How do I book a party?", a: "Fill the booking form or WhatsApp us. A 50% advance confirms your date and time." },
-  { q: "Do I need to book play time in advance?", a: "Yes, advance booking is compulsory. Book your date and time slot on WhatsApp or call us before you come." },
+  { q: "Do I need to book play time in advance?", a: "No, just walk in and play any day during our opening hours. You can visit the shop without booking too. Only parties and school or group trips need to be booked in advance." },
 ];
 
 export const RULES = [
