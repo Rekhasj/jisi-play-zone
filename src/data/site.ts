@@ -268,7 +268,7 @@ export const TESTIMONIALS = [
 export const FAQS: { q: string; a: string; beforeOpening?: string }[] = [
   { q: "What age group is the play zone for?", a: "Children aged 1 to 12 years. Kids under 3 must wear a diaper and be accompanied by a parent or guardian." },
   { q: "Are socks compulsory?", a: "Yes, socks are compulsory for kids inside the play area, for hygiene and safety. Bring your own or buy them at the counter." },
-  { q: "Can we bring outside food?", a: "Outside food is not allowed. Snacks are available at our snack corner, outside the play area. For parties, you may bring your own cake." },
+  { q: "Can we bring outside food?", a: "Outside food is not allowed. Snacks are available at our snack corner, outside the play area. For parties, you may bring your own cake, or order one in advance at our counter when you book." },
   { q: "Can I book the party hall for a baby shower, naming ceremony or a family function?", a: "Yes! The party hall is for every celebration: birthdays, baby showers, naming ceremonies, anniversaries, family get-togethers and more. The kids can enjoy the play zone while you celebrate." },
   { q: "How do I book a party?", a: "Fill the booking form or WhatsApp us. A 50% advance confirms your date and time." },
   {
