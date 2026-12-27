@@ -21,9 +21,9 @@ export const telLink = `tel:+${BUSINESS.phone}`;
 export const whatsAppLink = (message: string) =>
   `https://wa.me/${BUSINESS.phone}?text=${encodeURIComponent(message)}`;
 
-// Grand opening day. Until then the site shows "Opening 30 December" instead of "Open now";
+// Grand opening day. Until then the site shows "Opening 30 December 2026" instead of "Open now";
 // from that day on, the normal opening hours take over by themselves.
-export const OPENING_DAY = { date: "2026-12-30", label: "30 December" };
+export const OPENING_DAY = { date: "2026-12-30", label: "30 December 2026" };
 export const isBeforeOpening = (now = new Date()) => now < new Date(`${OPENING_DAY.date}T00:00:00`);
 
 // 0 = Sunday ... 6 = Saturday. Times in 24h "HH:MM".
@@ -264,13 +264,18 @@ export const TESTIMONIALS = [
   { name: "Mohammed A.", text: "Good pricing and very friendly. The monthly card is worth it.", rating: 4 },
 ];
 
-export const FAQS = [
+// `beforeOpening` (optional) is the answer shown until the opening day; after that, `a` takes over by itself.
+export const FAQS: { q: string; a: string; beforeOpening?: string }[] = [
   { q: "What age group is the play zone for?", a: "Children aged 1 to 12 years. Kids under 3 must wear a diaper and be accompanied by a parent or guardian." },
   { q: "Are socks compulsory?", a: "Yes, socks are compulsory for kids inside the play area, for hygiene and safety. Bring your own or buy them at the counter." },
   { q: "Can we bring outside food?", a: "Outside food is not allowed. Snacks are available at our snack corner, outside the play area. For parties, you may bring your own cake." },
   { q: "Can I book the party hall for a baby shower, naming ceremony or a family function?", a: "Yes! The party hall is for every celebration: birthdays, baby showers, naming ceremonies, anniversaries, family get-togethers and more. The kids can enjoy the play zone while you celebrate." },
   { q: "How do I book a party?", a: "Fill the booking form or WhatsApp us. A 50% advance confirms your date and time." },
-  { q: "Do I need to book play time in advance?", a: "No, just walk in and play any day during our opening hours. You can visit the shop without booking too. Only parties and school or group trips need to be booked in advance." },
+  {
+    q: "Do I need to book play time in advance?",
+    a: "No, just walk in and play any day during our opening hours. You can visit the shop without booking too. Only parties and school or group trips need to be booked in advance.",
+    beforeOpening: `No. We open on ${OPENING_DAY.label}. From that day, just walk in and play any day during our opening hours. You can visit the shop without booking too. Only parties and school or group trips need to be booked in advance.`,
+  },
 ];
 
 export const RULES = [

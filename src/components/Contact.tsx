@@ -72,6 +72,9 @@ export function Testimonials() {
 
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
+  // Until the opening day, some answers mention the date instead of inviting people to walk in now.
+  const [beforeOpening, setBeforeOpening] = useState(false);
+  useEffect(() => setBeforeOpening(isBeforeOpening()), []);
   return (
     <Section id="faq" bg="bg-white" fill="text-white">
       <div className="mx-auto max-w-3xl">
@@ -100,7 +103,7 @@ export function FAQ() {
                 </button>
                 <div className={`grid transition-all duration-300 ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                   <p className="overflow-hidden px-4 font-medium text-ink/75">
-                    <span className="block pb-4 pl-12">{f.a}</span>
+                    <span className="block pb-4 pl-12">{(beforeOpening && f.beforeOpening) || f.a}</span>
                   </p>
                 </div>
               </div>
