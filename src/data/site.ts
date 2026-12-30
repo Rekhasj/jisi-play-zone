@@ -21,10 +21,15 @@ export const telLink = `tel:+${BUSINESS.phone}`;
 export const whatsAppLink = (message: string) =>
   `https://wa.me/${BUSINESS.phone}?text=${encodeURIComponent(message)}`;
 
-// Grand opening day. Until then the site shows "Opening 30 December 2026" instead of "Open now";
-// from that day on, the normal opening hours take over by themselves.
-export const OPENING_DAY = { date: "2026-12-30", label: "30 December 2026" };
-export const isBeforeOpening = (now = new Date()) => now < new Date(`${OPENING_DAY.date}T00:00:00`);
+// "We are now open" message: first in the moving strip at the top, the first headline of the top banner, and above the opening hours.
+// We opened on 30 December 2026. After a few weeks, set `show` to false to take the message off everywhere.
+export const NOW_OPEN = {
+  show: true,
+  strip: "🎉 We are now open in Kuppam! Walk in and play",
+  title: "We Are Now Open!",
+  text: "We opened on 30 December 2026. Walk in and play, all 7 days!",
+  badge: "🎉 We are now open!",
+};
 
 // 0 = Sunday ... 6 = Saturday. Times in 24h "HH:MM".
 export const OPENING_HOURS: Record<number, { open: string; close: string }> = {
@@ -51,6 +56,7 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_SLIDES = [
+  ...(NOW_OPEN.show ? [{ title: NOW_OPEN.title, text: NOW_OPEN.text }] : []),
   {
     title: "Jump, Slide & Play!",
     text: "Kuppam's own indoor soft play zone for kids aged 1–12.",
@@ -213,6 +219,17 @@ export const BIRTHDAY_OPTIONS: BirthdayOption[] = [
 // The cheapest option, used for "from just ₹1,999" labels.
 export const PARTY_AREA_OFFER = BIRTHDAY_OPTIONS[0] as BirthdayOption & { price: number };
 
+// Green birthdays: every birthday child gets a plant to grow, for the environment (inspired by Andhra Pradesh's Vanam-Manam drive;
+// our own effort, not an official government programme, so keep the word "inspired").
+// Shown as a card in the Parties section and a line in the moving strip at the top. Set `show` to false to take both off the website.
+export const GREEN_BIRTHDAY = {
+  show: true,
+  tag: "🌍 Green birthdays",
+  title: "One birthday, one plant, for a greener Andhra!",
+  text: "Every child who celebrates a birthday at JiSi gets a plant to take home, water and grow. It is our small step for the environment, inspired by Andhra Pradesh's Vanam-Manam tree planting drive.",
+  strip: "🌱 One birthday, one plant: celebrate at JiSi for a greener Andhra!",
+};
+
 // Add-ons for any party. Prices are shared on enquiry.
 export const BIRTHDAY_ADDONS = [
   { icon: "🎈", name: "Theme decoration", detail: "Balloon arch, theme backdrop, baby shower or naming ceremony decor" },
@@ -264,8 +281,7 @@ export const TESTIMONIALS = [
   { name: "Mohammed A.", text: "Good pricing and very friendly. The monthly card is worth it.", rating: 4 },
 ];
 
-// `beforeOpening` (optional) is the answer shown until the opening day; after that, `a` takes over by itself.
-export const FAQS: { q: string; a: string; beforeOpening?: string }[] = [
+export const FAQS: { q: string; a: string }[] = [
   { q: "What age group is the play zone for?", a: "Children aged 1 to 12 years. Kids under 3 must wear a diaper and be accompanied by a parent or guardian." },
   { q: "Are socks compulsory?", a: "Yes, socks are compulsory for kids inside the play area, for hygiene and safety. Bring your own or buy them at the counter." },
   { q: "Can we bring outside food?", a: "Outside food is not allowed. Snacks are available at our snack corner, outside the play area. For parties, you may bring your own cake, or order one in advance at our counter when you book." },
@@ -273,8 +289,7 @@ export const FAQS: { q: string; a: string; beforeOpening?: string }[] = [
   { q: "How do I book a party?", a: "Fill the booking form or WhatsApp us. A 50% advance confirms your date and time." },
   {
     q: "Do I need to book play time in advance?",
-    a: "No, just walk in and play any day during our opening hours. You can visit the shop without booking too. Only parties and school or group trips need to be booked in advance.",
-    beforeOpening: `No. We open on ${OPENING_DAY.label}. From that day, just walk in and play any day during our opening hours. You can visit the shop without booking too. Only parties and school or group trips need to be booked in advance.`,
+    a: "No, we are now open! Just walk in and play any day during our opening hours. You can visit the shop without booking too. Only parties and school or group trips need to be booked in advance.",
   },
 ];
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BUSINESS, HERO_SLIDES, OPENING_DAY, OPENING_HOURS, PARTY_AREA_OFFER, PRICING, isBeforeOpening, whatsAppLink } from "@/data/site";
+import { BUSINESS, HERO_SLIDES, OPENING_HOURS, PARTY_AREA_OFFER, PRICING, whatsAppLink } from "@/data/site";
 import { HeroScene } from "./Scenes";
 import { PlayShopCelebrate } from "./Wordmark";
 import { Mascot, Road, Star, rupee } from "./ui";
@@ -16,10 +16,6 @@ function useOpenStatus() {
   useEffect(() => {
     const update = () => {
       const now = new Date();
-      if (isBeforeOpening(now)) {
-        setStatus({ open: false, text: `Opening ${OPENING_DAY.label}` });
-        return;
-      }
       const today = OPENING_HOURS[now.getDay()];
       const mins = now.getHours() * 60 + now.getMinutes();
       const toMin = (t: string) => {
@@ -48,10 +44,6 @@ export default function Hero() {
   const count = HERO_SLIDES.length;
   const [todayHours, setTodayHours] = useState("");
   useEffect(() => {
-    if (isBeforeOpening()) {
-      setTodayHours(`Opening ${OPENING_DAY.label}`);
-      return;
-    }
     const t = OPENING_HOURS[new Date().getDay()];
     setTodayHours(`Today ${fmtTime(t.open)}–${fmtTime(t.close)}`);
   }, []);

@@ -29,12 +29,14 @@ export const SIZES = {
   partyWall: { w: 3000, h: 800, label: "Party flex banner · 15 × 4 ft" },
   shopWall: { w: 1800, h: 1200, label: "Shop flex banner · 6 × 4 ft" },
   posterWide: { w: 1500, h: 1000, label: "Print poster · 3 × 2 ft (landscape)" },
+  posterSquare: { w: 1500, h: 1500, label: "Print poster · 10 × 10 ft (square)" },
   card: { w: 1050, h: 600, label: "Visiting card · 3.5 × 2 in" },
   memberCard: { w: 1070, h: 675, label: "Membership card · 85.6 × 54 mm (PVC card size)" },
   logo: { w: 1000, h: 1000, label: "Logo · square" },
   a5: { w: 1080, h: 1527, label: "Pamphlet · A5 (148 × 210 mm)" },
   sunboard: { w: 1200, h: 1200, label: "Sunboard · 2 × 2 ft" },
   billPage: { w: 1480, h: 2100, label: "Bill book page · A5 (148 × 210 mm)" },
+  ticketPage: { w: 1050, h: 1480, label: "Ticket book page · A6 (105 × 148 mm)" },
   shutter: { w: 1500, h: 1000, label: "Shutter painting · 15 × 10 ft" },
   shutterGuide: { w: 1587, h: 1123, label: "Painter's guide · A3" },
   selfieFrame: { w: 1200, h: 1000, label: "Selfie frame · 3 × 2.5 ft (window cut out)" },
@@ -517,18 +519,14 @@ function WallFooter({ h, k = 1, tall = false, email = false, te = false }: { h: 
   );
 }
 
-// "Grand Opening · 30th December" as a wide ribbon.
-function GrandOpeningRibbon({ size, te = false }: { size: number; te?: boolean }) {
+// "We are now open!" as a wide ribbon (it was "Grand Opening · 30th December" until we opened).
+function NowOpenRibbon({ size, te = false }: { size: number; te?: boolean }) {
   return (
     <div
       className="flex rotate-[-2deg] items-center whitespace-nowrap rounded-full bg-sun font-display leading-none text-ink shadow-xl"
-      style={{ fontSize: size, gap: size * 0.4, padding: `${size * 0.4}px ${size * 0.9}px`, outline: `${size * 0.1}px dashed #ffffff`, outlineOffset: -size * 0.25 }}
+      style={{ fontSize: size * 1.3, padding: `${size * 0.5}px ${size * 1.1}px`, outline: `${size * 0.1}px dashed #ffffff`, outlineOffset: -size * 0.25 }}
     >
-      <span>{te ? "🎉 ఘన ప్రారంభోత్సవం" : "🎉 Grand Opening"}</span>
-      <span className="text-cherry" style={{ fontSize: size * 1.45 }}>
-        {(te ? OPENING_DATE_TE : OPENING_DATE).day}
-      </span>
-      <span>{(te ? OPENING_DATE_TE : OPENING_DATE).month}</span>
+      {te ? "🎉 ప్రారంభమైంది!" : "🎉 We are now open!"}
     </div>
   );
 }
@@ -564,11 +562,6 @@ function AttractionGrid({ size, gapX, gapY, labelSize, cols, cell, te = false }:
   );
 }
 
-// Opening day (change here if the date moves).
-const OPENING_DATE = { day: "30th", month: "December" };
-
-const OPENING_DATE_TE = { day: "30", month: "డిసెంబర్" };
-
 function InfoPill({ children, size, tight = false }: { children: ReactNode; size: number; tight?: boolean }) {
   return (
     <div className={`whitespace-nowrap rounded-full bg-white py-2.5 font-display leading-tight text-ink shadow-xl ${tight ? "px-4" : "px-6"}`} style={{ fontSize: size }}>
@@ -578,7 +571,7 @@ function InfoPill({ children, size, tight = false }: { children: ReactNode; size
 }
 
 // Party occasions, for the print posters.
-function OccasionsCard({ size, te = false }: { size: number; te?: boolean }) {
+function OccasionsCard({ size, te = false, family = "👨‍👩‍👧" }: { size: number; te?: boolean; family?: string }) {
   return (
     <div className="rounded-[28px] bg-white px-6 py-3 text-center shadow-xl">
       <div className="font-display leading-tight text-[color:var(--color-cherry-dark)]" style={{ fontSize: size * 1.15 }}>
@@ -587,7 +580,7 @@ function OccasionsCard({ size, te = false }: { size: number; te?: boolean }) {
       <div className="mt-1 whitespace-nowrap font-bold text-ink" style={{ fontSize: size, lineHeight: te ? 1.6 : 1.375 }}>
         {te ? "🎂 పుట్టినరోజులు · 🤰 సీమంతాలు · 👶 నామకరణాలు" : "🎂 Birthdays · 🤰 Baby showers · 👶 Naming ceremonies"}
         <br />
-        {te ? "👨‍👩‍👧 కుటుంబ వేడుకలు ఇంకా ఎన్నో" : <>👨‍👩‍👧 Family get-togethers &amp; more</>}
+        {te ? "👨‍👩‍👧 కుటుంబ వేడుకలు ఇంకా ఎన్నో" : <>{family} Family get-togethers &amp; more</>}
       </div>
     </div>
   );
@@ -618,7 +611,7 @@ function PosterWide({ te = false }: { te?: boolean }) {
           <div className="flex flex-col items-stretch justify-evenly" style={{ width: 465 }}>
             <div className="flex flex-col items-center">
               <div className={te ? "mb-7" : "mb-4"}>
-                <GrandOpeningRibbon size={22} te={te} />
+                <NowOpenRibbon size={22} te={te} />
               </div>
               <div className="mb-7 rotate-[-2deg] rounded-full bg-cherry px-6 py-1.5 font-display leading-tight text-white shadow-xl" style={{ fontSize: 27 }}>
                 {te ? PAMPHLET_TEXT.te.offer : "🎉 Opening offer prices"}
@@ -662,7 +655,71 @@ function PosterWide({ te = false }: { te?: boolean }) {
   );
 }
 
+// 10 x 10 ft prices and offers poster: the 3 x 2 ft poster rearranged into a square, with bigger prices to read from far.
+function PosterSquare() {
+  return (
+    <Frame size="posterSquare" still className={PRINT_BG}>
+      <SunRays />
+      <Bunting top={0} count={28} />
+
+      {/* logo on the left, now open on the right */}
+      <div className="absolute flex items-center justify-between" style={{ left: 60, right: 60, top: 104, height: 276 }}>
+        <div className="flex flex-col items-center">
+          <KidsLogo jisi={168} />
+          <div style={{ marginTop: 14 }}>
+            <LightTagline size={64} />
+          </div>
+        </div>
+        <div className="flex flex-col items-center" style={{ gap: 30, marginTop: 20 }}>
+          <NowOpenRibbon size={38} />
+          <div className="rotate-[-2deg] whitespace-nowrap rounded-full bg-cherry px-9 py-2.5 font-display leading-tight text-white shadow-xl" style={{ fontSize: 44 }}>
+            {PAMPHLET_TEXT.en.offer}
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute flex justify-between" style={{ left: 50, right: 50, top: 400, bottom: 254 }}>
+        {/* play prices, attractions */}
+        <div className="flex flex-col items-center justify-between" style={{ width: 720 }}>
+          <div className="flex items-center" style={{ gap: 10 }}>
+            <PriceBurst t={WEEKDAY} color="var(--color-sun)" size={336} rotate={-6} />
+            <PriceBurst t={WEEKEND} color="#ffffff" size={336} rotate={5} />
+          </div>
+          <AttractionGrid size={108} gapX={14} gapY={10} labelSize={27} cols={3} cell={222} />
+        </div>
+
+        {/* party offer, extras */}
+        <div className="flex flex-col items-center justify-between" style={{ width: 640 }}>
+          <BirthdayBurst size={344} rotate={-4} />
+          <OccasionsCard size={23} family="🥳" />
+          <div className="flex w-full flex-col" style={{ gap: 12 }}>
+            <RidesFeature size={0.86} />
+            <InfoPill size={30}>👶 Ages 1–3: 20% off, Mon – Fri</InfoPill>
+            <InfoPill size={30}>🧸 Toys, stationery &amp; gifts shop</InfoPill>
+            <div className="flex justify-between" style={{ gap: 12 }}>
+              <div className="flex-1">
+                <InfoPill size={29} tight>🍿 Snack corner</InfoPill>
+              </div>
+              <div className="flex-1">
+                <InfoPill size={29} tight>🧦 Socks compulsory</InfoPill>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <WallFooter h={230} k={1.2} tall />
+    </Frame>
+  );
+}
+
 const PRINT_BANNERS: BannerDef[] = [
+  {
+    id: "print-poster-square",
+    title: "Prices and offers · print poster, square 10 × 10 ft",
+    size: "posterSquare",
+    render: () => <PosterSquare />,
+  },
   {
     id: "print-poster-wide",
     title: "Combined · print poster, landscape",
@@ -1070,7 +1127,7 @@ const SCAN_CARDS: BannerDef[] = [
 ];
 
 // Wall notice (A3, also fine at A4): rules for parents, kids and school groups. Keep in step with RULES in data/site.ts.
-// The 7 play zone rules from the website (RULES in site.ts), plus slide and ragi safety. Short and big, so parents read them all.
+// The 7 play zone rules from the website (RULES in site.ts). Short and big, so parents read them all.
 const NOTICE = [
   ["🧦", "Socks compulsory"],
   ["👶", "Diapers compulsory for kids under 3"],
@@ -1078,15 +1135,13 @@ const NOTICE = [
   ["👀", "Adult supervision for kids under 3"],
   ["🍿", "No food or drinks inside play area"],
   ["🤝", "No pushing or rough play"],
-  ["🛝", "Slide one at a time, feet first"],
-  ["🚫", "No ragi in mouth, nose or ears"],
   ["🤒", "Kids unwell? Please visit another day"],
 ];
 
 const NOTICES: BannerDef[] = [
   {
     id: "notice-rules",
-    title: "Wall notice · 9 simple rules · A3 and A4",
+    title: "Wall notice · 7 simple rules · A3 and A4",
     size: "a4",
     render: () => (
       <Frame size="a4" still className="bg-gradient-to-b from-[var(--color-sky-soft)] via-[var(--color-lilac)] to-[var(--color-sun-soft)]">
@@ -1103,9 +1158,9 @@ const NOTICES: BannerDef[] = [
 
         <div className="absolute inset-x-[36px] bottom-[86px] top-[336px] flex flex-col justify-evenly">
           {NOTICE.map(([icon, text]) => (
-            <div key={text} className="flex h-[95px] items-center gap-6 rounded-[32px] bg-white px-7 shadow-lg">
-              <span className="w-[76px] shrink-0 text-center text-[58px] leading-none">{icon}</span>
-              <span className="whitespace-nowrap pt-2 font-display text-[48px] leading-none text-ink">{text}</span>
+            <div key={text} className="flex h-[122px] items-center gap-6 rounded-[36px] bg-white px-7 shadow-lg">
+              <span className="w-[76px] shrink-0 text-center text-[62px] leading-none">{icon}</span>
+              <span className="whitespace-nowrap pt-2 font-display text-[51px] leading-none text-ink">{text}</span>
             </div>
           ))}
           <div className="text-center font-display text-[34px] leading-none text-grape">For kids aged 1–12 · Socks &amp; diapers at the counter</div>
@@ -1451,7 +1506,123 @@ function BillPage({ cols = STORE_COLS, word, tagline, details, rows, rowH = 88, 
   );
 }
 
+// Play zone ticket book (A6): weekday, weekend and group trip tickets on one page.
+// The Rate column is left blank on purpose: staff write it by hand, so the book still works when prices change.
+const TICKET_ROWS: { name: string; sub: string; color: string }[] = [
+  { name: `${WEEKDAY.days} ticket`, sub: `Per child · ${PRICING.session}`, color: "var(--color-sun)" },
+  { name: `${WEEKDAY.days}, ages 1–3`, sub: "Toddler price", color: "var(--color-sun)" },
+  { name: `${WEEKEND.days} ticket`, sub: `Per child · ${PRICING.session}`, color: "var(--color-cherry)" },
+  { name: "School / group trip", sub: "Group price per child", color: "var(--color-sky)" },
+  { name: "Fun rides", sub: `${RIDES.rounds} rounds · ${RIDES.types}`, color: "var(--color-grass)" },
+  { name: "Socks / other", sub: "", color: "var(--color-tangerine)" },
+];
+
+function TicketPage() {
+  const cell = "border-[2px] border-ink/35";
+  return (
+    <Frame size="ticketPage" still className="bg-white">
+      <div className="absolute inset-x-0 top-0 h-[222px] overflow-hidden bg-gradient-to-b from-grape to-[#14b8a6]">
+        <div className="absolute inset-x-0 top-0 flex justify-center gap-[6px]">
+          {Array.from({ length: 26 }).map((_, i) => (
+            <span key={i} className={`shrink-0 [clip-path:polygon(0_0,100%_0,50%_100%)] ${BUNTING[i % 5]}`} style={{ width: 36, height: 30 }} />
+          ))}
+        </div>
+        <div className="absolute inset-x-0 top-[46px] flex flex-col items-center text-center">
+          <NameLogo jisi={88} shadow="[text-shadow:0_5px_0_rgb(18_53_91/0.35)]" />
+          <div className="mt-[10px] text-[22px] font-semibold leading-snug text-white">
+            First Floor, Sri Krishna Traders Building, Nethaji Rd,
+            <br />
+            beside Bheema Restaurant, Kuppam – 517425
+          </div>
+        </div>
+      </div>
+      <div className="absolute inset-x-0 top-[222px] flex h-[48px] items-center justify-center gap-8 bg-ink text-[25px] font-bold text-white">
+        <span className="flex items-center gap-2">
+          <span className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#25d366] text-white"><WhatsAppIcon className="h-[18px] w-[18px]" /></span>
+          {BUSINESS.phoneDisplay}
+        </span>
+        <span className="text-sun">{PRINT_LINKS.web}</span>
+      </div>
+
+      <div className="absolute inset-x-[44px] top-[290px] flex flex-col">
+        <div className="flex items-end justify-between gap-6">
+          <div className="flex items-end gap-3">
+            <span className="whitespace-nowrap rounded-full bg-cherry px-5 py-[7px] font-display text-[29px] leading-none text-white">TICKET No.</span>
+            <span className="mb-[6px] w-[230px] border-b-[2px] border-dotted border-ink/60" />
+          </div>
+          <WriteLine label="Date:" className="w-[400px]" />
+        </div>
+        <WriteLine label="Name / School:" className="mt-[24px]" />
+        <WriteLine label="Phone:" className="mt-[24px]" />
+        <div className="mt-[24px] flex gap-8">
+          <WriteLine label="Time in:" className="flex-1" />
+          <WriteLine label="Time out:" className="flex-1" />
+        </div>
+
+        <table className="mt-[24px] w-full table-fixed border-collapse text-ink">
+          <colgroup>
+            <col />
+            <col style={{ width: 142 }} />
+            <col style={{ width: 128 }} />
+            <col style={{ width: 210 }} />
+          </colgroup>
+          <thead>
+            <tr className="bg-grape text-white">
+              {["Ticket", "Rate ₹", "Kids", "Amount ₹"].map((h) => (
+                <th key={h} className="border-[2px] border-grape py-[9px] text-center font-display text-[25px] font-normal leading-none">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {TICKET_ROWS.map((r) => (
+              <tr key={r.name} style={{ height: 88 }}>
+                <td className={`${cell} px-4`}>
+                  <div className="flex items-center gap-4">
+                    <span className="h-[52px] w-[12px] shrink-0 rounded-full" style={{ background: r.color }} />
+                    <div>
+                      <div className="whitespace-nowrap font-display text-[31px] leading-none">{r.name}</div>
+                      {r.sub && <div className="mt-[5px] whitespace-nowrap text-[21px] font-semibold leading-none text-ink/70">{r.sub}</div>}
+                    </div>
+                  </div>
+                </td>
+                <td className={cell} />
+                <td className={cell} />
+                <td className={cell} />
+              </tr>
+            ))}
+            <tr style={{ height: 80 }}>
+              <td colSpan={3} className={`${cell} bg-[var(--color-sun-soft)] pr-5 text-right font-display text-[34px] leading-none`}>Total ₹</td>
+              <td className="border-[3px] border-ink bg-white" />
+            </tr>
+          </tbody>
+        </table>
+
+        <div className="mt-[26px] flex items-center gap-7">
+          <span className="text-[26px] font-bold text-ink">Paid by:</span>
+          <TickBox label="Cash" />
+          <TickBox label="UPI" />
+          <TickBox label="Card" />
+        </div>
+      </div>
+
+      <div className="absolute bottom-[122px] right-[44px] w-[330px] border-t-[2px] border-ink/60 pt-[6px] text-center text-[21px] font-bold text-ink">For JiSi Play Zone</div>
+      <div className="absolute bottom-[122px] left-[44px] text-[21px] font-bold leading-snug text-ink/75">
+        Socks compulsory · No food in play area
+        <br />
+        Under 3: diaper and an adult needed
+      </div>
+      <div className="absolute inset-x-0 bottom-0 flex h-[76px] items-center justify-center bg-grape font-display text-[31px] leading-none text-white">Thank you! Have fun playing 💛</div>
+    </Frame>
+  );
+}
+
 const BILL_BOOK: BannerDef[] = [
+  {
+    id: "ticket-page",
+    title: "JiSi Play Zone ticket book page · A6",
+    size: "ticketPage",
+    render: () => <TicketPage />,
+  },
   {
     id: "bill-page",
     title: "JiSi Store bill book page · A5",

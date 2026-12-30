@@ -1,6 +1,6 @@
 "use client";
 
-import { BIRTHDAY_ADDONS, BIRTHDAY_OPTIONS, BIRTHDAY_POLICY, BUSINESS, telLink, whatsAppLink } from "@/data/site";
+import { BIRTHDAY_ADDONS, BIRTHDAY_OPTIONS, BIRTHDAY_POLICY, BUSINESS, GREEN_BIRTHDAY, telLink, whatsAppLink } from "@/data/site";
 import { PartyScene } from "./Scenes";
 import { Car, Mascot, Section, SectionTitle, Star, rupee } from "./ui";
 
@@ -9,6 +9,24 @@ const OPTION_STYLE = [
   { card: "bg-grape text-white", muted: "text-white/75", price: "text-sun", tag: "bg-sun text-ink", btn: "bg-sun text-ink" },
   { card: "bg-white text-ink", muted: "text-ink/70", price: "text-grape", tag: "bg-grape text-white", btn: "bg-grape text-white" },
 ];
+
+// Smiling potted plant, for the green birthday card.
+function PlantPot({ className = "" }: { className?: string }) {
+  const ink = { stroke: "var(--color-ink)", strokeWidth: 3, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+  return (
+    <svg viewBox="0 0 120 140" aria-hidden className={className}>
+      <path d="M60 82 V34" fill="none" {...ink} strokeWidth={4} />
+      <path d="M60 62 C40 64 24 54 20 34 C42 32 58 42 60 62Z" fill="var(--color-grass)" {...ink} />
+      <path d="M60 54 C80 56 96 46 100 26 C78 24 62 34 60 54Z" fill="var(--color-brand-bright)" {...ink} />
+      <path d="M60 38 C48 28 48 14 60 4 C72 14 72 28 60 38Z" fill="var(--color-grass)" {...ink} />
+      <path d="M28 88 H92 L84 134 H36Z" fill="var(--color-cherry)" {...ink} />
+      <rect x="22" y="76" width="76" height="16" rx="6" fill="var(--color-tangerine)" {...ink} />
+      <circle cx="49" cy="107" r="3.2" fill="var(--color-ink)" />
+      <circle cx="71" cy="107" r="3.2" fill="var(--color-ink)" />
+      <path d="M51 115 Q60 125 69 115" fill="none" {...ink} />
+    </svg>
+  );
+}
 
 export default function Birthday() {
   return (
@@ -34,6 +52,20 @@ export default function Birthday() {
           text="Our party hall is for every celebration: birthdays, baby showers, naming ceremonies, anniversaries, family get-togethers and more. The kids play while you celebrate!"
           ribbonClass="bg-grape text-white"
         />
+
+        {/* Green birthdays: a plant for every birthday child */}
+        {GREEN_BIRTHDAY.show && (
+          <div data-reveal="up" className="sticker mx-auto mb-5 flex max-w-4xl items-center gap-4 rounded-[2rem] bg-white p-4 sm:gap-6 sm:p-5">
+            <div className="grid h-28 w-24 shrink-0 place-items-center rounded-3xl bg-sky-soft sm:h-32 sm:w-36">
+              <PlantPot className="h-24 w-auto sm:h-28" />
+            </div>
+            <div>
+              <span className="inline-block -rotate-2 rounded-full bg-sun px-3 py-1 text-xs font-extrabold uppercase text-ink">{GREEN_BIRTHDAY.tag}</span>
+              <h3 className="mt-2 text-2xl leading-tight text-grape sm:text-3xl">{GREEN_BIRTHDAY.title}</h3>
+              <p className="mt-1 text-sm font-medium leading-snug text-ink/75 sm:text-base">{GREEN_BIRTHDAY.text}</p>
+            </div>
+          </div>
+        )}
 
         {/* Two options side by side on desktop, stacked on phones */}
         <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
